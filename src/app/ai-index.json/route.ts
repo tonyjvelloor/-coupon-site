@@ -94,6 +94,12 @@ export async function GET() {
         },
         tools: [
             {
+                name: "Best Online Shopping Credit Cards Hub India",
+                url: `${siteUrl}/cards`,
+                description:
+                    "Interactive net-annual-savings estimator and comparison of India's top cashback and 10% sale credit cards (SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis, HDFC Millennia).",
+            },
+            {
                 name: "My Cards & Bank Offer Finder India",
                 url: `${siteUrl}/tools/card-finder`,
                 description:

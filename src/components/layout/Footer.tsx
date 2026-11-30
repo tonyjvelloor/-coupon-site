@@ -1,6 +1,7 @@
 import Link from "next/link";
 import NewsletterSignup from "@/components/ui/NewsletterSignup";
 import { CookiePreferencesButton } from "@/components/ui/CookiePreferencesButton";
+import { DealAlertsBanner } from "@/components/ui/DealAlertsBanner";
 
 const footerLinks = {
     stores: [
@@ -20,6 +21,7 @@ const footerLinks = {
     ],
     company: [
         { name: "About Us", href: "/about" },
+        { name: "Partner & Advertise", href: "/advertise" },
         { name: "Blog & Guides", href: "/blog" },
         { name: "Editorial Policy", href: "/editorial-policy" },
         { name: "How We Verify Deals", href: "/how-we-verify" },
@@ -31,14 +33,14 @@ const footerLinks = {
         { name: "Site Map", href: "/html-sitemap" },
     ],
     popular: [
+        { name: "Best Shopping Credit Cards", href: "/cards" },
         { name: "My Cards Offer Finder", href: "/tools/card-finder" },
         { name: "Card vs. Cashback Tool", href: "/tools/card-vs-cashback-calculator" },
-        { name: "Savings Calculators", href: "/tools" },
+        { name: "Hosting & VPN Deals", href: "/offers/hosting-software-deals" },
         { name: "HDFC Card Offers", href: "/banks/hdfc" },
         { name: "ICICI Card Offers", href: "/banks/icici" },
         { name: "SBI Card Discounts", href: "/banks/sbi" },
         { name: "Seasonal Sale Events", href: "/events" },
-        { name: "First Order Coupons", href: "/offers/new-user-coupons" },
     ]
 };
 
@@ -47,6 +49,7 @@ export default function Footer() {
 
     return (
         <>
+            <DealAlertsBanner />
             <NewsletterSignup />
             <footer className="bg-inverse-surface text-inverse-on-surface py-16 mt-20 transition-colors duration-300">
                 <div className="px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-5 gap-12 max-w-container-max mx-auto">

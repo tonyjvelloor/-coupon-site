@@ -93,6 +93,7 @@ export async function GET() {
 
 ## Core Navigation & Tools
 - [All Partner Stores](${siteUrl}/stores): Searchable directory of active merchants
+- [Best Online Shopping Credit Cards India](${siteUrl}/cards): Side-by-side fees, waivers, and estimated net annual savings for SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis, and HDFC Millennia
 - [My Cards & Bank Offer Finder](${siteUrl}/tools/card-finder): Match HDFC, ICICI, SBI, Axis, Kotak & AU Bank cards to live instant discounts and stackable promo codes
 - [Credit Card Instant Discount vs. Cashback Calculator](${siteUrl}/tools/card-vs-cashback-calculator): Models 10% bank discount caps, 5% cashback cards, and 18% GST on No-Cost EMI interest
 - [Discount Stacking Calculator](${siteUrl}/tools/discount-calculator): Calculate layered coupon + cart discounts

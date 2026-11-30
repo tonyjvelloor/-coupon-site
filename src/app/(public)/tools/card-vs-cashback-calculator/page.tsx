@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ChevronRight, CreditCard } from "lucide-react";
 import { CardVsCashbackCalculatorClient } from "@/components/modules/tools/CardVsCashbackCalculatorClient";
 import { ContextualDealsStrip } from "@/components/modules/shared/ContextualDealsStrip";
+import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 import { getSiteUrl } from "@/lib/seo-utils";
 
 const siteUrl = getSiteUrl();
@@ -94,6 +95,15 @@ export default function CardVsCashbackCalculatorPage() {
           subtitle="Stack these active promo codes with your HDFC, ICICI, SBI, or Axis Bank card at checkout."
           limit={3}
         />
+
+        <div className="mt-12">
+          <CardCpaBanner
+            heading="Upgrade to a 5% Cashback or 10% Sale Card"
+            subtitle="Pair one flat 5% cashback card with a core bank card to win both everyday carts and capped mega sales."
+            source="calculator-banner"
+            limit={2}
+          />
+        </div>
 
         {/* Educational SEO Section */}
         <div className="mt-16 max-w-4xl mx-auto prose dark:prose-invert prose-slate">

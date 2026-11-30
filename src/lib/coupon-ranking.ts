@@ -72,38 +72,76 @@ const KNOWN_AFFILIATE_HOSTS = [
     "shareasale.com",
 ];
 
-// Priority high-EPC / high-demand Indian brands for tie-breaking
+// Tier 1: High-margin SaaS, Hosting, VPN, EdTech & BFSI (20%–60% commission or high CPA, desktop checkout)
+const HIGH_EPC_SLUGS = new Set([
+    "hostinger",
+    "nordvpn",
+    "surfshark-vpn",
+    "expressvpn",
+    "coursera",
+    "udemy",
+    "namecheap",
+    "godaddy",
+    "shopify",
+    "canva",
+]);
+
+// Tier 2: High-commission Indian D2C & high-AOV Travel (8%–20% commission)
+const STRONG_D2C_TRAVEL_SLUGS = new Set([
+    "klook",
+    "makemytrip-hotels",
+    "air-india-express",
+    "wellbeing-nutrition",
+    "healthkart",
+    "hyugalife",
+    "plum-goodness",
+    "bella-vita",
+    "the-man-company",
+    "neemans",
+    "tata-cliq",
+    "nykaa",
+    "nykaa-beauty",
+    "ajio",
+    "puma",
+    "boat",
+]);
+
+// Tier 3: High-volume mass-market Indian brands
 const PRIORITY_BRAND_SLUGS = new Set([
     "amazon",
     "flipkart",
     "myntra",
-    "ajio",
-    "nykaa",
-    "nykaa-beauty",
-    "tata-cliq",
     "croma-retail",
     "reliance-digital",
     "vijay-sales",
-    "klook",
-    "wellbeing-nutrition",
-    "healthkart",
-    "hyugalife",
     "swiggy",
     "zomato",
-    "boat",
-    "mivi",
-    "gonoise",
-    "levis",
-    "uniqlo",
-    "jockey",
-    "bella-vita",
-    "perfora",
-    "the-derma-co",
-    "air-india-express",
-    "tripcom",
     "decathlon",
-    "neemans",
+    "campus-shoes",
 ]);
+
+export function getMerchantEpcBonus(storeSlug: string, cashbackRate?: string | null): number {
+    const slug = (storeSlug || "").toLowerCase();
+    let bonus = 0;
+    if (HIGH_EPC_SLUGS.has(slug)) {
+        bonus += 22;
+    } else if (STRONG_D2C_TRAVEL_SLUGS.has(slug)) {
+        bonus += 16;
+    } else if (PRIORITY_BRAND_SLUGS.has(slug)) {
+        bonus += 11;
+    }
+
+    // Additional reward when merchant explicitly carries a strong commission/cashback tier (>= 8%)
+    if (cashbackRate) {
+        const m = cashbackRate.match(/(\d+(?:\.\d+)?)\s*%/);
+        if (m) {
+            const pct = parseFloat(m[1]);
+            if (pct >= 15) bonus += 6;
+            else if (pct >= 8) bonus += 3;
+        }
+    }
+    return bonus;
+}
 
 export function cleanCouponCode(code?: string | null): string | null {
     if (!code) return null;
@@ -245,9 +283,10 @@ export function scoreCoupon(coupon: RankableCoupon, now: Date = new Date()): num
         score += 6;
     }
 
-    // 5. High-EPC / high-demand brand priority
-    if (storeSlug && PRIORITY_BRAND_SLUGS.has(storeSlug.toLowerCase())) {
-        score += 14;
+    // 5. EPC / Commission-weighted brand priority (favors high-commission SaaS/D2C/Travel & top Indian stores)
+    const cashbackRate = coupon.store?.cashbackRate || coupon.merchantIdentity?.store?.cashbackRate || null;
+    if (storeSlug) {
+        score += getMerchantEpcBonus(storeSlug, cashbackRate);
     }
     if (storeClicks > 0) {
         score += Math.min(8, Math.floor(Math.log10(storeClicks + 1) * 3));

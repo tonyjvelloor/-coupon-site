@@ -20,6 +20,7 @@ import {
     Scale,
     LineChart,
     Activity,
+    Send,
 } from "lucide-react";
 
 interface AdminSidebarProps {
@@ -33,6 +34,7 @@ const menuItems = [
     { href: "/admin/merchant-knowledge", label: "Knowledge Engine", icon: BrainCircuit },
     { href: "/admin/categories", label: "Categories", icon: Tag },
     { href: "/admin/coupons", label: "Coupons", icon: Ticket },
+    { href: "/admin/broadcast", label: "Telegram / Alerts", icon: Send },
     { href: "/admin/banners", label: "Banners", icon: Megaphone },
     { href: "/admin/campaign-links", label: "Campaign Links", icon: Link2 },
     { href: "/admin/posts", label: "AI Blog", icon: FileText },

@@ -14,6 +14,7 @@ import {
   CardOfferFinderClient,
 } from "@/components/modules/tools/CardOfferFinderClient";
 import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
+import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 
 export const revalidate = 21600; // 6h ISR
 
@@ -241,8 +242,14 @@ export default async function CardFinderPage() {
       </div>
 
       {/* Main Tool */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         <CardOfferFinderClient banks={banks} offers={offers} />
+        <CardCpaBanner
+          heading="Missing a High-Savings Shopping Card in Your Wallet?"
+          subtitle="Compare India's top lifetime-free and 5% cashback cards to unlock instant sale discounts and everyday statement savings."
+          source="card-finder-banner"
+          limit={2}
+        />
       </div>
 
       <script

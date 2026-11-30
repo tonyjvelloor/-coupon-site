@@ -8,6 +8,7 @@ import { Icon } from "@/components/ui/Icon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { CreditCard, Tag, ShieldCheck, ChevronDown, Sparkles, ExternalLink } from "lucide-react";
 import { getFallbackBankBySlug, getFallbackBankCoupons } from "@/lib/fallback-catalog";
+import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -366,6 +367,15 @@ export default async function BankPage({ params }: PageProps) {
                         </div>
                     </section>
                 )}
+
+                {/* Contextual Credit Card CPA Recommendation */}
+                <CardCpaBanner
+                    bankSlug={bank.slug}
+                    heading={`Best ${bank.name} Shopping Credit Cards`}
+                    subtitle={`Don't have a qualifying ${bank.name} card yet? Compare fees, waivers, and instant discount eligibility.`}
+                    source={`bank-page-${bank.slug}`}
+                    limit={2}
+                />
 
                 {/* Visible FAQ Section */}
                 <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-sm">

@@ -38,10 +38,11 @@ export default function Header() {
                             </span>
                         </Link>
                         
-                        <nav className="hidden lg:flex items-center gap-6 xl:gap-8">
+                        <nav className="hidden lg:flex items-center gap-6 xl:gap-7">
                             {[
                                 { name: "Stores", href: "/stores" },
                                 { name: "Best Offers", href: "/best-offers" },
+                                { name: "Credit Cards", href: "/cards" },
                                 { name: "Card Finder", href: "/tools/card-finder" },
                                 { name: "Bank Deals", href: "/banks" },
                                 { name: "Compare", href: "/compare" },
