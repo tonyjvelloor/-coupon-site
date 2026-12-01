@@ -18,37 +18,40 @@ import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 
 export const revalidate = 21600; // 6h ISR
 
-const siteUrl = getSiteUrl();
-const { fullMonthYear } = getCurrentMonthYear();
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = getSiteUrl();
+  const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
+  const title = `My Cards & Bank Offer Finder India (${shortMonthYear})`;
+  const description = `Match your HDFC, ICICI, SBI, Axis, Kotak, or AU Bank cards to verified ${fullMonthYear} instant discounts and stackable promo codes across AJIO, Klook, Croma, Amazon & Flipkart.`;
+  const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+    `My Cards & Bank Offer Finder (${shortMonthYear})`
+  )}&description=${encodeURIComponent(
+    "Match HDFC, ICICI, SBI, Axis & Kotak cards to verified instant discounts and stackable promo codes."
+  )}&type=tool`;
 
-export const metadata: Metadata = {
-  title: `My Cards & Bank Offer Finder India (${fullMonthYear}) – Instant Discount Matcher`,
-  description:
-    "Select your HDFC, ICICI, SBI, Axis, Kotak, or AU Bank credit/debit cards to instantly find verified instant discounts and stackable promo codes across Amazon, Flipkart, Myntra, Croma, Swiggy, and Klook.",
-  alternates: {
-    canonical: `${siteUrl}/tools/card-finder`,
-  },
-  openGraph: {
-    title: `My Cards & Bank Offer Finder India (${fullMonthYear})`,
-    description:
-      "Match your Indian credit & debit cards to live instant discounts and stackable store coupon codes.",
-    url: `${siteUrl}/tools/card-finder`,
-    siteName: "CouponHub India",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}/api/og?title=${encodeURIComponent(
-          "My Cards & Bank Offer Finder India"
-        )}&description=${encodeURIComponent(
-          "Match HDFC, ICICI, SBI, Axis & Kotak cards to verified instant discounts and stackable promo codes."
-        )}&type=tool`,
-        width: 1200,
-        height: 630,
-        alt: "CouponHub Bank & Credit Card Offer Finder",
-      },
-    ],
-  },
-};
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${siteUrl}/tools/card-finder`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${siteUrl}/tools/card-finder`,
+      siteName: "CouponHub India",
+      locale: "en_IN",
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
 
 const BANK_SHORT_NAMES: Record<string, string> = {
   hdfc: "HDFC Bank",
@@ -173,37 +176,50 @@ export default async function CardFinderPage() {
     });
   }
 
-  const webAppSchema = {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    name: "CouponHub My Cards & Bank Offer Finder India",
-    url: `${siteUrl}/tools/card-finder`,
-    applicationCategory: "FinanceApplication",
-    operatingSystem: "Any",
-    offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
-    description:
-      "Interactive Indian credit and debit card offer finder matching HDFC, ICICI, SBI, Axis, Kotak, and AU Bank cards with verified instant discounts and stackable promo codes.",
-  };
+  const siteUrl = getSiteUrl();
+  const pageUrl = `${siteUrl}/tools/card-finder`;
+  const faqs = [
+    {
+      question: "How do I find which Indian credit card gives the biggest discount today?",
+      answer:
+        "Select the banks in your wallet using the CouponHub Card Offer Finder and enter your expected cart value. We calculate estimated instant savings (including maximum discount caps) and surface stackable merchant promo codes.",
+    },
+    {
+      question: "Can I stack bank instant discounts with store promo codes?",
+      answer:
+        "Yes. Apply the merchant promo code on the cart page first, confirm the post-coupon total still satisfies the bank minimum transaction amount, and then pay with your eligible credit or debit card.",
+    },
+  ];
 
-  const faqSchema = {
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
+    "@graph": [
       {
-        "@type": "Question",
-        name: "How do I find which Indian credit card gives the biggest discount today?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Select the banks in your wallet using the CouponHub Card Offer Finder and enter your expected cart value. We calculate estimated instant savings (including maximum discount caps) and surface stackable merchant promo codes.",
-        },
+        "@type": "WebApplication",
+        name: "CouponHub My Cards & Bank Offer Finder India",
+        url: pageUrl,
+        inLanguage: "en-IN",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        description:
+          "Interactive Indian credit and debit card offer finder matching HDFC, ICICI, SBI, Axis, Kotak, and AU Bank cards with verified instant discounts and stackable promo codes.",
       },
       {
-        "@type": "Question",
-        name: "Can I stack bank instant discounts with store promo codes?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Apply the merchant promo code on the cart page first, confirm the post-coupon total still satisfies the bank minimum transaction amount, and then pay with your eligible credit or debit card.",
-        },
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Tools", item: `${siteUrl}/tools` },
+          { "@type": "ListItem", position: 3, name: "My Cards & Bank Offer Finder", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -250,15 +266,26 @@ export default async function CardFinderPage() {
           source="card-finder-banner"
           limit={2}
         />
+
+        {/* Visible FAQ matching FAQPage JSON-LD */}
+        <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            Bank Offer Stacking FAQs
+          </h2>
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">{faq.question}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
     </div>
   );

@@ -104,6 +104,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
             changeFrequency: "weekly" as const,
             priority: 0.85,
         },
+        {
+            url: `${baseUrl}/how-we-verify`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.65,
+        },
+        {
+            url: `${baseUrl}/editorial-policy`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+        },
+        {
+            url: `${baseUrl}/about`,
+            lastModified: new Date(),
+            changeFrequency: "monthly" as const,
+            priority: 0.6,
+        },
     ];
 
     // 2. Dynamic Store Routes
@@ -118,6 +136,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 slug: true, 
                 updatedAt: true,
                 activeOfferCount: true,
+                isFeatured: true,
                 storeContents: {
                     select: {
                         type: true,
@@ -134,7 +153,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 url: `${baseUrl}/stores/${store.slug}`,
                 lastModified: store.updatedAt,
                 changeFrequency: "daily" as const,
-                priority: store.activeOfferCount >= MIN_STORE_OFFERS_FOR_SUBPAGES ? 0.9 : 0.75,
+                priority: store.isFeatured ? 0.95 : store.activeOfferCount >= MIN_STORE_OFFERS_FOR_SUBPAGES ? 0.9 : 0.75,
             });
 
             // Only include deep subpages for stores with real demand to preserve crawl budget
@@ -206,19 +225,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                 });
             });
         
-        // 3.5 Dynamic Bank x Store Routes
+        // 3.5 Dynamic Bank x Store Routes (deduplicated)
         const bankOffers = await prisma.bankOffer.findMany({
             where: { isActive: true, storeId: { not: null } },
             include: { bank: true, store: true }
         });
 
+        const seenBankStore = new Set<string>();
         bankOffers.forEach((offer) => {
             if (offer.store) {
+                const pairUrl = `${baseUrl}/banks/${offer.bank.slug}/${offer.store.slug}`;
+                if (seenBankStore.has(pairUrl)) return;
+                seenBankStore.add(pairUrl);
                 bankRoutes.push({
-                    url: `${baseUrl}/banks/${offer.bank.slug}/${offer.store.slug}`,
+                    url: pairUrl,
                     lastModified: offer.updatedAt,
                     changeFrequency: "weekly",
-                    priority: 0.7,
+                    priority: 0.8,
                 });
             }
         });
@@ -264,7 +287,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
                                 merchantIdentity: {
                                     select: {
                                         coupons: {
-                                            where: { OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+                                            where: {
+                                                deletedAt: null,
+                                                OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+                                            },
                                             select: { id: true }
                                         }
                                     }

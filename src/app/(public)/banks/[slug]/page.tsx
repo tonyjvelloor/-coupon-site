@@ -46,6 +46,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const ogTitle = cleanSeoTitle(bank.seoTitle || `${bank.name} Credit Card Offers & Coupons – ${fullMonthYear}`);
     const ogDescription = refreshSeoDate(bank.description || `Maximize your savings with verified ${bank.name} credit and debit card offers for ${fullMonthYear}. Discover instant discounts, cashback deals, and promotional vouchers.`);
 
+    const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription.slice(0, 110))}&type=bank`;
+
     return {
         title: ogTitle,
         description: ogDescription,
@@ -56,13 +58,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             title: ogTitle,
             description: ogDescription,
             url: `${siteUrl}/banks/${bank.slug}`,
-            siteName: "CouponHub",
+            siteName: "CouponHub India",
+            locale: "en_IN",
             type: "website",
+            images: [{ url: ogImage, width: 1200, height: 630, alt: ogTitle }],
         },
         twitter: {
             card: "summary_large_image",
             title: ogTitle,
             description: ogDescription,
+            images: [ogImage],
         },
     };
 }

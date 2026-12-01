@@ -1,7 +1,14 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, Outfit, Plus_Jakarta_Sans } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
+
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#020617" },
+  ],
+};
 
 const inter = Inter({
   subsets: ["latin"],
@@ -80,7 +87,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-IN" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -162,51 +169,56 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
-              "@type": "WebSite",
-              name: "CouponHub",
-              url: siteUrl,
-              potentialAction: {
-                "@type": "SearchAction",
-                target: {
-                  "@type": "EntryPoint",
-                  urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+              "@graph": [
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}#website`,
+                  name: "CouponHub India",
+                  url: siteUrl,
+                  inLanguage: "en-IN",
+                  publisher: { "@id": `${siteUrl}#organization` },
+                  potentialAction: {
+                    "@type": "SearchAction",
+                    target: {
+                      "@type": "EntryPoint",
+                      urlTemplate: `${siteUrl}/search?q={search_term_string}`,
+                    },
+                    "query-input": "required name=search_term_string",
+                  },
                 },
-                "query-input": "required name=search_term_string",
-              },
-            }),
-          }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              name: "CouponHub",
-              alternateName: "CouponHub India",
-              url: siteUrl,
-              logo: `${siteUrl}/logo.jpg`,
-              publishingPrinciples: `${siteUrl}/editorial-policy`,
-              correctionsPolicy: `${siteUrl}/contact`,
-              areaServed: {
-                "@type": "Country",
-                name: "India",
-                identifier: "IN",
-              },
-              knowsAbout: [
-                "Indian E-Commerce Promo Codes",
-                "Credit Card Instant Discounts",
-                "No-Cost EMI GST Calculations",
-                "UPI Cashback Offers",
+                {
+                  "@type": "Organization",
+                  "@id": `${siteUrl}#organization`,
+                  name: "CouponHub",
+                  alternateName: "CouponHub India",
+                  url: siteUrl,
+                  logo: {
+                    "@type": "ImageObject",
+                    url: `${siteUrl}/logo.jpg`,
+                  },
+                  publishingPrinciples: `${siteUrl}/editorial-policy`,
+                  correctionsPolicy: `${siteUrl}/contact`,
+                  areaServed: {
+                    "@type": "Country",
+                    name: "India",
+                    identifier: "IN",
+                  },
+                  knowsAbout: [
+                    "Indian E-Commerce Promo Codes",
+                    "Credit Card Instant Discounts",
+                    "No-Cost EMI GST Calculations",
+                    "5% Cashback Credit Cards India",
+                  ],
+                  contactPoint: {
+                    "@type": "ContactPoint",
+                    contactType: "customer support",
+                    email: "support@couponhub.store",
+                    url: `${siteUrl}/contact`,
+                    availableLanguage: ["English"],
+                  },
+                },
               ],
-              contactPoint: {
-                "@type": "ContactPoint",
-                contactType: "customer support",
-                email: "support@couponhub.store",
-                url: `${siteUrl}/contact`,
-                availableLanguage: ["English"]
-              }
-            })
+            }),
           }}
         />
       </body>

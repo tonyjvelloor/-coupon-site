@@ -15,6 +15,7 @@ import { ScrollTracker } from "@/components/ui/ScrollTracker";
 // Store Composition Modules
 import { StoreHero } from "@/components/modules/store/StoreHero";
 import { ShoppingIntelligenceSummary } from "@/components/modules/store/ShoppingIntelligenceSummary";
+import { StoreAeoAnswerBox } from "@/components/modules/store/StoreAeoAnswerBox";
 import { SavingsStrategy } from "@/components/modules/store/SavingsStrategy";
 import { OfferFeed } from "@/components/modules/store/OfferFeed";
 import { AdditionalSavings } from "@/components/modules/store/AdditionalSavings";
@@ -130,14 +131,30 @@ export default async function StorePage({ params }: PageProps) {
     }));
 
     const bestDeal = activeCoupons.length > 0 ? activeCoupons[0] : null;
+    const topCodeCoupon = activeCoupons.find((c) => Boolean(cleanCouponCode(c.code))) || null;
+    const bestVerifiedCode = cleanCouponCode(topCodeCoupon?.code);
+    const promoCodeCount = activeCoupons.filter((c) => Boolean(cleanCouponCode(c.code))).length;
     const summaryRows = activeCoupons.slice(0, 5);
     const hasStudent = store.contents.some(c => c.type === 'STUDENT');
+    const { fullMonthYear } = getCurrentMonthYear();
+    const verifiedDateLabel = new Intl.DateTimeFormat("en-IN", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+    }).format(new Date());
 
     const lastCheckedText = activeCoupons.length > 0 
         ? formatDistanceToNow(new Date(Math.max(...activeCoupons.map((c: any) => new Date(c.createdAt).getTime()))), { addSuffix: true }) 
         : "today";
 
     const bestBankOffer = bankOffers.length > 0 ? (bankOffers[0].discountDetails || (bankOffers[0] as any).discountValue) : undefined;
+    const uniqueBankLinks = Array.from(
+        new Map(
+            bankOffers
+                .filter((bo: any) => bo.bank?.slug && bo.bank?.name)
+                .map((bo: any) => [bo.bank.slug, { bankSlug: bo.bank.slug, bankName: bo.bank.name }])
+        ).values()
+    ) as Array<{ bankSlug: string; bankName: string }>;
 
     // Factual, Category-Aware FAQs
     const shippingContent = store.contents.find((c: any) => c.type === 'SHIPPING')?.content;
@@ -156,24 +173,26 @@ export default async function StorePage({ params }: PageProps) {
 
     const defaultFaqs = [
         {
-            question: `How do I redeem a verified ${store.name} coupon on CouponHub?`,
-            answer: `Find the ${store.name} coupon or deal you want on this page. Click 'Activate Deal' or 'Copy Code'. If a promo code is displayed, copy and paste it into the coupon code box during checkout on the ${store.name} website or app. For activated deals, your discount is applied automatically.`
+            question: `What is the best working ${store.name} coupon code in ${fullMonthYear}?`,
+            answer: bestVerifiedCode
+                ? `As of ${verifiedDateLabel}, the top working ${store.name} coupon code on CouponHub is ${bestVerifiedCode} for ${formatDiscountBadge(topCodeCoupon?.discountValue, topCodeCoupon?.discountType, topCodeCoupon?.title)} (${topCodeCoupon?.title}). CouponHub currently tracks ${activeCoupons.length} active ${store.name} offers including ${promoCodeCount} verified promo ${promoCodeCount === 1 ? "code" : "codes"}.`
+                : bestDeal?.discountValue
+                ? `As of ${verifiedDateLabel}, the best verified ${store.name} offer on CouponHub saves ${bestDeal.discountValue} across ${activeCoupons.length} active deals—no promo code is required because the discount applies directly through the verified offer link.`
+                : `Active ${store.name} discounts are updated daily on CouponHub based on live partner promotions and bank card campaigns.`
         },
         {
-            question: `What is the biggest discount available for ${store.name} in India today?`,
-            answer: bestDeal?.discountValue 
-                ? `Today, the highest verified discount available for ${store.name} on CouponHub is ${bestDeal.discountValue}. Our coupon catalog is refreshed daily to ensure validity.`
-                : `Discounts for ${store.name} change regularly based on ongoing seasonal campaigns. Check back frequently for the newest verified vouchers.`
+            question: `How do I apply a verified ${store.name} promo code at checkout?`,
+            answer: `Click 'Copy Code' or 'Activate Deal' on any active ${store.name} offer on CouponHub. Add qualifying items to your cart on the ${store.name} website or app, paste the copied code into the promo code field at checkout, and pay with an eligible bank card if a stackable offer is live.`
         },
         {
-            question: `Can I combine bank offers with ${store.name} promo codes?`,
+            question: `Can I stack bank card discounts with ${store.name} coupon codes?`,
             answer: bankOffers.length > 0
-                ? `Yes, ${store.name} currently features ${bankOffers.length} bank and wallet offers. Many merchants allow stacking instant card discounts (e.g., HDFC, ICICI, SBI, Axis Bank) on top of promo codes if your cart meets the minimum purchase threshold.`
-                : `Many online stores in India allow combining credit or debit card discounts (such as HDFC, ICICI, SBI, or Axis Bank) with coupon codes, provided your cart value satisfies the bank's promotional criteria.`
+                ? `Yes, ${store.name} currently features ${bankOffers.length} bank card offers on CouponHub (${uniqueBankLinks.map((b) => b.bankName).slice(0, 4).join(", ")}). Apply your ${store.name} promo code on the cart page first, verify the post-coupon total meets the bank minimum spend, and pay with your eligible credit or debit card.`
+                : `Many Indian online stores allow stacking HDFC, ICICI, SBI, or Axis Bank instant card discounts or 5% cashback cards on top of store promo codes, provided your post-coupon total meets the card promotion threshold.`
         },
         {
             question: `How does CouponHub verify ${store.name} coupons?`,
-            answer: `CouponHub verifies ${store.name} promo codes and discounts directly through merchant affiliate feeds, official partnerships, and regular checkout testing. Expired or non-functional codes are promptly removed.`
+            answer: `CouponHub verifies ${store.name} promo codes and deals through official affiliate feeds, daily expiry checks, and duplicate/placeholder scrubbing. Expired festive codes are removed automatically so shoppers only see active offers.`
         }
     ];
 
@@ -212,6 +231,25 @@ export default async function StorePage({ params }: PageProps) {
                     bestCouponValue={bestDeal?.discountValue || undefined}
                     bestCashbackValue={store.cashbackRate || undefined}
                     bestBankOfferValue={bestBankOffer}
+                />
+
+                {/* AEO Direct Answer + Visible 3-Step HowTo + Bank Stacking Links */}
+                <StoreAeoAnswerBox
+                    storeName={store.name}
+                    storeSlug={store.slug}
+                    activeOfferCount={activeCoupons.length}
+                    promoCodeCount={promoCodeCount}
+                    bestCode={bestVerifiedCode}
+                    bestDiscount={
+                        topCodeCoupon
+                            ? formatDiscountBadge(topCodeCoupon.discountValue, topCodeCoupon.discountType, topCodeCoupon.title)
+                            : bestDeal?.discountValue || null
+                    }
+                    bestTitle={topCodeCoupon?.title || bestDeal?.title || null}
+                    cashbackRate={store.cashbackRate}
+                    monthYear={fullMonthYear}
+                    verifiedDateLabel={verifiedDateLabel}
+                    bankLinks={uniqueBankLinks}
                 />
 
                 {/* STAGE 2: Savings Strategy Pipeline */}
@@ -296,156 +334,149 @@ export default async function StorePage({ params }: PageProps) {
 }
 
 
-// Helper to generate JSON-LD for Store
-function StoreSchema({ store, coupons, faqs = [] }: { store: any, coupons: any[], faqs?: any[] }) {
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store";
-    
-    const collectionSchema = {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        name: `${store.name} Coupons & Promo Codes`,
-        description: store.seoDescription || store.description || `Best coupons and offers for ${store.name}`,
-        url: `${siteUrl}/stores/${store.slug}`,
-        mainEntity: {
+// Unified Schema.org @graph JSON-LD for Store (SEO + AEO + GEO)
+function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]; faqs?: any[] }) {
+    const siteUrl = getSiteUrl();
+    const pageUrl = `${siteUrl}/stores/${store.slug}`;
+    const merchantId = `${pageUrl}#merchant`;
+    const absoluteLogo = store.logo
+        ? store.logo.startsWith("http")
+            ? store.logo
+            : `${siteUrl}${store.logo.startsWith("/") ? store.logo : `/${store.logo}`}`
+        : `${siteUrl}/logo.jpg`;
+
+    const latestModified =
+        coupons.length > 0
+            ? new Date(
+                  Math.max(
+                      ...coupons.map((c: any) =>
+                          new Date(c.updatedAt || c.createdAt || Date.now()).getTime()
+                      )
+                  )
+              ).toISOString()
+            : new Date().toISOString();
+
+    const graph: any[] = [
+        {
+            "@type": "CollectionPage",
+            "@id": `${pageUrl}#webpage`,
+            name: `${store.name} Coupons & Promo Codes`,
+            description:
+                store.seoDescription ||
+                store.description ||
+                `Verified ${store.name} coupon codes and deals in India.`,
+            url: pageUrl,
+            inLanguage: "en-IN",
+            dateModified: latestModified,
+            isPartOf: {
+                "@type": "WebSite",
+                "@id": `${siteUrl}#website`,
+                name: "CouponHub India",
+                url: siteUrl,
+            },
+            about: { "@id": merchantId },
+            breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+            speakable: {
+                "@type": "SpeakableSpecification",
+                cssSelector: ["h1", ".aeo-direct-answer", ".ai-store-summary"],
+            },
+            mainEntity: { "@id": `${pageUrl}#offers` },
+        },
+        {
+            "@type": "BreadcrumbList",
+            "@id": `${pageUrl}#breadcrumb`,
+            itemListElement: [
+                { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+                { "@type": "ListItem", position: 2, name: "Stores", item: `${siteUrl}/stores` },
+                { "@type": "ListItem", position: 3, name: store.name, item: pageUrl },
+            ],
+        },
+        {
+            "@type": "Organization",
+            "@id": merchantId,
+            name: store.name,
+            url: store.website || pageUrl,
+            logo: absoluteLogo,
+            areaServed: { "@type": "Country", name: "India", identifier: "IN" },
+        },
+        {
             "@type": "ItemList",
-            name: `${store.name} Offers`,
+            "@id": `${pageUrl}#offers`,
+            name: `${store.name} Verified Coupons & Deals`,
             numberOfItems: coupons.length,
-            itemListElement: coupons.slice(0, 15).map((coupon: any, index: number) => ({
-                "@type": "ListItem",
-                position: index + 1,
-                item: {
-                    "@type": "Offer",
-                    name: coupon.title,
-                    description: coupon.description || coupon.title,
-                    priceCurrency: "INR",
-                    price: "0",
-                    category: coupon.code ? "Promo Code" : "Deal",
-                    availability: "https://schema.org/InStock",
-                    areaServed: {
-                        "@type": "Country",
-                        name: "India",
-                        identifier: "IN"
+            itemListElement: coupons.slice(0, 15).map((coupon: any, index: number) => {
+                const code = cleanCouponCode(coupon.code);
+                return {
+                    "@type": "ListItem",
+                    position: index + 1,
+                    item: {
+                        "@type": "Offer",
+                        name: coupon.title,
+                        description: coupon.description || coupon.title,
+                        priceCurrency: "INR",
+                        availability: "https://schema.org/InStock",
+                        category: code ? "Promo Code" : "Deal",
+                        seller: { "@id": merchantId },
+                        url: pageUrl,
+                        ...(code ? { identifier: code } : {}),
+                        ...(coupon.expiresAt
+                            ? { validThrough: new Date(coupon.expiresAt).toISOString() }
+                            : {}),
                     },
-                    url: `${siteUrl}/stores/${store.slug}`
-                }
-            }))
-        }
-    };
-
-    const organizationSchema = {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        name: store.name,
-        url: store.website,
-        logo: store.logo || `${siteUrl}/logo.jpg`,
-        areaServed: "IN",
-    };
-
-    const merchantSchema = {
-        "@context": "https://schema.org",
-        "@type": "Store",
-        name: store.name,
-        url: store.website,
-        image: store.logo || `${siteUrl}/logo.jpg`,
-        description: store.description,
-        areaServed: {
-            "@type": "Country",
-            name: "India"
+                };
+            }),
         },
-        ...(coupons.length > 0 ? {
-            offers: {
-                "@type": "AggregateOffer",
-                offerCount: coupons.length,
-                priceCurrency: "INR",
-                lowPrice: 0,
-                highPrice: 0
-            }
-        } : {})
-    };
-
-    const webPageSchema = {
-        "@context": "https://schema.org",
-        "@type": "WebPage",
-        name: `${store.name} Coupons & Promo Codes`,
-        url: `${siteUrl}/stores/${store.slug}`,
-        inLanguage: "en-IN",
-        isPartOf: {
-            "@type": "WebSite",
-            name: "CouponHub",
-            url: siteUrl,
+        {
+            "@type": "HowTo",
+            "@id": `${pageUrl}#howto`,
+            name: `How to Apply a ${store.name} Promo Code & Stack Bank Offers`,
+            step: [
+                {
+                    "@type": "HowToStep",
+                    position: 1,
+                    name: "Copy a verified code",
+                    text: `Click Copy Code or Activate Deal on any active ${store.name} offer on CouponHub to open the store checkout link.`,
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 2,
+                    name: "Apply on the cart page",
+                    text: `Paste the promo code into the ${store.name} coupon box and verify the discounted cart subtotal.`,
+                },
+                {
+                    "@type": "HowToStep",
+                    position: 3,
+                    name: "Stack a bank card offer",
+                    text: "Pay with an eligible HDFC, ICICI, SBI, or Axis credit card or a flat 5% cashback card for extra savings.",
+                },
+            ],
         },
-        speakable: {
-            "@type": "SpeakableSpecification",
-            cssSelector: ["h1", ".ai-store-summary"],
-        },
-    };
+    ];
 
-    const breadcrumbSchema = {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-            {
-                "@type": "ListItem",
-                position: 1,
-                name: "Home",
-                item: siteUrl
-            },
-            {
-                "@type": "ListItem",
-                position: 2,
-                name: "Stores",
-                item: `${siteUrl}/stores`
-            },
-            {
-                "@type": "ListItem",
-                position: 3,
-                name: store.name,
-                item: `${siteUrl}/stores/${store.slug}`
-            }
-        ]
-    };
-
-    const faqSchema = {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: faqs.map((faq: any) => ({
-            "@type": "Question",
-            name: faq.question,
-            acceptedAnswer: {
-                "@type": "Answer",
-                text: faq.answer
-            }
-        }))
-    };
+    if (faqs.length > 0) {
+        graph.push({
+            "@type": "FAQPage",
+            "@id": `${pageUrl}#faq`,
+            mainEntity: faqs.map((faq: any) => ({
+                "@type": "Question",
+                name: faq.question,
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: faq.answer,
+                },
+            })),
+        });
+    }
 
     return (
-        <>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(collectionSchema) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(merchantSchema) }}
-            />
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }}
-            />
-            {faqs.length > 0 && (
-                <script
-                    type="application/ld+json"
-                    dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
-                />
-            )}
-        </>
+        <script
+            type="application/ld+json"
+            dangerouslySetInnerHTML={{
+                __html: JSON.stringify({
+                    "@context": "https://schema.org",
+                    "@graph": graph,
+                }),
+            }}
+        />
     );
 }

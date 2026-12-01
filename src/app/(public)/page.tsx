@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { getCurrentMonthYear } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
 
 // Modular Homepage Composition Layer
 import { HeroModule } from "@/components/modules/homepage/HeroModule";
@@ -29,12 +29,36 @@ const NewsletterModule = dynamic(
 export const revalidate = 21600; // 6h edge cache to keep Neon Free compute usage low
 
 export async function generateMetadata(): Promise<Metadata> {
+    const siteUrl = getSiteUrl();
     const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
+    const title = `CouponHub India: Verified Coupons, Bank Offers & Cards (${shortMonthYear})`;
+    const description = `Copy verified ${fullMonthYear} promo codes, instant bank card discounts, and 5% cashback credit card guides across 340+ Indian & global stores including AJIO, Klook, Croma, Tata CLiQ & Amazon.`;
+    const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+        `Verified Coupons & Bank Offers (${shortMonthYear})`
+    )}&description=${encodeURIComponent(
+        "1,600+ active verified promo codes, instant bank discounts & 5% cashback card calculators."
+    )}&type=home`;
+
     return {
-        title: `CouponHub | Verified Coupons, Bank Offers & Credit Card Deals in India (${shortMonthYear})`,
-        description: `Find verified ${fullMonthYear} coupon codes, Myntra EORS & winter sale deals, instant bank card discounts, and 5% cashback card guides for Amazon, Flipkart, Myntra, AJIO, Klook & 340+ stores.`,
+        title: { absolute: title },
+        description,
         alternates: {
-            canonical: process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store",
+            canonical: siteUrl,
+        },
+        openGraph: {
+            title,
+            description,
+            url: siteUrl,
+            siteName: "CouponHub India",
+            locale: "en_IN",
+            type: "website",
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImage],
         },
     };
 }

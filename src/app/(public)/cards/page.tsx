@@ -7,72 +7,102 @@ import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
 
 export const revalidate = 43200; // 12h static/ISR
 
-const siteUrl = getSiteUrl();
-const { fullMonthYear } = getCurrentMonthYear();
+export async function generateMetadata(): Promise<Metadata> {
+  const siteUrl = getSiteUrl();
+  const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
+  const title = `Best Shopping Credit Cards India (${shortMonthYear}): 5% Cashback`;
+  const description = `Compare India's best online shopping credit cards for ${fullMonthYear}: SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis & HDFC Millennia. Calculate net annual savings after fees and caps.`;
+  const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+    `Best Shopping Credit Cards India (${shortMonthYear})`
+  )}&description=${encodeURIComponent(
+    "Compare SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis & HDFC Millennia."
+  )}&type=cards`;
 
-export const metadata: Metadata = {
-  title: `Best Online Shopping Credit Cards in India (${fullMonthYear}) – Cashback & 10% Sale Cards`,
-  description:
-    "Compare India's best online shopping credit cards including SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis, and HDFC Millennia. Calculate estimated net annual savings after fees and caps.",
-  alternates: {
-    canonical: `${siteUrl}/cards`,
-  },
-  openGraph: {
-    title: `Best Online Shopping Credit Cards in India (${fullMonthYear})`,
-    description:
-      "Compare lifetime-free & 5% cashback credit cards for Amazon, Flipkart, Myntra, and Swiggy with an interactive annual savings estimator.",
-    url: `${siteUrl}/cards`,
-    siteName: "CouponHub India",
-    type: "website",
-    images: [
-      {
-        url: `${siteUrl}/api/og?title=${encodeURIComponent(
-          "Best Online Shopping Credit Cards India"
-        )}&description=${encodeURIComponent(
-          "Compare SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis & HDFC Millennia."
-        )}&type=cards`,
-        width: 1200,
-        height: 630,
-        alt: "Best Online Shopping Credit Cards India – CouponHub",
-      },
-    ],
-  },
-};
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: `${siteUrl}/cards`,
+    },
+    openGraph: {
+      title,
+      description,
+      url: `${siteUrl}/cards`,
+      siteName: "CouponHub India",
+      locale: "en_IN",
+      type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
+    },
+  };
+}
 
 export default function CreditCardsHubPage() {
-  const itemListSchema = {
-    "@context": "https://schema.org",
-    "@type": "ItemList",
-    name: `Best Online Shopping Credit Cards in India (${fullMonthYear})`,
-    url: `${siteUrl}/cards`,
-    numberOfItems: INDIAN_SHOPPING_CARDS.length,
-    itemListElement: INDIAN_SHOPPING_CARDS.map((card, i) => ({
-      "@type": "ListItem",
-      position: i + 1,
-      name: card.name,
-      description: `${card.headlineReward}. Fee: ${card.feeLabel}. ${card.feeWaiver}.`,
-    })),
-  };
+  const siteUrl = getSiteUrl();
+  const { fullMonthYear } = getCurrentMonthYear();
+  const pageUrl = `${siteUrl}/cards`;
 
-  const faqSchema = {
+  const faqs = [
+    {
+      question: "Which is the best credit card for online shopping across all Indian websites?",
+      answer:
+        "The SBI Cashback Credit Card offers a flat 5% statement cashback across almost all online merchants up to ₹5,000 per month. For a lifetime-free Amazon-focused option, Amazon Pay ICICI offers uncapped 5% cashback for Prime members.",
+    },
+    {
+      question: "Should I carry both a cashback credit card and a core bank card?",
+      answer:
+        "Yes. Co-branded cashback cards like Amazon Pay ICICI or SBI Cashback are frequently excluded from 10% festive instant discount banners. Pairing one 5% cashback card with a core bank card like HDFC Millennia or SBI SimplyCLICK covers both everyday purchases and mega sales.",
+    },
+  ];
+
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
+    "@graph": [
       {
-        "@type": "Question",
-        name: "Which is the best credit card for online shopping across all Indian websites?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "The SBI Cashback Credit Card offers a flat 5% statement cashback across almost all online merchants up to ₹5,000 per month. For a lifetime-free Amazon-focused option, Amazon Pay ICICI offers uncapped 5% cashback for Prime members.",
+        "@type": "CollectionPage",
+        "@id": `${pageUrl}#webpage`,
+        name: `Best Online Shopping Credit Cards in India (${fullMonthYear})`,
+        url: pageUrl,
+        inLanguage: "en-IN",
+        dateModified: new Date().toISOString(),
+        isPartOf: { "@type": "WebSite", name: "CouponHub India", url: siteUrl },
+        speakable: {
+          "@type": "SpeakableSpecification",
+          cssSelector: ["h1", ".aeo-direct-answer"],
         },
       },
       {
-        "@type": "Question",
-        name: "Should I carry both a cashback credit card and a core bank card?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Co-branded cashback cards like Amazon Pay ICICI or SBI Cashback are frequently excluded from 10% festive instant discount banners. Pairing one 5% cashback card with a core bank card like HDFC Millennia or SBI SimplyCLICK covers both everyday purchases and mega sales.",
-        },
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Bank Offers", item: `${siteUrl}/banks` },
+          { "@type": "ListItem", position: 3, name: "Shopping Credit Cards", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "ItemList",
+        name: `Best Online Shopping Credit Cards in India (${fullMonthYear})`,
+        url: pageUrl,
+        numberOfItems: INDIAN_SHOPPING_CARDS.length,
+        itemListElement: INDIAN_SHOPPING_CARDS.map((card, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name: card.name,
+          description: `${card.headlineReward}. Fee: ${card.feeLabel}. ${card.feeWaiver}.`,
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: faqs.map((f) => ({
+          "@type": "Question",
+          name: f.question,
+          acceptedAnswer: { "@type": "Answer", text: f.answer },
+        })),
       },
     ],
   };
@@ -110,7 +140,7 @@ export default function CreditCardsHubPage() {
             </h1>
           </div>
 
-          <p className="mt-3 text-slate-600 dark:text-slate-300 max-w-3xl text-base md:text-lg leading-relaxed">
+          <p className="aeo-direct-answer mt-3 text-slate-600 dark:text-slate-300 max-w-3xl text-base md:text-lg leading-relaxed">
             Pair the right credit card with verified CouponHub promo codes to save ₹10,000–₹30,000+ a year across Amazon, Flipkart, Myntra, Swiggy, and travel bookings.
           </p>
         </div>
@@ -158,15 +188,25 @@ export default function CreditCardsHubPage() {
             </tbody>
           </table>
         </section>
+        {/* Visible FAQ section matching FAQPage JSON-LD */}
+        <section className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 md:p-8 shadow-sm">
+          <h2 className="text-xl font-bold text-slate-900 dark:text-white mb-4">
+            Credit Card Stacking FAQs ({fullMonthYear})
+          </h2>
+          <div className="divide-y divide-slate-100 dark:divide-slate-800">
+            {faqs.map((faq) => (
+              <div key={faq.question} className="py-4 first:pt-0 last:pb-0">
+                <h3 className="text-base font-bold text-slate-900 dark:text-white">{faq.question}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed">{faq.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
       </div>
 
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
     </div>
   );

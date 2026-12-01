@@ -40,8 +40,11 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const shortMonthYear = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric' }).format(new Date());
     const fullMonthYear = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' }).format(new Date());
 
-    const title = `${store.name} ${bank.name} Credit Card Offer (${shortMonthYear}) - Extra Discount`;
-    const description = `Get 100% verified ${bank.name} credit and debit card offers for ${store.name} in ${fullMonthYear}. Combine bank discounts with ${store.name} coupons for maximum savings.`;
+    const title = `${store.name} ${bank.name} Card Offer (${shortMonthYear})`;
+    const description = `Verified ${bank.name} credit & debit card instant discounts on ${store.name} for ${fullMonthYear}. Stack bank offers with working ${store.name} promo codes.`;
+    const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+        `${store.name} × ${bank.name} Offers`
+    )}&description=${encodeURIComponent(description.slice(0, 110))}&type=bank`;
 
     return {
         title,
@@ -55,6 +58,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             url: `${siteUrl}/banks/${bank.slug}/${store.slug}`,
             siteName: "CouponHub India",
             type: "website",
+            images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title,
+            description,
+            images: [ogImage],
         },
     };
 }
@@ -86,29 +96,31 @@ export default async function BankStoreOfferPage({ params }: PageProps) {
                 },
             });
 
-            // 3. Fetch Coupons for the Store (optionally filtering by the bank name)
+            // 3. Fetch Coupons for the Store (filtering deletedAt: null & ordering by qualityScore)
             const bankKeyword = bank.name.replace(/Bank|Card/i, '').trim();
             bankCoupons = await prisma.coupon.findMany({
                 where: {
+                    deletedAt: null,
                     merchantIdentity: {
                         canonicalStoreId: store.id
                     },
                     bank: { contains: bankKeyword, mode: 'insensitive' },
                     OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
                 },
-                orderBy: { createdAt: 'desc' },
+                orderBy: [{ qualityScore: 'desc' }, { createdAt: 'desc' }],
                 take: 3,
             });
 
             // Fallback if no specific bank coupons exist: show best store coupons
             storeCoupons = await prisma.coupon.findMany({
                 where: {
+                    deletedAt: null,
                     merchantIdentity: {
                         canonicalStoreId: store.id
                     },
                     OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
                 },
-                orderBy: { isVerified: 'desc' },
+                orderBy: [{ isFeatured: 'desc' }, { qualityScore: 'desc' }],
                 take: bankCoupons.length > 0 ? 3 : 6,
             });
         }
@@ -325,20 +337,47 @@ export default async function BankStoreOfferPage({ params }: PageProps) {
                 </div>
             </div>
             
-            {/* JSON-LD Schema */}
+            {/* Unified Schema.org @graph JSON-LD */}
             <script
                 type="application/ld+json"
                 dangerouslySetInnerHTML={{
                     __html: JSON.stringify({
                         "@context": "https://schema.org",
-                        "@type": "WebPage",
-                        name: pageTitle,
-                        description: pageDescription,
-                        publisher: {
-                            "@type": "Organization",
-                            name: "CouponHub India",
-                            url: siteUrl
-                        }
+                        "@graph": [
+                            {
+                                "@type": "WebPage",
+                                "@id": `${siteUrl}/banks/${bank.slug}/${store.slug}#webpage`,
+                                name: pageTitle,
+                                description: pageDescription,
+                                url: `${siteUrl}/banks/${bank.slug}/${store.slug}`,
+                                inLanguage: "en-IN",
+                                dateModified: new Date().toISOString(),
+                                isPartOf: { "@type": "WebSite", name: "CouponHub India", url: siteUrl },
+                                speakable: {
+                                    "@type": "SpeakableSpecification",
+                                    cssSelector: ["h1", "p"],
+                                },
+                            },
+                            {
+                                "@type": "BreadcrumbList",
+                                itemListElement: [
+                                    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+                                    { "@type": "ListItem", position: 2, name: "Banks", item: `${siteUrl}/banks` },
+                                    { "@type": "ListItem", position: 3, name: bank.name, item: `${siteUrl}/banks/${bank.slug}` },
+                                    { "@type": "ListItem", position: 4, name: store.name, item: `${siteUrl}/banks/${bank.slug}/${store.slug}` },
+                                ],
+                            },
+                            {
+                                "@type": "HowTo",
+                                name: `How to use ${bank.name} offers on ${store.name}`,
+                                step: [
+                                    { "@type": "HowToStep", position: 1, text: `Copy a stackable ${store.name} coupon code from CouponHub.` },
+                                    { "@type": "HowToStep", position: 2, text: `Proceed to ${store.name}'s checkout and paste the code to apply your base discount.` },
+                                    { "@type": "HowToStep", position: 3, text: `On the payment screen, select Credit/Debit card and enter your ${bank.name} card details.` },
+                                    { "@type": "HowToStep", position: 4, text: `Confirm the ${bank.name} instant discount or cashback applies to your final payable amount.` },
+                                ],
+                            },
+                        ],
                     })
                 }}
             />

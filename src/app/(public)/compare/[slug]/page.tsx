@@ -45,6 +45,9 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const isCurated = CURATED_COMPARE_PAIRS.some((p) => p.slug === slug);
   const title = `${store1.name} vs ${store2.name}: Coupons & Offers (${shortMonthYear})`;
   const description = `${store1.name} (${store1.activeOfferCount} live offers) vs ${store2.name} (${store2.activeOfferCount} live offers). Compare verified promo codes, shipping, returns, and bank card discounts side-by-side.`;
+  const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+    `${store1.name} vs ${store2.name}`
+  )}&description=${encodeURIComponent(description.slice(0, 110))}&type=compare`;
 
   return {
     title,
@@ -56,7 +59,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description,
       url: `${siteUrl}/compare/${slug}`,
       siteName: "CouponHub India",
+      locale: "en_IN",
       type: "website",
+      images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [ogImage],
     },
   };
 }
@@ -83,7 +94,11 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
         merchantIdentity: {
           include: {
             coupons: {
-              where: { OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+              where: {
+                deletedAt: null,
+                OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+              },
+              orderBy: { qualityScore: "desc" },
               take: 3
             }
           }

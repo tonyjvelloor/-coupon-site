@@ -3,6 +3,9 @@ import { prisma } from "@/lib/db";
 import { getAllBlogPosts } from "@/lib/blog-data";
 import { getAllSaleEvents } from "@/lib/events-data";
 import { CURATED_COMPARE_PAIRS } from "@/lib/compare-pairs";
+import { INDIAN_SHOPPING_CARDS } from "@/lib/credit-cards-data";
+import { couponService } from "@/lib/services/coupon.service";
+import { cleanCouponCode, formatDiscountBadge } from "@/lib/coupon-ranking";
 import { getSiteUrl, getCurrentMonthYear } from "@/lib/seo-utils";
 import {
     FALLBACK_BANKS,
@@ -10,22 +13,37 @@ import {
     getFallbackCouponsByStoreSlug,
 } from "@/lib/fallback-catalog";
 
-export const revalidate = 43200; // 12h cache for AI crawlers to save Neon compute hours
+export const revalidate = 21600; // 6h cache for AI crawlers to keep freshness high & Neon usage low
 
 export async function GET() {
     const siteUrl = getSiteUrl();
     const { fullMonthYear } = getCurrentMonthYear();
     const now = new Date();
 
+    let activeStoresCount = 340;
+    let activeCouponsCount = 1640;
+    let activePromoCodesCount = 500;
     let stores: any[] = [];
     let banks: any[] = [];
+    let topVerifiedCodes: any[] = [];
 
     try {
-        [stores, banks] = await Promise.all([
+        const [sCnt, cCnt, codeCnt, dbStores, dbBanks, bestCoupons] = await Promise.all([
+            prisma.store.count({ where: { isActive: true, activeOfferCount: { gt: 0 } } }),
+            prisma.coupon.count({
+                where: { deletedAt: null, OR: [{ expiresAt: null }, { expiresAt: { gt: now } }] },
+            }),
+            prisma.coupon.count({
+                where: {
+                    deletedAt: null,
+                    code: { not: null },
+                    OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
+                },
+            }),
             prisma.store.findMany({
                 where: { isActive: true, activeOfferCount: { gt: 0 } },
-                orderBy: [{ activeOfferCount: "desc" }, { clicks: "desc" }],
-                take: 30,
+                orderBy: [{ isFeatured: "desc" }, { activeOfferCount: "desc" }, { clicks: "desc" }],
+                take: 40,
                 include: {
                     storeCategories: { include: { category: { select: { name: true, slug: true } } } },
                     merchantIdentity: {
@@ -35,7 +53,7 @@ export async function GET() {
                                     deletedAt: null,
                                     OR: [{ expiresAt: null }, { expiresAt: { gt: now } }],
                                 },
-                                orderBy: { qualityScore: "desc" },
+                                orderBy: [{ isFeatured: "desc" }, { qualityScore: "desc" }],
                                 take: 5,
                             },
                         },
@@ -51,7 +69,26 @@ export async function GET() {
                     _count: { select: { bankOffers: { where: { isActive: true } } } },
                 },
             }),
+            couponService.getBestCoupons(30, 2).catch(() => []),
         ]);
+
+        if (sCnt > 0) activeStoresCount = sCnt;
+        if (cCnt > 0) activeCouponsCount = cCnt;
+        if (codeCnt > 0) activePromoCodesCount = codeCnt;
+        stores = dbStores;
+        banks = dbBanks;
+        topVerifiedCodes = bestCoupons
+            .filter((c) => Boolean(cleanCouponCode(c.code)))
+            .slice(0, 20)
+            .map((c) => ({
+                storeName: c.merchantName,
+                storeSlug: c.merchantSlug,
+                storeUrl: `${siteUrl}/stores/${c.merchantSlug}`,
+                code: cleanCouponCode(c.code),
+                savings: formatDiscountBadge(c.discountValue, c.discountType, c.title),
+                title: c.title,
+                validThrough: c.expiresAt ? new Date(c.expiresAt).toISOString() : null,
+            }));
     } catch (e) {
         console.warn("[ai-index.json] DB error, using fallback catalog:", e);
     }
@@ -63,6 +100,7 @@ export async function GET() {
             activeOfferCount: s.offerCount,
             cashbackRate: s.cashbackRate,
             description: s.description,
+            isFeatured: s.isFeatured,
             storeCategories: [{ category: { name: s.primaryCategory, slug: s.categorySlug } }],
             merchantIdentity: {
                 coupons: getFallbackCouponsByStoreSlug(s.slug),
@@ -80,9 +118,16 @@ export async function GET() {
     ]);
 
     const payload = {
-        schemaVersion: "1.0",
-        generatedAt: new Date().toISOString(),
+        schemaVersion: "2.0",
+        generatedAt: now.toISOString(),
         period: fullMonthYear,
+        country: "IN",
+        currency: "INR",
+        stats: {
+            activeStoresCount,
+            activeCouponsCount,
+            activePromoCodesCount,
+        },
         publisher: {
             name: "CouponHub India",
             operator: "TheBrandManiacs",
@@ -92,6 +137,18 @@ export async function GET() {
             editorialPolicy: `${siteUrl}/editorial-policy`,
             verificationProcess: `${siteUrl}/how-we-verify`,
         },
+        topVerifiedCodes,
+        creditCards: INDIAN_SHOPPING_CARDS.map((card) => ({
+            name: card.name,
+            issuer: card.issuer,
+            headlineReward: card.headlineReward,
+            annualFee: card.feeLabel,
+            feeWaiver: card.feeWaiver,
+            bestForStores: card.bestForStores.map((s) => s.name),
+            pros: card.pros,
+            hubUrl: `${siteUrl}/cards`,
+            bankOffersUrl: `${siteUrl}/banks/${card.bankSlug}`,
+        })),
         tools: [
             {
                 name: "Best Online Shopping Credit Cards Hub India",
@@ -121,16 +178,17 @@ export async function GET() {
             name: s.name,
             slug: s.slug,
             url: `${siteUrl}/stores/${s.slug}`,
+            isFeaturedPartner: Boolean(s.isFeatured),
             category: s.storeCategories[0]?.category?.name || "Retail",
             activeOfferCount: s.activeOfferCount,
             cashbackRate: s.cashbackRate || null,
             description: s.description || null,
             topOffers: (s.merchantIdentity?.coupons || []).map((c: any) => ({
                 title: c.title,
-                code: c.code || null,
-                discountValue: c.discountValue || null,
-                type: c.type,
-                expiresAt: c.expiresAt ? new Date(c.expiresAt).toISOString() : null,
+                code: cleanCouponCode(c.code),
+                savings: formatDiscountBadge(c.discountValue, c.discountType, c.title),
+                type: cleanCouponCode(c.code) ? "coupon" : "deal",
+                validThrough: c.expiresAt ? new Date(c.expiresAt).toISOString() : null,
             })),
         })),
         banks: banks.map((b) => ({
@@ -162,6 +220,7 @@ export async function GET() {
     return NextResponse.json(payload, {
         headers: {
             "Cache-Control": "public, max-age=3600, s-maxage=3600, stale-while-revalidate=86400",
+            "Access-Control-Allow-Origin": "*",
         },
     });
 }

@@ -7,44 +7,81 @@ import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 import { getSiteUrl } from "@/lib/seo-utils";
 
 const siteUrl = getSiteUrl();
+const calcOgImage = `${siteUrl}/api/og?title=${encodeURIComponent(
+  "Bank Discount vs 5% Cashback Calculator"
+)}&description=${encodeURIComponent(
+  "Compare 10% instant card discounts, 5% cashback cards & hidden 18% GST on No-Cost EMI."
+)}&type=tool`;
 
 export const metadata: Metadata = {
-  title: "Credit Card Instant Discount vs Cashback Calculator (India 2026)",
+  title: "Card Instant Discount vs Cashback Calculator (India)",
   description:
-    "Compare 10% instant bank discount cards (HDFC, SBI, ICICI) against 5% cashback credit cards and hidden No-Cost EMI GST fees before checking out.",
+    "Compare 10% instant bank discount cards (HDFC, SBI, ICICI) against 5% cashback credit cards and hidden 18% No-Cost EMI GST fees before checking out.",
   alternates: {
     canonical: `${siteUrl}/tools/card-vs-cashback-calculator`,
   },
   openGraph: {
-    title: "Credit Card Instant Discount vs Cashback Calculator | CouponHub India",
+    title: "Card Instant Discount vs Cashback Calculator (India)",
     description:
       "Find out whether an instant bank card offer or a flat 5% cashback card saves you more — including hidden No-Cost EMI 18% GST fees.",
     url: `${siteUrl}/tools/card-vs-cashback-calculator`,
     siteName: "CouponHub India",
+    locale: "en_IN",
     type: "website",
+    images: [{ url: calcOgImage, width: 1200, height: 630, alt: "CouponHub Card Discount vs Cashback Calculator" }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Card Instant Discount vs Cashback Calculator (India)",
+    description: "Compare 10% capped bank discounts, 5% cashback cards & 18% GST on No-Cost EMI.",
+    images: [calcOgImage],
   },
 };
 
 export default function CardVsCashbackCalculatorPage() {
-  const faqSchema = {
+  const pageUrl = `${siteUrl}/tools/card-vs-cashback-calculator`;
+  const schemaGraph = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: [
+    "@graph": [
       {
-        "@type": "Question",
-        name: "Should I pick a 10% instant bank discount or a 5% cashback credit card?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "On smaller or mid-range carts up to ₹30,000, a 10% instant discount up to ₹1,500 usually beats a 5% cashback card. Above ₹35,000–₹40,000, when the instant discount hits its ₹1,500–₹2,000 cap, an uncapped or ₹5,000-capped 5% cashback card like SBI Cashback or Amazon Pay ICICI saves more.",
-        },
+        "@type": "WebApplication",
+        name: "CouponHub Bank Instant Discount vs Cashback Card Calculator",
+        url: pageUrl,
+        inLanguage: "en-IN",
+        applicationCategory: "FinanceApplication",
+        operatingSystem: "Any",
+        offers: { "@type": "Offer", price: "0", priceCurrency: "INR" },
+        description:
+          "Compare capped 10% instant bank card discounts against flat 5% cashback credit cards and hidden 18% GST fees on No-Cost EMI in India.",
       },
       {
-        "@type": "Question",
-        name: "Are there hidden charges on No-Cost EMI in India?",
-        acceptedAnswer: {
-          "@type": "Answer",
-          text: "Yes. Even though merchants discount the interest upfront on No-Cost EMI, Indian banks still levy 18% GST on the monthly interest component plus a one-time processing fee (usually ₹199 + 18% GST), and typically do not award base reward points on EMI transactions.",
-        },
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: "Tools", item: `${siteUrl}/tools` },
+          { "@type": "ListItem", position: 3, name: "Card Discount vs Cashback Calculator", item: pageUrl },
+        ],
+      },
+      {
+        "@type": "FAQPage",
+        mainEntity: [
+          {
+            "@type": "Question",
+            name: "Should I pick a 10% instant bank discount or a 5% cashback credit card?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "On smaller or mid-range carts up to ₹30,000, a 10% instant discount up to ₹1,500 usually beats a 5% cashback card. Above ₹35,000–₹40,000, when the instant discount hits its ₹1,500–₹2,000 cap, an uncapped or ₹5,000-capped 5% cashback card like SBI Cashback or Amazon Pay ICICI saves more.",
+            },
+          },
+          {
+            "@type": "Question",
+            name: "Are there hidden charges on No-Cost EMI in India?",
+            acceptedAnswer: {
+              "@type": "Answer",
+              text: "Yes. Even though merchants discount the interest upfront on No-Cost EMI, Indian banks still levy 18% GST on the monthly interest component plus a one-time processing fee (usually ₹199 + 18% GST), and typically do not award base reward points on EMI transactions.",
+            },
+          },
+        ],
       },
     ],
   };
@@ -53,7 +90,7 @@ export default function CardVsCashbackCalculatorPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-950 pb-20 transition-colors duration-300">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
       />
 
       {/* Header & Breadcrumbs */}
