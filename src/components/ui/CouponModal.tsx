@@ -8,6 +8,7 @@ import { trackEvent } from "@/lib/analytics";
 import { voteCouponAction } from "@/app/actions/coupon";
 import confetti from "canvas-confetti";
 import { formatDistanceToNow } from "date-fns";
+import { resolveDirectAffiliateUrl, logOutboundBeacon } from "@/lib/outbound";
 
 interface CouponModalProps {
   coupon: {
@@ -16,6 +17,7 @@ interface CouponModalProps {
     code?: string;
     description?: string;
     affiliateUrl: string;
+    storeId?: string | null;
     storeName: string;
     storeLogo?: string;
     source?: string;
@@ -28,20 +30,15 @@ interface CouponModalProps {
   onClose: () => void;
 }
 
-function buildMonetizedOutUrl(rawUrl: string, couponId: string, source: string): string {
-  if (!rawUrl) return "/stores";
-  if (rawUrl.startsWith("/out?")) return rawUrl;
-  if (rawUrl.startsWith("/")) return rawUrl;
-  return `/out?url=${encodeURIComponent(rawUrl)}&couponId=${encodeURIComponent(couponId)}&source=${encodeURIComponent(source)}`;
-}
-
 export function CouponModal({ coupon, onClose }: CouponModalProps) {
   const [copied, setCopied] = useState(false);
   const [openedStore, setOpenedStore] = useState(false);
   const [vote, setVote] = useState<"up" | "down" | null>(null);
 
   const source = coupon.source || "coupon-modal";
-  const outUrl = buildMonetizedOutUrl(coupon.affiliateUrl, coupon.id, source);
+  const [{ url: outUrl, subid }] = useState(() =>
+    resolveDirectAffiliateUrl(coupon.affiliateUrl, source)
+  );
 
   const handleVote = async (type: "up" | "down") => {
     if (vote) return;
@@ -93,7 +90,15 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
     if (shouldOpenTab && !openedStore) {
       setOpenedStore(true);
       trackEvent("modal_continue_clicked", { storeName: coupon.storeName, source });
-      // Open monetized /out redirect in a new tab so the copied code stays visible here
+      logOutboundBeacon({
+        rawUrl: coupon.affiliateUrl,
+        couponId: coupon.id,
+        storeId: coupon.storeId || null,
+        source,
+        subid,
+        affiliateUrl: outUrl,
+      });
+      // Open direct monetized affiliate link immediately in a new tab
       window.open(outUrl, "_blank", "noopener,noreferrer");
     }
   };
@@ -266,6 +271,14 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
             onClick={() => {
               setOpenedStore(true);
               trackEvent("modal_continue_clicked", { storeName: coupon.storeName, source });
+              logOutboundBeacon({
+                rawUrl: coupon.affiliateUrl,
+                couponId: coupon.id,
+                storeId: coupon.storeId || null,
+                source,
+                subid,
+                affiliateUrl: outUrl,
+              });
             }}
             className="w-full flex items-center justify-center gap-2 h-12 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm transition-all shadow-sm active:scale-[0.98]"
           >

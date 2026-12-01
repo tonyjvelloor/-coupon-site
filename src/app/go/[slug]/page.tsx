@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { notFound } from "next/navigation";
+import { after } from "next/server";
 import Link from "next/link";
 import { ExternalLink, ShieldCheck, Clock, ArrowRight, Store as StoreIcon } from "lucide-react";
 import RedirectCountdown from "./RedirectCountdown";
@@ -87,16 +88,19 @@ export default async function CampaignRedirectPage({ params }: Props) {
         notFound();
     }
 
-    // Increment click count safely (never fail redirect if DB write fails)
+    // Increment click count asynchronously after response flushes
     if (!campaignLink.isFallback) {
-        try {
-            await prisma.campaignLink.update({
-                where: { id: campaignLink.id },
-                data: { clicks: { increment: 1 } },
-            });
-        } catch (err) {
-            console.warn(`[go/${cleanSlug}] click count update skipped:`, err);
-        }
+        const linkId = campaignLink.id;
+        after(async () => {
+            try {
+                await prisma.campaignLink.update({
+                    where: { id: linkId },
+                    data: { clicks: { increment: 1 } },
+                });
+            } catch (err) {
+                console.warn(`[go/${cleanSlug}] click count update skipped:`, err);
+            }
+        });
     }
 
     // Build final URL with optional UTM parameters

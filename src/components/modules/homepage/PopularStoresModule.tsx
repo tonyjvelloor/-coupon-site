@@ -20,7 +20,7 @@ export async function PopularStoresModule() {
         popularStores = await prisma.store.findMany({
             where: { isActive: true, activeOfferCount: { gt: 0 } },
             take: 6,
-            orderBy: [{ clicks: "desc" }, { activeOfferCount: "desc" }],
+            orderBy: [{ isFeatured: "desc" }, { activeOfferCount: "desc" }, { clicks: "desc" }],
         });
     } catch (err) {
         console.error("[PopularStoresModule] DB query failed, using fallback stores:", err);

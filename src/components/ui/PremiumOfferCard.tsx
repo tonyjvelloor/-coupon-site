@@ -9,6 +9,7 @@ import { useCouponModal } from "../providers/CouponModalProvider";
 import confetti from "canvas-confetti";
 import { SavingsBadge } from "./DesignBadges";
 import { cleanCouponCode, formatDiscountBadge } from "@/lib/coupon-ranking";
+import { openInstantAffiliateLink } from "@/lib/outbound";
 
 interface PremiumOfferCardProps {
     coupon: {
@@ -106,8 +107,12 @@ export function PremiumOfferCard({
             source: clickSource,
         });
 
-        const outUrl = `/out?url=${encodeURIComponent(coupon.affiliateUrl)}&storeId=${coupon.storeId || "none"}&couponId=${coupon.id}&source=${encodeURIComponent(clickSource)}&type=code`;
-        window.open(outUrl, "_blank", "noopener,noreferrer");
+        openInstantAffiliateLink({
+            rawUrl: coupon.affiliateUrl,
+            storeId: coupon.storeId || null,
+            couponId: coupon.id,
+            source: clickSource,
+        });
     };
 
     const handleGetDeal = () => {
@@ -124,8 +129,12 @@ export function PremiumOfferCard({
             source: clickSource,
         });
 
-        const outUrl = `/out?url=${encodeURIComponent(coupon.affiliateUrl)}&storeId=${coupon.storeId || "none"}&couponId=${coupon.id}&source=${encodeURIComponent(clickSource)}&type=deal`;
-        window.open(outUrl, "_blank", "noopener,noreferrer");
+        openInstantAffiliateLink({
+            rawUrl: coupon.affiliateUrl,
+            storeId: coupon.storeId || null,
+            couponId: coupon.id,
+            source: clickSource,
+        });
     };
 
     return (

@@ -8,6 +8,7 @@ import confetti from "canvas-confetti";
 import { ArrowRight, Check, CheckCircle2, Copy, ExternalLink, Heart, ShieldCheck, Tag, TrendingUp } from "lucide-react";
 import { useCouponModal } from "@/components/providers/CouponModalProvider";
 import { cleanCouponCode, formatDiscountBadge } from "@/lib/coupon-ranking";
+import { openInstantAffiliateLink } from "@/lib/outbound";
 
 export interface StoreHeroProps {
     store: any;
@@ -36,7 +37,6 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastCheckedText }: S
     const handleActivateBestOffer = (e: React.MouseEvent) => {
         if (!bestDeal) return;
         const clickSource = bestCode ? "store-hero-copy" : "store-hero-deal";
-        const outUrl = `/out?url=${encodeURIComponent(bestDeal.affiliateUrl)}&couponId=${bestDeal.id}&storeId=${store.id}&source=${encodeURIComponent(clickSource)}&type=${bestCode ? "code" : "deal"}`;
 
         if (bestCode) {
             navigator.clipboard?.writeText(bestCode).catch(() => {});
@@ -69,7 +69,12 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastCheckedText }: S
             source: clickSource,
         });
 
-        window.open(outUrl, "_blank", "noopener,noreferrer");
+        openInstantAffiliateLink({
+            rawUrl: bestDeal.affiliateUrl,
+            storeId: store.id,
+            couponId: bestDeal.id,
+            source: clickSource,
+        });
     };
 
     return (

@@ -84,6 +84,8 @@ export default function RootLayout({
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link rel="preconnect" href="https://linksredirect.com" />
+        <link rel="dns-prefetch" href="https://linksredirect.com" />
         <link rel="dns-prefetch" href="https://pagead2.googlesyndication.com" />
         <link rel="dns-prefetch" href="https://cdn0.cuelinks.com" />
         <link rel="alternate" type="text/plain" title="LLMs Context Index" href="/llms.txt" />

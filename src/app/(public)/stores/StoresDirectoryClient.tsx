@@ -39,7 +39,10 @@ export default function StoresDirectoryClient({ stores, categories }: StoresDire
     }, [stores, searchQuery, selectedCategory]);
 
     const trendingStores = useMemo(() => {
-        return stores.filter(s => s.isFeatured).slice(0, 8);
+        return stores
+            .filter((s) => s.isFeatured)
+            .sort((a, b) => b.offerCount - a.offerCount)
+            .slice(0, 8);
     }, [stores]);
 
     const storesByLetter = useMemo(() => {

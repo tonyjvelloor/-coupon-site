@@ -396,6 +396,15 @@ export function monetizeAffiliateUrl(rawUrl: string, subid: string, cuelinksId =
     }
 
     const host = parsed.hostname.toLowerCase();
+
+    // Strip fake placeholder seed params that would otherwise trick affiliate detection and leak 100% of clicks
+    if (parsed.searchParams.get("affid")?.toLowerCase() === "couponhub") {
+        parsed.searchParams.delete("affid");
+    }
+    if (parsed.searchParams.get("tag")?.toLowerCase() === "couponhub-21") {
+        parsed.searchParams.delete("tag");
+    }
+
     const isAlreadyAffiliate =
         KNOWN_AFFILIATE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) ||
         parsed.searchParams.has("tag") ||

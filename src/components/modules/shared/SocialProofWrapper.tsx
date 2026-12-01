@@ -2,14 +2,14 @@ import { prisma } from "@/lib/db";
 import { SocialProofToast } from "./SocialProofToast";
 
 const FALLBACK_STORES = [
-  { name: "Amazon", logo: "/images/stores/amazon.png" },
-  { name: "Flipkart", logo: "/images/stores/flipkart.png" },
-  { name: "Myntra", logo: "/images/stores/myntra.png" },
-  { name: "Ajio", logo: "/images/stores/ajio.png" },
-  { name: "Swiggy", logo: "/images/stores/swiggy.png" },
-  { name: "Zomato", logo: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Zomato_Logo.svg" },
-  { name: "Tata CLiQ", logo: null },
-  { name: "Nykaa", logo: null },
+  { name: "Amazon", logo: "/images/stores/amazon.svg" },
+  { name: "Flipkart", logo: "/images/stores/flipkart.svg" },
+  { name: "Myntra", logo: "/images/stores/myntra.svg" },
+  { name: "AJIO", logo: "/images/stores/ajio.svg" },
+  { name: "Swiggy", logo: "/images/stores/swiggy.svg" },
+  { name: "Zomato", logo: "/images/stores/zomato.svg" },
+  { name: "Tata CLiQ", logo: "/images/stores/tata-cliq.jpg" },
+  { name: "Nykaa Beauty", logo: "/images/stores/nykaa-beauty.jpg" },
 ];
 
 export async function SocialProofWrapper() {

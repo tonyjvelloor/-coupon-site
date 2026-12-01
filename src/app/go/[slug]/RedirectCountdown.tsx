@@ -12,9 +12,9 @@ export default function RedirectCountdown({ destinationUrl, storeName }: Redirec
     const [progress, setProgress] = useState(0);
     const hasRedirected = useRef(false);
 
-    // Fast redirect - 1.5 seconds total (just enough for content to render for bots)
-    const REDIRECT_TIME_MS = 1500;
-    const INTERVAL_MS = 50;
+    // Instant redirect - 300ms (no sluggish wait while still letting UI paint cleanly)
+    const REDIRECT_TIME_MS = 300;
+    const INTERVAL_MS = 30;
 
     useEffect(() => {
         const startTime = Date.now();

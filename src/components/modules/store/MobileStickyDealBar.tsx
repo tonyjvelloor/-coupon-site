@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { Check, Copy, ExternalLink, Sparkles, X } from "lucide-react";
 import { trackEvent } from "@/lib/analytics";
+import { openInstantAffiliateLink } from "@/lib/outbound";
 
 interface MobileStickyDealBarProps {
   storeId: string;
@@ -42,12 +43,6 @@ export function MobileStickyDealBar({
 
   if (dismissed || !visible) return null;
 
-  const outUrl = `/out?url=${encodeURIComponent(affiliateUrl)}&storeId=${encodeURIComponent(
-    storeId
-  )}&couponId=${encodeURIComponent(couponId)}&source=mobile-sticky-bar&type=${
-    code ? "code" : "deal"
-  }`;
-
   const handleAction = () => {
     if (code) {
       navigator.clipboard?.writeText(code).catch(() => {});
@@ -57,7 +52,12 @@ export function MobileStickyDealBar({
     } else {
       trackEvent("mobile_sticky_deal_clicked", { couponId, storeName });
     }
-    window.open(outUrl, "_blank", "noopener,noreferrer");
+    openInstantAffiliateLink({
+      rawUrl: affiliateUrl,
+      storeId,
+      couponId,
+      source: "mobile-sticky-bar",
+    });
   };
 
   return (
