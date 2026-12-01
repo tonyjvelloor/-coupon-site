@@ -38,8 +38,8 @@ export function Header({ categories = [] }: { categories?: Category[] }) {
                     
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3 shrink-0 group">
-                        <div className="w-10 h-10 sm:w-12 sm:h-12 relative flex items-center justify-center transition-transform group-hover:scale-105">
-                            <Image unoptimized src="/logo.jpg" alt="CouponHub Logo" fill className="object-contain rounded-xl shadow-sm" priority />
+                        <div className="w-10 h-10 sm:w-12 sm:h-12 relative flex items-center justify-center bg-white rounded-xl border border-slate-200/80 shadow-sm transition-transform group-hover:scale-105 overflow-hidden">
+                            <Image unoptimized src="/brand-logo.png" alt="CouponHub Logo" fill className="object-contain p-1" priority />
                         </div>
                         <span className="text-xl sm:text-2xl font-headline-lg font-bold text-gray-900 dark:text-white tracking-tight hidden sm:block">CouponHub</span>
                     </Link>

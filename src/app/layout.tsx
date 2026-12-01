@@ -194,7 +194,7 @@ export default function RootLayout({
                   url: siteUrl,
                   logo: {
                     "@type": "ImageObject",
-                    url: `${siteUrl}/logo.jpg`,
+                    url: `${siteUrl}/brand-logo.png`,
                   },
                   publishingPrinciples: `${siteUrl}/editorial-policy`,
                   correctionsPolicy: `${siteUrl}/contact`,

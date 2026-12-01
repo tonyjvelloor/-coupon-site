@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         },
         headline: post.seoTitle || post.title,
         description: post.seoDescription || post.excerpt || post.content.substring(0, 160),
-        image: post.coverImage ? [post.coverImage] : [`${siteUrl}/logo.jpg`],
+        image: post.coverImage ? [post.coverImage] : [`${siteUrl}/brand-logo.png`],
         author: {
             "@type": "Organization",
             name: post.author?.name || "CouponHub Editorial Team",
@@ -110,7 +110,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             url: siteUrl,
             logo: {
                 "@type": "ImageObject",
-                url: `${siteUrl}/logo.jpg`
+                url: `${siteUrl}/brand-logo.png`
             }
         },
         datePublished: postPublishedDate.toISOString(),

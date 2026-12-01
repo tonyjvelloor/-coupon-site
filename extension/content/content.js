@@ -14,12 +14,14 @@ function injectWidget(merchant, domain) {
   const root = document.createElement("div");
   root.id = "couponhub-extension-root";
 
+  const iconUrl = chrome.runtime.getURL("icons/icon48.png");
+
   // Create the widget HTML
   root.innerHTML = `
     <div class="ch-widget" id="ch-widget">
       <div class="ch-header">
         <h3 class="ch-header-title">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"></path><path d="M22 12A10 10 0 0 0 12 2v10z"></path></svg>
+          <img src="${iconUrl}" alt="CouponHub Logo" width="20" height="20" style="border-radius:5px;background:#fff;padding:1px;object-fit:contain;" />
           CouponHub
         </h3>
         <button class="ch-close-btn" id="ch-close-btn">&times;</button>

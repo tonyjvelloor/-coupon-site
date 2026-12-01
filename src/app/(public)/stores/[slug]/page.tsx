@@ -343,7 +343,7 @@ function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]
         ? store.logo.startsWith("http")
             ? store.logo
             : `${siteUrl}${store.logo.startsWith("/") ? store.logo : `/${store.logo}`}`
-        : `${siteUrl}/logo.jpg`;
+        : `${siteUrl}/brand-logo.png`;
 
     const latestModified =
         coupons.length > 0

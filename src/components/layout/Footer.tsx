@@ -2,6 +2,7 @@ import Link from "next/link";
 import NewsletterSignup from "@/components/ui/NewsletterSignup";
 import { CookiePreferencesButton } from "@/components/ui/CookiePreferencesButton";
 import { DealAlertsBanner } from "@/components/ui/DealAlertsBanner";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 const footerLinks = {
     stores: [
@@ -54,7 +55,7 @@ export default function Footer() {
             <footer className="bg-inverse-surface text-inverse-on-surface py-16 mt-20 transition-colors duration-300">
                 <div className="px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-5 gap-12 max-w-container-max mx-auto">
                     <div className="col-span-1 md:col-span-1">
-                        <div className="font-headline-lg font-bold text-white mb-6 tracking-tight">couponhub</div>
+                        <BrandLogo href="/" size="md" theme="dark" className="mb-6" />
                         <p className="text-surface-variant font-body-md text-body-md mb-8 opacity-80">
                             Editorial deal curation, verified promo codes, bank offer guides, and savings calculators for online shoppers in India.
                         </p>

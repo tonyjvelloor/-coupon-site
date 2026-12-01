@@ -19,6 +19,18 @@ body {
   font-weight: 800;
   font-size: 18px;
   letter-spacing: -0.5px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.logo-img {
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: white;
+  padding: 2px;
+  object-fit: contain;
 }
 
 .status {

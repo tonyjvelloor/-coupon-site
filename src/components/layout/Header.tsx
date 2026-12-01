@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/ui/ThemeToggle";
 import { SearchBox } from "@/components/ui/SearchBox";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { X, Search } from "lucide-react";
 
 const NAV_LINKS = [
@@ -43,20 +44,7 @@ export default function Header() {
             ) : (
                 <>
                     <div className="flex items-center gap-4 md:gap-7 min-w-0">
-                        <Link href="/" className="flex items-center gap-2 group shrink-0">
-                            <div className="w-9 h-9 bg-brand-indigo rounded-xl flex items-center justify-center shadow-sm group-hover:bg-indigo-700 transition-colors duration-200">
-                                <span
-                                    className="material-symbols-outlined text-white text-[20px]"
-                                    style={{ fontVariationSettings: "'FILL' 1" }}
-                                >
-                                    sell
-                                </span>
-                            </div>
-                            <span className="font-bold tracking-tight text-lg sm:text-xl">
-                                <span className="text-slate-950 dark:text-white">Coupon</span>
-                                <span className="text-brand-indigo dark:text-indigo-400">Hub</span>
-                            </span>
-                        </Link>
+                        <BrandLogo href="/" size="md" theme="auto" />
 
                         <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 xl:gap-1.5">
                             {NAV_LINKS.map((item) => {

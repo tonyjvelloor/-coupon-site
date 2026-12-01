@@ -21,12 +21,12 @@ export async function GET(request: NextRequest) {
         const rawLogo = searchParams.get('logo');
 
         // Resolve relative logo paths to absolute HTTPS URLs so Satori can load them
-        let logoUrl: string | null = null;
+        const origin = process.env.NEXT_PUBLIC_SITE_URL || reqUrl.origin;
+        let logoUrl: string = `${origin}/brand-logo.png`;
         if (rawLogo) {
             if (rawLogo.startsWith('https://') || rawLogo.startsWith('http://')) {
                 logoUrl = rawLogo;
             } else if (rawLogo.startsWith('/')) {
-                const origin = process.env.NEXT_PUBLIC_SITE_URL || reqUrl.origin;
                 logoUrl = `${origin}${rawLogo}`;
             }
         }
@@ -83,33 +83,39 @@ export async function GET(request: NextRequest) {
                             </div>
                         )}
 
-                        {logoUrl ? (
-                            // eslint-disable-next-line @next/next/no-img-element
+                        <div
+                            style={{
+                                display: 'flex',
+                                alignItems: 'center',
+                                gap: 16,
+                                marginBottom: 24,
+                            }}
+                        >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
                             <img
                                 src={logoUrl}
                                 alt="Logo"
-                                width={108}
-                                height={108}
+                                width={96}
+                                height={96}
                                 style={{
                                     objectFit: 'contain',
-                                    marginBottom: 24,
-                                    borderRadius: 16,
+                                    borderRadius: 18,
                                 }}
                             />
-                        ) : (
-                            <div
-                                style={{
-                                    display: 'flex',
-                                    fontSize: 44,
-                                    fontWeight: 900,
-                                    color: '#6d28d9',
-                                    marginBottom: 24,
-                                    letterSpacing: '-0.02em',
-                                }}
-                            >
-                                CouponHub India
-                            </div>
-                        )}
+                            {!rawLogo && (
+                                <div
+                                    style={{
+                                        display: 'flex',
+                                        fontSize: 42,
+                                        fontWeight: 900,
+                                        color: '#1e1b4b',
+                                        letterSpacing: '-0.02em',
+                                    }}
+                                >
+                                    CouponHub
+                                </div>
+                            )}
+                        </div>
 
                         <div
                             style={{

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import {
     LayoutDashboard,
     Store,
@@ -56,15 +57,7 @@ export default function AdminSidebar({ user }: AdminSidebarProps) {
         <aside className="w-64 min-w-[256px] shrink-0 bg-slate-900 border-r border-slate-800 text-white flex flex-col h-screen sticky top-0 overflow-hidden">
             {/* Logo */}
             <div className="px-6 py-5 border-b border-slate-800/50 shrink-0">
-                <Link href="/admin" className="flex items-center gap-3 group">
-                    <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-violet-900/20 group-hover:shadow-violet-600/40 transition-shadow shrink-0">
-                        <Ticket className="w-5 h-5 text-white" />
-                    </div>
-                    <div className="min-w-0">
-                        <h1 className="font-bold text-base tracking-tight truncate">CouponHub</h1>
-                        <p className="text-xs text-slate-400 font-medium">Admin Panel</p>
-                    </div>
-                </Link>
+                <BrandLogo href="/admin" size="md" theme="dark" subtitle="Admin Panel" />
             </div>
 
             {/* Navigation */}

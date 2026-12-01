@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Ticket, Loader2, Eye, EyeOff } from "lucide-react";
+import { Loader2, Eye, EyeOff } from "lucide-react";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 export default function AdminLogin() {
     const router = useRouter();
@@ -44,12 +45,9 @@ export default function AdminLogin() {
         <div className="min-h-screen gradient-hero flex items-center justify-center p-4">
             <div className="w-full max-w-md">
                 {/* Logo */}
-                <div className="text-center mb-8">
-                    <div className="w-16 h-16 rounded-2xl gradient-primary flex items-center justify-center mx-auto mb-4 shadow-lg">
-                        <Ticket className="w-8 h-8 text-white" />
-                    </div>
-                    <h1 className="text-3xl font-bold text-white">CouponHub</h1>
-                    <p className="text-gray-300 mt-2">Admin Dashboard</p>
+                <div className="text-center mb-8 flex flex-col items-center">
+                    <BrandLogo href="" size="lg" theme="dark" className="mb-2" />
+                    <p className="text-gray-300 mt-1">Admin Dashboard</p>
                 </div>
 
                 {/* Login Form */}
