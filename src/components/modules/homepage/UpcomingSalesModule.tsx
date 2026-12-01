@@ -7,31 +7,80 @@ export async function UpcomingSalesModule() {
     let sales: any[] = [];
     try {
         sales = await getAllSaleEvents();
-    } catch (e) {
-        // Fallback
+    } catch {
+        // Fallback below
     }
 
-    const upcomingSales: TimelineEvent[] = sales.length > 0 ? sales.map(s => {
-        const isDiwali = s.slug.includes("diwali") || s.slug.includes("indian-festival");
-        const sDate = s.date instanceof Date ? s.date : new Date(s.date);
-        
-        return { 
-            id: s.id, 
-            title: s.title, 
-            subtitle: s.subtitle || format(sDate, 'MMMM do'), 
-            icon: s.icon || (isDiwali ? 'celebration' : 'event'), 
-            isActive: isDiwali || false
-        };
-    }) : [
-        { id: 'e1', title: 'Diwali Sale 2026', subtitle: 'Live Now', icon: 'celebration', isActive: true },
-        { id: 'e2', title: 'Amazon Great Indian Festival', subtitle: 'Live Now', icon: 'local_fire_department', isActive: true },
-        { id: 'e3', title: 'Flipkart Big Billion Days', subtitle: 'Live Now', icon: 'shopping_bag', isActive: true },
-        { id: 'e4', title: 'Myntra End of Reason Sale', subtitle: 'Coming in December', icon: 'style' },
-    ];
+    const now = new Date();
+    const upcomingSales: TimelineEvent[] =
+        sales.length > 0
+            ? sales
+                  .slice()
+                  .sort((a, b) => {
+                      const aDate = a.date instanceof Date ? a.date : new Date(a.date);
+                      const bDate = b.date instanceof Date ? b.date : new Date(b.date);
+                      // Prioritize upcoming or current-month events first
+                      const aFuture = aDate.getTime() >= now.getTime() - 10 * 86400_000 ? 0 : 1;
+                      const bFuture = bDate.getTime() >= now.getTime() - 10 * 86400_000 ? 0 : 1;
+                      if (aFuture !== bFuture) return aFuture - bFuture;
+                      return bDate.getTime() - aDate.getTime();
+                  })
+                  .slice(0, 4)
+                  .map((s) => {
+                      const sDate = s.date instanceof Date ? s.date : new Date(s.date);
+                      const isCurrentOrNext =
+                          s.slug.includes("end-of-reason") ||
+                          sDate.getTime() >= now.getTime() - 7 * 86400_000;
+
+                      return {
+                          id: s.id,
+                          title: s.title,
+                          subtitle: s.subtitle || format(sDate, "MMMM do, yyyy"),
+                          icon: s.icon || "event",
+                          href: `/events/${s.slug}`,
+                          isActive: isCurrentOrNext,
+                      };
+                  })
+            : [
+                  {
+                      id: "e-eors",
+                      title: "Myntra End of Reason Sale (Dec 2026)",
+                      subtitle: "Dec 5–12 • Up to 80% Off + Bank Stacking",
+                      icon: "style",
+                      href: "/events/end-of-reason-sale-2026",
+                      isActive: true,
+                  },
+                  {
+                      id: "e-travel",
+                      title: "Year-End Flight & Hotel Deals",
+                      subtitle: "Live throughout December 2026",
+                      icon: "flight",
+                      href: "/blog/december-new-year-flight-hotel-coupons-india-2026-2027",
+                      isActive: true,
+                  },
+                  {
+                      id: "e-hosting",
+                      title: "Web Hosting, VPN & Software Deals",
+                      subtitle: "Up to 86% Off Annual Plans",
+                      icon: "bolt",
+                      href: "/offers/hosting-software-deals",
+                  },
+                  {
+                      id: "e-cards",
+                      title: "Best 5% Cashback Credit Cards (2026–2027)",
+                      subtitle: "Stack year-round savings on every order",
+                      icon: "credit_card",
+                      href: "/cards",
+                  },
+              ];
 
     return (
         <div className="lg:col-span-1">
-            <SectionHeader title="Upcoming Sales" />
+            <SectionHeader
+                title="Sale Calendar & Event Guides"
+                subtitle="Track active December sales and plan upcoming purchases around bank discount windows."
+                action={{ label: "All Sale Guides", href: "/blog" }}
+            />
             <TimelineWidget events={upcomingSales} />
         </div>
     );

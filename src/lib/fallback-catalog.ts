@@ -1,4 +1,5 @@
 import { PublicCoupon, PublicMerchant } from "./repositories/dtos";
+import { getCurrentMonthYear } from "./seo-utils";
 
 export interface FallbackCategory {
     id: string;
@@ -149,7 +150,7 @@ export const FALLBACK_STORES: FallbackStoreSummary[] = [
         website: "https://www.amazon.in/",
         cashbackRate: "Up to 5%",
         offerCount: 45,
-        description: "Verified Amazon India promo codes, Black Friday tech deals, and HDFC, ICICI, and SBI instant bank discounts.",
+        description: "Verified Amazon India promo codes, Winter & Year-End tech deals, and HDFC, ICICI, and SBI instant bank discounts.",
         primaryCategory: "Electronics",
         categorySlug: "electronics",
         isFeatured: true,
@@ -197,7 +198,7 @@ export const FALLBACK_STORES: FallbackStoreSummary[] = [
         website: "https://www.croma.com/",
         cashbackRate: "Up to 3%",
         offerCount: 75,
-        description: "Croma Black Friday deals on ACs, iPads, TVs, and laptops with HDFC, ICICI, and Tata Neu card offers.",
+        description: "Croma winter & year-end deals on ACs, iPads, TVs, and laptops with HDFC, ICICI, and Tata Neu card offers.",
         primaryCategory: "Electronics",
         categorySlug: "electronics",
         isFeatured: true,
@@ -229,7 +230,7 @@ export const FALLBACK_STORES: FallbackStoreSummary[] = [
         website: "https://www.ajio.com/",
         cashbackRate: "Up to 8%",
         offerCount: 39,
-        description: "AJIO Black Friday and seasonal fashion coupons on footwear, ethnicwear, handbags, and international labels.",
+        description: "AJIO End of Season and winter fashion coupons on footwear, ethnicwear, handbags, and international labels.",
         primaryCategory: "Fashion",
         categorySlug: "fashion",
         isFeatured: true,
@@ -261,7 +262,7 @@ export const FALLBACK_STORES: FallbackStoreSummary[] = [
         website: "https://www.nykaa.com/",
         cashbackRate: "Up to 7%",
         offerCount: 23,
-        description: "Nykaa Pink Friday 2026 verified coupon codes, BOGO skincare combos, and first-order beauty discounts.",
+        description: "Nykaa Beauty verified coupon codes, winter skincare BOGO combos, and first-order beauty discounts.",
         primaryCategory: "Health & Beauty",
         categorySlug: "health-beauty",
         isFeatured: true,
@@ -660,7 +661,7 @@ export const FALLBACK_COUPONS: PublicCoupon[] = [
     },
     {
         id: "fb-cpn-nykaa-20",
-        title: "Flat 20% Off on First Beauty & Skincare Purchase + Pink Friday Combos",
+        title: "Flat 20% Off on First Beauty & Skincare Purchase + Winter Combos",
         description: "Valid on eligible cosmetics and skincare products for new shoppers on Nykaa.",
         code: "NYKAA20",
         type: "coupon",
@@ -728,7 +729,7 @@ export const FALLBACK_COUPONS: PublicCoupon[] = [
     },
     {
         id: "fb-cpn-amazon-bf",
-        title: "Black Friday Electronics & Appliances: Up to 60% Off + 10% Bank Instant Discount",
+        title: "Winter Electronics & Appliances Sale: Up to 60% Off + 10% Bank Instant Discount",
         description: "Stack eligible HDFC, ICICI, or SBI card offers at Amazon India checkout with Free Prime Shipping.",
         code: null,
         type: "deal",
@@ -745,7 +746,7 @@ export const FALLBACK_COUPONS: PublicCoupon[] = [
     },
     {
         id: "fb-cpn-flipkart-bf",
-        title: "Flipkart Black Friday Sale: Up to 80% Off + Extra Axis/HDFC Bank Offer",
+        title: "Flipkart Year-End Electronics & Fashion Sale: Up to 80% Off + Extra Axis/HDFC Bank Offer",
         description: "Verified price drops across smartphones, laptops, home appliances, and fashion.",
         code: null,
         type: "deal",
@@ -762,7 +763,7 @@ export const FALLBACK_COUPONS: PublicCoupon[] = [
     },
     {
         id: "fb-cpn-ajio-bf",
-        title: "AJIO Black Friday Fashion Sale: Up to 70% Off Top Footwear & Apparel + Free Delivery on First Order",
+        title: "AJIO Winter Fashion Sale: Up to 70% Off Top Footwear & Apparel + Free Delivery on First Order",
         description: "Automatic sale markdowns plus eligible SBI/HDFC bank card offers on select orders.",
         code: null,
         type: "deal",
@@ -796,7 +797,7 @@ export const FALLBACK_COUPONS: PublicCoupon[] = [
     },
     {
         id: "fb-cpn-croma-tech",
-        title: "Croma Black Friday Tech Deals: Up to 50% Off Appliances, Laptops & iPads",
+        title: "Croma Winter Tech Deals: Up to 50% Off Appliances, Laptops & iPads",
         description: "Combine store markdowns with eligible HDFC/ICICI instant card offers and No-Cost EMI.",
         code: null,
         type: "deal",
@@ -1199,7 +1200,7 @@ export function getFallbackMerchantBySlug(slug: string): PublicMerchant | null {
         name: found.name,
         slug: found.slug,
         description: found.description,
-        seoTitle: `${found.name} Coupon Code (Nov 2026): ${found.offerCount} Verified Deals`,
+        seoTitle: `${found.name} Coupon Code (${getCurrentMonthYear().shortMonthYear}): ${found.offerCount} Verified Deals`,
         seoDescription: found.description,
         logo: found.logo,
         website: found.website,

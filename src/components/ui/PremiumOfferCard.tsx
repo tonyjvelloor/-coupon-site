@@ -82,10 +82,10 @@ export function PremiumOfferCard({
                 const x = (rect.left + rect.width / 2) / window.innerWidth;
                 const y = (rect.top + rect.height / 2) / window.innerHeight;
                 confetti({
-                    particleCount: 40,
-                    spread: 50,
+                    particleCount: 36,
+                    spread: 48,
                     origin: { x, y },
-                    colors: ["#6366f1", "#10b981", "#f59e0b"],
+                    colors: ["#4f46e5", "#10b981", "#f59e0b"],
                     disableForReducedMotion: true,
                     zIndex: 100,
                 });
@@ -129,36 +129,38 @@ export function PremiumOfferCard({
     };
 
     return (
-        <div
-            className={`bg-white rounded-2xl border transition-all duration-200 hover:-translate-y-1 flex flex-col relative group p-6 ${
+        <article
+            className={`bg-white dark:bg-slate-900 rounded-2xl border transition-all duration-200 flex flex-col relative group p-5 h-full ${
                 highlight
-                    ? "border-brand-indigo/60 ring-2 ring-brand-indigo/15 shadow-premium-md"
-                    : "border-slate-200 hover:border-slate-300 shadow-premium-sm hover:shadow-premium-md"
+                    ? "border-brand-indigo/60 dark:border-indigo-500/60 ring-2 ring-brand-indigo/15 dark:ring-indigo-500/20 shadow-md"
+                    : "border-slate-200/90 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm hover:shadow-md"
             }`}
         >
             {/* Header: Store Info & Save Deal */}
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between gap-2 mb-3.5">
                 <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-12 h-12 relative bg-white rounded-xl border border-slate-100 flex items-center justify-center overflow-hidden shrink-0">
+                    <div className="w-11 h-11 relative bg-white rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-center overflow-hidden shrink-0">
                         <SafeImage
                             unoptimized
                             src={storeLogo}
                             alt={storeName}
                             fill
-                            className="object-contain p-2"
+                            className="object-contain p-1.5"
                             fallbackText={storeName}
-                            fallbackClassName="text-sm font-bold text-slate-400"
+                            fallbackClassName="text-sm font-bold text-slate-500"
                         />
                     </div>
 
                     <div className="min-w-0">
-                        <span className="text-label text-slate-900 block leading-tight truncate">{storeName}</span>
+                        <span className="text-sm font-bold text-slate-950 dark:text-white block leading-tight truncate">
+                            {storeName}
+                        </span>
                         {badgeLabel && (
                             <span
-                                className={`inline-block mt-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider ${
+                                className={`inline-block mt-1 px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider ${
                                     highlight
                                         ? "bg-brand-indigo text-white"
-                                        : "bg-brand-indigo/10 text-brand-indigo"
+                                        : "bg-indigo-50 dark:bg-indigo-950/70 text-brand-indigo dark:text-indigo-300"
                                 }`}
                             >
                                 {badgeLabel}
@@ -171,59 +173,62 @@ export function PremiumOfferCard({
             </div>
 
             {/* 1. Formatted Savings Headline */}
-            <SavingsBadge value={formattedSavings} className="mb-2" />
+            <SavingsBadge value={formattedSavings} className="mb-2 tabular-nums" />
 
             {/* 2. Coupon Title */}
-            <h3 className="text-body font-medium text-slate-800 leading-snug mb-4 line-clamp-2">
+            <h3 className="text-pretty text-sm sm:text-[15px] font-semibold text-slate-800 dark:text-slate-100 leading-snug mb-4 line-clamp-2">
                 {coupon.title}
             </h3>
 
             {/* 3. Factual Offer Metadata */}
-            <div className="mt-auto grid grid-cols-2 gap-2 py-3 px-1 border-t border-slate-100 text-xs">
-                <div className="flex items-center gap-1.5 text-slate-600 font-medium">
-                    <Tag className="w-3.5 h-3.5 text-brand-indigo shrink-0" />
-                    <span>{hasCouponCode ? "Promo Code" : "Auto-Applied Deal"}</span>
+            <div className="mt-auto grid grid-cols-2 gap-2 py-3 border-t border-slate-100 dark:border-slate-800 text-xs">
+                <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 font-medium">
+                    <Tag className="w-3.5 h-3.5 text-brand-indigo dark:text-indigo-400 shrink-0" />
+                    <span className="truncate">{hasCouponCode ? "Promo Code" : "Auto Deal"}</span>
                 </div>
 
-                <div className="flex items-center gap-1.5 text-slate-600 font-medium justify-end">
+                <div className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 font-medium justify-end">
                     {isExpiringSoon && expiryDate ? (
                         <>
                             <Clock className="w-3.5 h-3.5 text-amber-500 shrink-0" />
-                            <span className="text-amber-700 font-semibold">
+                            <span className="tabular-nums text-amber-700 dark:text-amber-400 font-semibold truncate">
                                 Ends {expiryDate.toLocaleDateString("en-IN", { day: "numeric", month: "short" })}
                             </span>
                         </>
                     ) : computedSuccessRate !== null ? (
                         <>
-                            <ShieldCheck className="w-3.5 h-3.5 text-brand-emerald shrink-0" />
-                            <span className="text-brand-emerald font-semibold">{computedSuccessRate}% Worked</span>
+                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <span className="tabular-nums text-emerald-700 dark:text-emerald-400 font-semibold">
+                                {computedSuccessRate}% Worked
+                            </span>
                         </>
                     ) : (
                         <>
-                            <ShieldCheck className="w-3.5 h-3.5 text-brand-emerald shrink-0" />
-                            <span>{coupon.isVerified ? "Verified Offer" : "Checked Feed"}</span>
+                            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                            <span className="truncate">{coupon.isVerified ? "Verified" : "Active Feed"}</span>
                         </>
                     )}
                 </div>
             </div>
 
-            {/* Action Area */}
-            <div className="mt-2">
+            {/* Action Area — Tactile Perforated Coupon Ticket or Clean Deal CTA */}
+            <div className="mt-1">
                 {hasCouponCode ? (
                     <button
+                        type="button"
                         onClick={handleRevealAndCopy}
-                        className="w-full h-12 flex items-stretch rounded-xl overflow-hidden bg-brand-emerald text-white shadow-premium-sm hover:shadow-premium-md active:scale-[0.98] transition-all group/btn"
+                        className="w-full h-11 flex items-stretch rounded-xl overflow-hidden border border-emerald-600/20 dark:border-emerald-500/30 shadow-sm active:scale-[0.98] transition-transform duration-200 group/btn"
                     >
-                        <div className="flex-1 flex items-center justify-center bg-emerald-700/60 border-r border-emerald-500/30 px-2">
-                            <span className="font-mono text-sm font-bold tracking-wider text-emerald-50 truncate">
+                        <div className="flex-1 flex items-center justify-center bg-emerald-50 dark:bg-emerald-950/60 border-r-2 border-dashed border-emerald-300 dark:border-emerald-700 px-2.5">
+                            <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-emerald-900 dark:text-emerald-200 truncate">
                                 {revealed ? cleanedCode : maskCode(cleanedCode!)}
                             </span>
                         </div>
                         <div
-                            className={`flex items-center gap-1.5 px-4 text-xs sm:text-sm font-bold transition-colors shrink-0 ${
+                            className={`flex items-center gap-1.5 px-3.5 text-xs sm:text-sm font-bold transition-colors duration-200 shrink-0 ${
                                 copied
-                                    ? "bg-emerald-600 text-white"
-                                    : "bg-brand-emerald text-white group-hover/btn:bg-emerald-600"
+                                    ? "bg-emerald-700 text-white"
+                                    : "bg-emerald-600 text-white group-hover/btn:bg-emerald-700"
                             }`}
                         >
                             {copied ? (
@@ -243,11 +248,12 @@ export function PremiumOfferCard({
                     </button>
                 ) : (
                     <button
+                        type="button"
                         onClick={handleGetDeal}
-                        className={`w-full h-12 flex items-center justify-center gap-2 rounded-xl text-sm font-bold transition-all shadow-premium-sm hover:shadow-premium-md active:scale-[0.98] ${
+                        className={`w-full h-11 flex items-center justify-center gap-2 rounded-xl text-xs sm:text-sm font-bold transition-colors duration-200 active:scale-[0.98] ${
                             activated
-                                ? "bg-emerald-50 text-brand-emerald border border-emerald-200"
-                                : "bg-brand-emerald hover:bg-emerald-600 text-white"
+                                ? "bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800"
+                                : "bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm"
                         }`}
                     >
                         {activated ? (
@@ -262,6 +268,6 @@ export function PremiumOfferCard({
                     </button>
                 )}
             </div>
-        </div>
+        </article>
     );
 }

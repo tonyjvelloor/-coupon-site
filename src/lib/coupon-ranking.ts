@@ -143,10 +143,13 @@ export function getMerchantEpcBonus(storeSlug: string, cashbackRate?: string | n
     return bonus;
 }
 
+const PLACEHOLDER_CODE_RE =
+    /^(none|null|n\/a|na|-+|deal[\s_-]*activated|coupon[\s_-]*activated|offer[\s_-]*activated|discount[\s_-]*applied|deal[\s_-]*promo|deal[\s_-]*offer|offer[\s_-]*deal|best[\s_-]*offer|best[\s_-]*prices?|no[\s_-]*code([\s_-]*required)?|auto[\s_-]*applied|click[\s_-]*to[\s_-]*(activate|reveal)|activate[\s_-]*deal|get[\s_-]*deal|save[\s_-]*more|save)$/i;
+
 export function cleanCouponCode(code?: string | null): string | null {
     if (!code) return null;
     const trimmed = code.trim();
-    if (!trimmed || trimmed.length < 2 || /^(none|null|n\/a|na|-+)$/i.test(trimmed)) {
+    if (!trimmed || trimmed.length < 2 || PLACEHOLDER_CODE_RE.test(trimmed)) {
         return null;
     }
     return trimmed;

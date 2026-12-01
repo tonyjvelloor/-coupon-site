@@ -9,6 +9,7 @@ interface CouponData {
   code?: string;
   description?: string;
   affiliateUrl: string;
+  storeId?: string | null;
   storeName: string;
   storeLogo?: string;
   source?: string;

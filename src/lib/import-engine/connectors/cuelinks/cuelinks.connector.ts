@@ -1,5 +1,6 @@
 import { AffiliateConnector, ConnectorConfig, ConnectorManifest, ConnectorHealth, NormalizedOffer, RawOffer, ValidationResult, ValidationError } from "../../types";
 import { CuelinksService } from "../../../affiliate/cuelinks.service";
+import { cleanCouponCode } from "@/lib/coupon-ranking";
 
 export class CuelinksConnector implements AffiliateConnector {
     readonly id = "cuelinks";
@@ -98,7 +99,7 @@ export class CuelinksConnector implements AffiliateConnector {
             merchantName: raw.campaign_name || "Unknown",
             title: raw.title,
             description: raw.description,
-            code: raw.coupon_code || undefined,
+            code: cleanCouponCode(raw.coupon_code) || undefined,
             destinationUrl, 
             affiliateUrl: raw.tracking_url || "",
             discountType,

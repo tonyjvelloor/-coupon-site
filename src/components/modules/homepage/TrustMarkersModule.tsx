@@ -2,14 +2,17 @@ import React from "react";
 import { prisma } from "@/lib/db";
 
 export async function TrustMarkersModule() {
-    let liveCoupons = 2400;
-    let activeStores = 300;
+    let liveCoupons = 1670;
+    let activeStores = 340;
     let bankPartners = 6;
 
     try {
         const [couponsCount, storesCount, banksCount] = await Promise.all([
             prisma.coupon.count({
-                where: { OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }] },
+                where: {
+                    deletedAt: null,
+                    OR: [{ expiresAt: null }, { expiresAt: { gt: new Date() } }],
+                },
             }),
             prisma.store.count({
                 where: { isActive: true, activeOfferCount: { gt: 0 } },
@@ -21,62 +24,74 @@ export async function TrustMarkersModule() {
         if (storesCount > 0) activeStores = storesCount;
         if (banksCount > 0) bankPartners = banksCount;
     } catch {
-        // Use conservative baseline counts if DB is unreachable during build
+        // Conservative baseline counts if DB is temporarily unavailable
     }
 
     return (
-        <section className="max-w-max-width mx-auto px-gutter-desktop mb-space-3xl relative z-20 -mt-10">
-            <div className="bg-surface-card rounded-2xl shadow-md p-space-lg grid grid-cols-2 lg:grid-cols-4 gap-space-md">
+        <section className="max-w-max-width mx-auto px-4 sm:px-6 lg:px-8 mb-8 relative z-20 -mt-10">
+            <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {/* Stat 1 */}
-                <div className="flex items-center gap-space-md p-space-xs">
-                    <div className="w-12 h-12 rounded-xl bg-verified-emerald-bg flex items-center justify-center text-verified-emerald shadow-sm flex-shrink-0">
-                        <span className="material-symbols-outlined text-[26px]">verified</span>
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-100 dark:border-emerald-900/50 flex items-center justify-center text-emerald-600 dark:text-emerald-400 shrink-0">
+                        <span className="material-symbols-outlined text-[24px]">verified</span>
                     </div>
                     <div>
-                        <div className="flex items-center gap-1">
-                            <span className="font-headline-md text-headline-md font-extrabold text-on-surface">
+                        <div className="flex items-baseline gap-1.5">
+                            <span className="tabular-nums text-xl font-extrabold text-slate-950 dark:text-white tracking-tight">
                                 {liveCoupons.toLocaleString("en-IN")}
                             </span>
-                            <span className="text-verified-emerald font-bold text-xs">Active</span>
+                            <span className="text-emerald-600 dark:text-emerald-400 font-bold text-[11px] uppercase tracking-wide">
+                                Live
+                            </span>
                         </div>
-                        <p className="font-body-sm text-body-sm text-text-muted">Verified offers</p>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Active verified offers
+                        </p>
                     </div>
                 </div>
 
                 {/* Stat 2 */}
-                <div className="flex items-center gap-space-md p-space-xs">
-                    <div className="w-12 h-12 rounded-xl bg-deal-amber-bg flex items-center justify-center text-deal-amber shadow-sm flex-shrink-0">
-                        <span className="material-symbols-outlined text-[26px]">schedule</span>
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-100 dark:border-amber-900/50 flex items-center justify-center text-amber-600 dark:text-amber-400 shrink-0">
+                        <span className="material-symbols-outlined text-[24px]">schedule</span>
                     </div>
                     <div>
-                        <span className="font-headline-md text-headline-md font-extrabold text-on-surface">Daily</span>
-                        <p className="font-body-sm text-body-sm text-text-muted">Expiry &amp; deal checks</p>
+                        <span className="text-xl font-extrabold text-slate-950 dark:text-white tracking-tight block leading-tight">
+                            Daily
+                        </span>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Code &amp; expiry checks
+                        </p>
                     </div>
                 </div>
 
                 {/* Stat 3 */}
-                <div className="flex items-center gap-space-md p-space-xs">
-                    <div className="w-12 h-12 rounded-xl bg-brand-indigo-light flex items-center justify-center text-primary shadow-sm flex-shrink-0">
-                        <span className="material-symbols-outlined text-[26px]">storefront</span>
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-100 dark:border-indigo-900/50 flex items-center justify-center text-brand-indigo dark:text-indigo-400 shrink-0">
+                        <span className="material-symbols-outlined text-[24px]">storefront</span>
                     </div>
                     <div>
-                        <span className="font-headline-md text-headline-md font-extrabold text-on-surface">
+                        <span className="tabular-nums text-xl font-extrabold text-slate-950 dark:text-white tracking-tight block leading-tight">
                             {activeStores}+
                         </span>
-                        <p className="font-body-sm text-body-sm text-text-muted">Stores with live deals</p>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Stores with live deals
+                        </p>
                     </div>
                 </div>
 
                 {/* Stat 4 */}
-                <div className="flex items-center gap-space-md p-space-xs">
-                    <div className="w-12 h-12 rounded-xl bg-hot-coral-bg flex items-center justify-center text-hot-coral shadow-sm flex-shrink-0">
-                        <span className="material-symbols-outlined text-[26px]">credit_card</span>
+                <div className="flex items-center gap-3.5">
+                    <div className="w-11 h-11 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 flex items-center justify-center text-slate-700 dark:text-slate-300 shrink-0">
+                        <span className="material-symbols-outlined text-[24px]">credit_card</span>
                     </div>
                     <div>
-                        <span className="font-headline-md text-headline-md font-extrabold text-on-surface">
+                        <span className="tabular-nums text-xl font-extrabold text-slate-950 dark:text-white tracking-tight block leading-tight">
                             {bankPartners}+ Banks
                         </span>
-                        <p className="font-body-sm text-body-sm text-text-muted">Card &amp; UPI guides</p>
+                        <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                            Card &amp; UPI offers
+                        </p>
                     </div>
                 </div>
             </div>

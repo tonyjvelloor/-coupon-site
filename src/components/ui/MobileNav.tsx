@@ -2,39 +2,54 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, Search, Tag, Store, Bookmark } from "lucide-react";
+import { Home, Tag, CreditCard, Store, Bookmark } from "lucide-react";
+
+const NAV_ITEMS = [
+    { name: "Home", href: "/", icon: Home },
+    { name: "Deals", href: "/best-offers", icon: Tag },
+    { name: "Cards", href: "/cards", icon: CreditCard },
+    { name: "Stores", href: "/stores", icon: Store },
+    { name: "Saved", href: "/saved", icon: Bookmark },
+];
 
 export function MobileNav() {
     const pathname = usePathname();
 
-    const navItems = [
-        { name: "Home", href: "/", icon: Home },
-        { name: "Search", href: "/search", icon: Search },
-        { name: "Deals", href: "/best-offers", icon: Tag },
-        { name: "Stores", href: "/stores", icon: Store },
-        { name: "Saved", href: "/saved", icon: Bookmark },
-    ];
-
     return (
-        <div className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white dark:bg-gray-950 border-t border-gray-200 dark:border-gray-800 pb-safe">
-            <div className="flex justify-around items-center h-16">
-                {navItems.map((item) => {
-                    const isActive = pathname === item.href || (pathname.startsWith('/stores') && item.href === '/stores');
+        <nav
+            aria-label="Mobile navigation"
+            className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 pb-safe"
+        >
+            <div className="flex justify-around items-center h-16 px-1">
+                {NAV_ITEMS.map((item) => {
+                    const isActive =
+                        item.href === "/"
+                            ? pathname === "/"
+                            : pathname === item.href || pathname?.startsWith(`${item.href}/`);
+                    const Icon = item.icon;
                     return (
                         <Link
                             key={item.name}
                             href={item.href}
-                            className={`flex flex-col items-center justify-center w-full h-full space-y-1 ${
-                                isActive ? "text-violet-600 dark:text-violet-400" : "text-gray-500 hover:text-gray-900 dark:hover:text-gray-100"
+                            aria-current={isActive ? "page" : undefined}
+                            className={`relative flex flex-col items-center justify-center w-full h-full gap-1 transition-colors duration-200 ${
+                                isActive
+                                    ? "text-brand-indigo dark:text-indigo-400"
+                                    : "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
                             }`}
-                            style={{ minWidth: "48px", minHeight: "48px" }} // Enforce 48px touch target
+                            style={{ minWidth: "48px", minHeight: "48px" }}
                         >
-                            <item.icon className={`w-6 h-6 ${isActive ? "fill-violet-600/20" : ""}`} />
-                            <span className="text-[10px] font-medium">{item.name}</span>
+                            {isActive && (
+                                <span className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-0.5 rounded-full bg-brand-indigo dark:bg-indigo-400" />
+                            )}
+                            <Icon className="w-5 h-5" />
+                            <span className={`text-[10px] ${isActive ? "font-bold" : "font-medium"}`}>
+                                {item.name}
+                            </span>
                         </Link>
                     );
                 })}
             </div>
-        </div>
+        </nav>
     );
 }

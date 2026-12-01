@@ -109,19 +109,20 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
       />
 
       {/* Modal Container */}
-      <div className="relative bg-white sm:border border-slate-200 sm:rounded-2xl rounded-t-3xl shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.2)] sm:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.12)] max-w-md w-full overflow-hidden z-10 flex flex-col sm:animate-scale-up animate-slideUp">
+      <div className="relative bg-white dark:bg-slate-900 sm:border border-slate-200 dark:border-slate-800 sm:rounded-2xl rounded-t-3xl shadow-[0_-10px_40px_-15px_rgba(0,0,0,0.2)] sm:shadow-[0_20px_40px_-15px_rgba(0,0,0,0.18)] max-w-md w-full overflow-hidden z-10 flex flex-col sm:animate-scale-up animate-slideUp">
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
           aria-label="Close modal"
-          className="absolute right-4 top-4 p-2 rounded-full hover:bg-slate-100 text-slate-400 hover:text-slate-600 transition-colors z-20"
+          className="absolute right-4 top-4 p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors z-20"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Content */}
         <div className="px-6 pt-9 pb-6 flex flex-col items-center text-center">
-          <div className="w-14 h-14 mb-4 rounded-xl border border-slate-100 flex items-center justify-center shadow-sm relative overflow-hidden bg-white">
+          <div className="w-14 h-14 mb-4 rounded-xl border border-slate-200/80 dark:border-slate-700 flex items-center justify-center shadow-sm relative overflow-hidden bg-white">
             <SafeImage
               src={storeLogo}
               alt={coupon.storeName}
@@ -133,23 +134,23 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
             />
           </div>
 
-          <h2 className="text-xl font-bold text-slate-900 mb-1">
+          <h2 className="text-balance text-xl font-bold text-slate-950 dark:text-white mb-1">
             {coupon.code ? "Promo Code Ready" : "Verified Deal Activated"}
           </h2>
-          <p className="text-sm text-slate-500 mb-4 line-clamp-2">
+          <p className="text-pretty text-sm text-slate-600 dark:text-slate-400 mb-4 line-clamp-2">
             {coupon.title}
           </p>
 
           {/* Factual Status Strip (zero fabricated metrics) */}
-          <div className="w-full bg-slate-50 border border-slate-100 rounded-xl flex items-center justify-center gap-4 py-2.5 px-3 mb-5 text-xs font-semibold text-slate-600">
-            <span className="inline-flex items-center gap-1.5 text-emerald-700">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" />
+          <div className="w-full bg-slate-50 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700/70 rounded-xl flex items-center justify-center gap-4 py-2.5 px-3 mb-5 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               Verified {coupon.lastVerifiedAt ? formatDistanceToNow(new Date(coupon.lastVerifiedAt), { addSuffix: true }).replace("about ", "") : "Today"}
             </span>
             {verifiedRate !== null && (
               <>
-                <span className="text-slate-300">•</span>
-                <span className="text-slate-700">
+                <span className="text-slate-300 dark:text-slate-600">•</span>
+                <span className="tabular-nums text-slate-700 dark:text-slate-200">
                   {verifiedRate}% worked ({totalVotes} votes)
                 </span>
               </>
@@ -162,38 +163,38 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
               <button
                 type="button"
                 onClick={(e) => handleCopyAndOpen(e, true)}
-                className={`w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center p-4 cursor-pointer transition-all active:scale-[0.98] ${
+                className={`w-full rounded-xl border-2 border-dashed flex flex-col items-center justify-center p-4 cursor-pointer transition-colors duration-200 active:scale-[0.98] ${
                   copied
-                    ? "border-emerald-500 bg-emerald-50"
-                    : "border-indigo-300 bg-indigo-50/40 hover:border-indigo-500 hover:bg-indigo-50"
+                    ? "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60"
+                    : "border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/40 hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/60"
                 }`}
               >
-                <span className="font-mono text-2xl font-extrabold text-slate-900 tracking-wider mb-1.5 select-all">
+                <span className="font-mono text-2xl font-extrabold text-slate-950 dark:text-white tracking-wider mb-1.5 select-all">
                   {coupon.code}
                 </span>
 
                 <div className="flex items-center gap-2 text-xs font-bold">
                   {copied ? (
-                    <span className="flex items-center gap-1.5 text-emerald-700">
+                    <span className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300">
                       <Check className="w-4 h-4" /> Copied! Paste at {coupon.storeName} checkout
                     </span>
                   ) : (
-                    <span className="flex items-center gap-1.5 text-indigo-700">
+                    <span className="flex items-center gap-1.5 text-brand-indigo dark:text-indigo-300">
                       <Copy className="w-4 h-4" /> Copy code &amp; open {coupon.storeName}
                     </span>
                   )}
                 </div>
               </button>
               {openedStore && (
-                <p className="text-xs text-slate-500 mt-2">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-2">
                   Opened {coupon.storeName} in a new tab. Keep this window open if you need to re-copy the code.
                 </p>
               )}
             </div>
           ) : (
-            <div className="w-full bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-5 flex flex-col items-center">
-              <Sparkles className="w-5 h-5 text-emerald-600 mb-1.5" />
-              <span className="font-bold text-sm text-emerald-800">
+            <div className="w-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800/70 rounded-xl p-4 mb-5 flex flex-col items-center">
+              <Sparkles className="w-5 h-5 text-emerald-600 dark:text-emerald-400 mb-1.5" />
+              <span className="font-bold text-sm text-emerald-800 dark:text-emerald-300">
                 No code needed — discount applies via link
               </span>
             </div>
@@ -202,16 +203,16 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
           {/* Feedback Voting UI */}
           {(copied || openedStore || !coupon.code) && (
             <div className="w-full flex flex-col items-center mt-1 mb-2">
-              <p className="text-xs text-slate-600 font-semibold mb-2.5">Did this offer work for you?</p>
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold mb-2.5">Did this offer work for you?</p>
               <div className="flex gap-3">
                 <button
                   type="button"
                   onClick={() => handleVote("up")}
                   disabled={vote !== null}
-                  className={`px-3.5 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 text-xs font-semibold ${
+                  className={`px-3.5 py-1.5 rounded-lg border transition-colors duration-200 flex items-center gap-1.5 text-xs font-semibold ${
                     vote === "up"
-                      ? "bg-emerald-50 border-emerald-200 text-emerald-700"
-                      : "border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900"
+                      ? "bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300"
+                      : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   } ${vote === "down" ? "opacity-50 grayscale" : ""}`}
                 >
                   <span>👍</span> Worked
@@ -220,17 +221,17 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
                   type="button"
                   onClick={() => handleVote("down")}
                   disabled={vote !== null}
-                  className={`px-3.5 py-1.5 rounded-lg border transition-all flex items-center gap-1.5 text-xs font-semibold ${
+                  className={`px-3.5 py-1.5 rounded-lg border transition-colors duration-200 flex items-center gap-1.5 text-xs font-semibold ${
                     vote === "down"
-                      ? "bg-slate-100 border-slate-300 text-slate-800"
-                      : "border-slate-200 hover:bg-slate-50 text-slate-600 hover:text-slate-900"
+                      ? "bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-600 text-slate-800 dark:text-slate-200"
+                      : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white"
                   } ${vote === "up" ? "opacity-50 grayscale" : ""}`}
                 >
                   <span>👎</span> Didn&apos;t work
                 </button>
               </div>
               {vote && (
-                <p className="text-xs text-emerald-700 mt-2 font-medium flex items-center gap-1">
+                <p className="text-xs text-emerald-700 dark:text-emerald-400 mt-2 font-medium flex items-center gap-1">
                   <Check className="w-3 h-3" /> Thanks for verifying this offer!
                 </p>
               )}
@@ -238,18 +239,18 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
           )}
 
           {/* Stacking Tip linking to Bank Card Finder */}
-          <div className="w-full h-px bg-slate-100 my-4" />
-          <div className="w-full bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 text-left flex items-center justify-between gap-3">
+          <div className="w-full h-px bg-slate-100 dark:bg-slate-800 my-4" />
+          <div className="w-full bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 rounded-xl p-3 text-left flex items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
-              <CreditCard className="w-4 h-4 text-indigo-600 shrink-0 mt-0.5" />
-              <p className="text-xs text-slate-600 leading-relaxed">
-                <strong className="text-slate-900">Tip:</strong> Stack HDFC, ICICI, SBI, or Axis instant card discounts at checkout.
+              <CreditCard className="w-4 h-4 text-brand-indigo dark:text-indigo-400 shrink-0 mt-0.5" />
+              <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
+                <strong className="text-slate-950 dark:text-white">Tip:</strong> Stack HDFC, ICICI, SBI, or Axis instant card discounts at checkout.
               </p>
             </div>
             <Link
               href="/tools/card-finder"
               onClick={onClose}
-              className="shrink-0 text-xs font-bold text-indigo-700 hover:text-indigo-900 inline-flex items-center gap-0.5"
+              className="shrink-0 text-xs font-bold text-brand-indigo dark:text-indigo-300 hover:underline inline-flex items-center gap-0.5"
             >
               Cards <ArrowRight className="w-3 h-3" />
             </Link>
@@ -257,7 +258,7 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
         </div>
 
         {/* Action Bottom */}
-        <div className="p-4 pb-safe sm:pb-4 bg-slate-50 border-t border-slate-100 mt-auto">
+        <div className="p-4 pb-safe sm:pb-4 bg-slate-50 dark:bg-slate-950/60 border-t border-slate-200/70 dark:border-slate-800 mt-auto">
           <a
             href={outUrl}
             target="_blank"

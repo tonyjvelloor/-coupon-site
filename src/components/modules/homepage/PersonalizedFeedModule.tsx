@@ -83,10 +83,9 @@ export function PersonalizedFeedModule() {
                                 name: store.name,
                                 slug: store.slug,
                                 logo: store.logo,
-                                offerCount: store.offerCount || Math.floor(Math.random() * 20) + 5,
+                                offerCount: store.activeOfferCount || store.offerCount || 1,
                                 verified: true,
-                                rating: 4.5 + Math.random() * 0.5,
-                                bestSavings: `₹${(Math.floor(Math.random() * 20) + 1) * 100}`,
+                                bestSavings: store.cashbackRate ? `${store.cashbackRate} Cashback` : "Verified Deals",
                             }}
                         />
                     ))}
