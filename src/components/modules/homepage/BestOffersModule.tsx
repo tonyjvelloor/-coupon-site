@@ -15,7 +15,7 @@ export async function BestOffersModule() {
     const displayCoupons = bestCoupons.length > 0 ? bestCoupons : FALLBACK_COUPONS.slice(0, 8);
 
     return (
-        <section className="py-12 px-4 sm:px-6 lg:px-8 max-w-container-max mx-auto">
+        <section className="py-8 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
             <div className="bg-white dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 rounded-3xl p-5 sm:p-8 shadow-sm">
                 <SectionHeader
                     title="Top Verified Coupons & Promo Codes"

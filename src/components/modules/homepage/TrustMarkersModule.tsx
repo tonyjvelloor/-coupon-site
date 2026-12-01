@@ -28,7 +28,7 @@ export async function TrustMarkersModule() {
     }
 
     return (
-        <section className="max-w-max-width mx-auto px-4 sm:px-6 lg:px-8 mb-8 relative z-20 -mt-10">
+        <section className="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mb-6 relative z-20 -mt-9">
             <div className="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/90 dark:border-slate-800 shadow-sm p-4 sm:p-5 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {/* Stat 1 */}
                 <div className="flex items-center gap-3.5">

@@ -29,7 +29,7 @@ export function HeroModule({
 
   return (
     <div className="relative w-full bg-white dark:bg-slate-950 border-b border-slate-200/80 dark:border-slate-800/80">
-      <section className="relative max-w-max-width mx-auto px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 pb-20 sm:pb-24 text-center">
+      <section className="relative max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop pt-10 sm:pt-14 pb-16 sm:pb-20 text-center">
         {/* Live Freshness Status Pill */}
         <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/80 dark:border-emerald-800/60 text-emerald-800 dark:text-emerald-300 mb-6">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400 shrink-0" />

@@ -24,10 +24,10 @@ export function Stack({
     const wrapClass = wrap ? 'flex-wrap' : 'flex-nowrap';
     
     const gapMap: Record<number, string> = {
-        4: 'gap-4', 8: 'gap-8', 12: 'gap-12', 16: 'gap-16', 
-        24: 'gap-24', 32: 'gap-32', 48: 'gap-48', 64: 'gap-64', 96: 'gap-96'
+        4: 'gap-1', 8: 'gap-2', 12: 'gap-3', 16: 'gap-4',
+        24: 'gap-6', 32: 'gap-8', 48: 'gap-12', 64: 'gap-16', 96: 'gap-24'
     };
-    const gapClass = gapMap[gap] || 'gap-16';
+    const gapClass = gapMap[gap] || 'gap-4';
 
     const alignMap = {
         start: 'items-start',
