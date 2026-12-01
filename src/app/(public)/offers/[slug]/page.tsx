@@ -42,6 +42,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     } catch (e) {
         collection = getFallbackCollectionBySlug(slug);
     }
+    if (!collection) {
+        collection = getFallbackCollectionBySlug(slug);
+    }
 
     if (!collection) return { title: "Featured Deals & Offers" };
 
@@ -90,18 +93,23 @@ export default async function CollectionPage({ params }: PageProps) {
             include: {
                 coupons: {
                     where: {
+                        deletedAt: null,
                         OR: [
                             { expiresAt: null },
                             { expiresAt: { gt: new Date() } }
                         ]
                     },
-                    orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+                    orderBy: [{ isFeatured: "desc" }, { qualityScore: "desc" }, { createdAt: "desc" }],
                     include: { merchantIdentity: { include: { store: true } } },
                 },
             },
         });
     } catch (err) {
         console.warn(`[offers/${slug}] DB query failed, using fallback collection:`, err);
+        collection = getFallbackCollectionBySlug(slug);
+    }
+
+    if (!collection) {
         collection = getFallbackCollectionBySlug(slug);
     }
 
