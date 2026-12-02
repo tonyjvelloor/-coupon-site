@@ -3,7 +3,7 @@ import { prisma } from "@/lib/db";
 import { getAllBlogPosts } from "@/lib/blog-data";
 import { getAllSaleEvents } from "@/lib/events-data";
 import { contentSplitService } from "@/lib/services/content-split.service";
-import { getSiteUrl, isStoreSubpageIndexable, MIN_STORE_OFFERS_FOR_SUBPAGES } from "@/lib/seo-utils";
+import { getSiteUrl, isStoreSubpageIndexable, MIN_STORE_OFFERS_FOR_INDEXING, MIN_STORE_OFFERS_FOR_SUBPAGES } from "@/lib/seo-utils";
 import { CURATED_COMPARE_PAIRS } from "@/lib/compare-pairs";
 import {
     FALLBACK_BANK_OFFERS,
@@ -130,7 +130,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         const stores = await prisma.store.findMany({
             where: { 
                 isActive: true,
-                activeOfferCount: { gt: 0 }
+                OR: [
+                    { activeOfferCount: { gte: MIN_STORE_OFFERS_FOR_INDEXING } },
+                    { isFeatured: true, activeOfferCount: { gt: 0 } }
+                ]
             },
             select: { 
                 slug: true, 

@@ -41,7 +41,12 @@ export function ConsentManager() {
                 setIsVisible(true);
             }
         } else {
-            setIsVisible(true);
+            // Only auto-prompt on first load in EEA/UK timezones; users elsewhere can
+            // adjust preferences anytime from the footer Cookie Preferences control.
+            const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || "";
+            if (/^(Europe\/|Atlantic\/Reykjavik)/.test(tz)) {
+                setIsVisible(true);
+            }
         }
 
         const handleOpenPreferences = () => {

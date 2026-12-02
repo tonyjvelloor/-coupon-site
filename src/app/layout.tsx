@@ -111,19 +111,33 @@ export default function RootLayout({
                 var saved = localStorage.getItem('couponhub-consent');
                 var parsed = saved ? JSON.parse(saved) : null;
                 gtag('consent', 'default', {
+                  region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'],
                   ad_storage: parsed && parsed.marketing ? 'granted' : 'denied',
                   ad_user_data: parsed && parsed.marketing ? 'granted' : 'denied',
                   ad_personalization: parsed && parsed.marketing ? 'granted' : 'denied',
                   analytics_storage: parsed && parsed.analytics ? 'granted' : 'denied',
                   wait_for_update: 500
                 });
+                gtag('consent', 'default', {
+                  ad_storage: parsed && parsed.marketing === false ? 'denied' : 'granted',
+                  ad_user_data: parsed && parsed.marketing === false ? 'denied' : 'granted',
+                  ad_personalization: parsed && parsed.marketing === false ? 'denied' : 'granted',
+                  analytics_storage: parsed && parsed.analytics === false ? 'denied' : 'granted',
+                });
               } catch (e) {
                 gtag('consent', 'default', {
+                  region: ['AT','BE','BG','CH','CY','CZ','DE','DK','EE','ES','FI','FR','GB','GR','HR','HU','IE','IS','IT','LI','LT','LU','LV','MT','NL','NO','PL','PT','RO','SE','SI','SK'],
                   ad_storage: 'denied',
                   ad_user_data: 'denied',
                   ad_personalization: 'denied',
                   analytics_storage: 'denied',
                   wait_for_update: 500
+                });
+                gtag('consent', 'default', {
+                  ad_storage: 'granted',
+                  ad_user_data: 'granted',
+                  ad_personalization: 'granted',
+                  analytics_storage: 'granted',
                 });
               }
             `,

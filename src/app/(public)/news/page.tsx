@@ -59,10 +59,23 @@ export default async function NewsListingPage() {
 
                 {/* News Grid */}
                 {newsArticles.length === 0 ? (
-                    <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm">
-                        <AlertCircle className="w-12 h-12 text-gray-300 mx-auto mb-4" />
-                        <h3 className="text-xl font-bold text-gray-900 mb-2">No Viral Drops Yet</h3>
-                        <p className="text-gray-500">Our engine just started monitoring. Check back shortly for explosive deals.</p>
+                    <div className="bg-white rounded-2xl border border-gray-200 p-10 md:p-12 text-center shadow-sm space-y-5">
+                        <AlertCircle className="w-12 h-12 text-violet-500 mx-auto" />
+                        <h3 className="text-2xl font-bold text-gray-900">Editorial Deal Guides &amp; Live Savings Alerts</h3>
+                        <p className="text-gray-600 max-w-xl mx-auto">
+                            Looking for verified December 2026 promo codes, bank credit card discounts, or seasonal sale schedules? Explore our active deal feeds and in-depth buying guides below.
+                        </p>
+                        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                            <Link href="/blog" className="px-5 py-2.5 rounded-xl bg-violet-600 text-white text-sm font-bold hover:bg-violet-700 transition-colors">
+                                Read Savings Guides
+                            </Link>
+                            <Link href="/best-offers" className="px-5 py-2.5 rounded-xl bg-slate-900 text-white text-sm font-bold hover:bg-slate-800 transition-colors">
+                                Top Verified Offers
+                            </Link>
+                            <Link href="/stores" className="px-5 py-2.5 rounded-xl bg-gray-100 text-gray-900 text-sm font-bold hover:bg-gray-200 transition-colors">
+                                Browse All Stores
+                            </Link>
+                        </div>
                     </div>
                 ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">

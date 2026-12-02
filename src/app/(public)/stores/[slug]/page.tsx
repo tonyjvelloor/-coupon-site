@@ -4,7 +4,7 @@ import { categoryService } from "@/lib/services/category.service";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
-import { getCurrentMonthYear, getSiteUrl, refreshSeoDate, cleanSeoTitle } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, refreshSeoDate, cleanSeoTitle, MIN_STORE_OFFERS_FOR_INDEXING } from "@/lib/seo-utils";
 import { cleanCouponCode, formatDiscountBadge, rankCoupons } from "@/lib/coupon-ranking";
 
 // Global Shared Components
@@ -102,7 +102,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             description: ogDescription,
             images: [ogImageUrl],
         },
-        robots: (store.activeOfferCount && store.activeOfferCount > 0) ? { index: true, follow: true } : { index: false, follow: true }
+        robots: (store.isFeatured || (store.activeOfferCount ?? 0) >= MIN_STORE_OFFERS_FOR_INDEXING)
+            ? { index: true, follow: true }
+            : { index: false, follow: true }
     };
 }
 

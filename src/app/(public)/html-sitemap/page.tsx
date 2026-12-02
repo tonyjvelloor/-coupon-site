@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { getAllBlogPosts } from "@/lib/blog-data";
 import { FALLBACK_CATEGORIES, FALLBACK_COLLECTIONS, FALLBACK_STORES } from "@/lib/fallback-catalog";
+import { MIN_STORE_OFFERS_FOR_INDEXING } from "@/lib/seo-utils";
 
 export const revalidate = 86400; // 24 hours ISR
 
@@ -14,7 +15,13 @@ export const metadata: Metadata = {
 export default async function SitemapPage() {
     const [dbStores, dbCategories, dbCollections, posts] = await Promise.all([
         prisma.store.findMany({
-            where: { isActive: true, activeOfferCount: { gt: 0 } },
+            where: {
+                isActive: true,
+                OR: [
+                    { activeOfferCount: { gte: MIN_STORE_OFFERS_FOR_INDEXING } },
+                    { isFeatured: true, activeOfferCount: { gt: 0 } },
+                ],
+            },
             select: { name: true, slug: true },
             orderBy: { name: 'asc' }
         }).catch(() => []),

@@ -9,6 +9,7 @@ const FULL_MONTH_YEAR_RE =
 const SHORT_MONTH_YEAR_RE =
   /\b(?:Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec)\.?\s+202\d\b/gi;
 
+export const MIN_STORE_OFFERS_FOR_INDEXING = 3;
 export const MIN_STORE_OFFERS_FOR_SUBPAGES = 5;
 
 export function getSiteUrl(): string {
@@ -53,6 +54,17 @@ export function cleanSeoTitle(text: string, date: Date = new Date()): string {
   return refreshSeoDate(text, date)
     .replace(/\s*\|\s*CouponHub(?:\s+India|\s+by\s+TheBrandManiacs)?$/i, "")
     .trim();
+}
+
+export function slugifyHeading(text: string): string {
+  return text
+    .replace(/<[^>]+>/g, "")
+    .replace(/&amp;/g, "&")
+    .toLowerCase()
+    .replace(/[^a-z0-9\s-]/g, "")
+    .trim()
+    .replace(/\s+/g, "-")
+    .slice(0, 64);
 }
 
 /**
