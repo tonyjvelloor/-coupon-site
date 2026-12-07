@@ -61,10 +61,18 @@ export function cleanSeoTitle(
     .trim();
 
   if (clean.length > maxLen) {
-    // Drop trailing parenthetical/subtitle clutter after colon/dash if shorter fits cleanly
     const cut = clean.slice(0, maxLen);
     const lastSpace = cut.lastIndexOf(" ");
-    clean = (lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut).replace(/[:\-–,\s]+$/, "").trim();
+    clean = (lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut)
+      .replace(/(?:\s+(?:&|&amp;|and|or|of|for|with|the|in|on|to|at|by|from)|[:\-–,+&\s])+$/gi, "")
+      .trim();
+    const colonIdx = clean.lastIndexOf(": ");
+    if (colonIdx >= maxLen * 0.5 && (clean.length - colonIdx < 12 || /%\s*$/.test(clean))) {
+      clean = clean.slice(0, colonIdx).trim();
+    }
+    clean = clean
+      .replace(/(?:\s+(?:&|&amp;|and|or|of|for|with|the|in|on|to|at|by|from)|[:\-–,+&\s])+$/gi, "")
+      .trim();
   }
 
   return clean;
