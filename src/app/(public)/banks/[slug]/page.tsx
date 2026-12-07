@@ -1,7 +1,7 @@
 import { prisma } from "@/lib/db";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getCurrentMonthYear, getSiteUrl, refreshSeoDate, cleanSeoTitle } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription } from "@/lib/seo-utils";
 import Image from "next/image";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
@@ -42,9 +42,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!bank) return { title: "Bank Offers & Coupons" };
 
     const siteUrl = getSiteUrl();
-    const { fullMonthYear } = getCurrentMonthYear();
-    const ogTitle = cleanSeoTitle(bank.seoTitle || `${bank.name} Credit Card Offers & Coupons – ${fullMonthYear}`);
-    const ogDescription = refreshSeoDate(bank.description || `Maximize your savings with verified ${bank.name} credit and debit card offers for ${fullMonthYear}. Discover instant discounts, cashback deals, and promotional vouchers.`);
+    const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
+    const ogTitle = cleanSeoTitle(bank.seoTitle || `${bank.name} Card Offers & Coupons (${shortMonthYear})`);
+    const ogDescription = truncateMetaDescription(
+        bank.description || `Save with verified ${bank.name} credit & debit card offers for ${fullMonthYear}: instant discounts, cashback deals & vouchers.`,
+        155
+    );
 
     const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription.slice(0, 110))}&type=bank`;
 

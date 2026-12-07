@@ -9,9 +9,9 @@ import { FALLBACK_CATEGORIES, FALLBACK_STORES } from "@/lib/fallback-catalog";
 export const revalidate = 21600; // 6h ISR to keep Neon Free compute usage minimal
 
 export const metadata: Metadata = {
-    title: "All Stores Directory - Verified Partner Stores & Coupon Codes",
+    title: "All Partner Stores & Promo Codes India",
     description:
-        "Browse top Indian and global online shopping destinations. Compare verified promo codes, seasonal markdowns, and bank card offers updated daily.",
+        "Browse verified partner stores in India. Compare active promo codes, seasonal markdowns, and bank card offers updated daily on CouponHub.",
     alternates: { canonical: `${getSiteUrl()}/stores` },
 };
 

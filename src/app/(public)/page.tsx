@@ -1,6 +1,6 @@
 import { Metadata } from "next";
 import dynamic from "next/dynamic";
-import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, truncateMetaDescription } from "@/lib/seo-utils";
 
 // Modular Homepage Composition Layer
 import { HeroModule } from "@/components/modules/homepage/HeroModule";
@@ -31,8 +31,11 @@ export const revalidate = 21600; // 6h edge cache to keep Neon Free compute usag
 export async function generateMetadata(): Promise<Metadata> {
     const siteUrl = getSiteUrl();
     const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
-    const title = `CouponHub India: Verified Coupons, Bank Offers & Cards (${shortMonthYear})`;
-    const description = `Copy verified ${fullMonthYear} promo codes, instant bank card discounts, and 5% cashback credit card guides across 340+ Indian & global stores including AJIO, Klook, Croma, Tata CLiQ & Amazon.`;
+    const title = `CouponHub: Verified Coupons, Bank Offers & Cards (${shortMonthYear})`;
+    const description = truncateMetaDescription(
+        `Verified ${fullMonthYear} promo codes, instant bank card offers, and 5% cashback credit card guides across 300+ Indian & global stores.`,
+        155
+    );
     const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
         `Verified Coupons & Bank Offers (${shortMonthYear})`
     )}&description=${encodeURIComponent(

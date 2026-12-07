@@ -16,7 +16,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import NewsletterSignup from "@/components/ui/NewsletterSignup";
 import { AdBannerInArticle, AdBannerSidebar } from "@/components/ui/AdBanner";
 import { ContextualDealsStrip } from "@/components/modules/shared/ContextualDealsStrip";
-import { cleanSeoTitle, getSiteUrl, slugifyHeading } from "@/lib/seo-utils";
+import { cleanSeoTitle, getSiteUrl, slugifyHeading, truncateMetaDescription } from "@/lib/seo-utils";
 
 interface BlogPostPageProps {
     params: Promise<{
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
 
     const siteUrl = getSiteUrl();
     const ogTitle = cleanSeoTitle(post.seoTitle || post.title);
-    const ogDescription = post.seoDescription || post.excerpt || post.content.substring(0, 160);
+    const ogDescription = truncateMetaDescription(post.seoDescription || post.excerpt || post.content, 155);
 
     return {
         title: ogTitle,

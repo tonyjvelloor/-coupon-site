@@ -2,7 +2,7 @@ import { prisma } from "@/lib/db";
 import { getSaleEventBySlug, getAllSaleEvents } from "@/lib/events-data";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getSiteUrl, refreshSeoDate, cleanSeoTitle } from "@/lib/seo-utils";
+import { getSiteUrl, cleanSeoTitle, truncateMetaDescription } from "@/lib/seo-utils";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
@@ -30,8 +30,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!event) return { title: "Event Not Found" };
 
     const siteUrl = getSiteUrl();
-    const ogTitle = cleanSeoTitle(event.seoTitle || `${event.title} Offers, Deals & Promo Codes`);
-    const ogDescription = refreshSeoDate(event.description || `Find the best verified deals, promo codes, and biggest price drops for ${event.title}. Updated daily.`);
+    const ogTitle = cleanSeoTitle(event.seoTitle || `${event.title} Deals & Promo Codes`);
+    const ogDescription = truncateMetaDescription(
+        event.description || `Find verified deals, promo codes & bank card discounts for ${event.title}. Updated daily on CouponHub.`,
+        155
+    );
+    const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(event.title)}&description=${encodeURIComponent(ogDescription.slice(0, 100))}&type=event`;
 
     return {
         title: ogTitle,
@@ -45,11 +49,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
             url: `${siteUrl}/events/${slug}`,
             siteName: "CouponHub",
             type: "website",
+            images: [{ url: ogImage, width: 1200, height: 630, alt: ogTitle }],
         },
         twitter: {
             card: "summary_large_image",
             title: ogTitle,
             description: ogDescription,
+            images: [ogImage],
         },
     };
 }
@@ -70,14 +76,14 @@ export default async function EventPage({ params }: PageProps) {
     try {
         if ((event as any).storeId) {
             deals = await prisma.coupon.findMany({
-                where: { merchantIdentity: { canonicalStoreId: (event as any).storeId }, isVerified: true },
+                where: { deletedAt: null, merchantIdentity: { canonicalStoreId: (event as any).storeId }, isVerified: true },
                 orderBy: { createdAt: "desc" },
                 take: 12,
                 include: { merchantIdentity: { include: { store: true } } }
             });
         } else {
             deals = await prisma.coupon.findMany({
-                where: { isFeatured: true, isVerified: true },
+                where: { deletedAt: null, isFeatured: true, isVerified: true },
                 orderBy: { createdAt: "desc" },
                 take: 12,
                 include: { merchantIdentity: { include: { store: true } } }

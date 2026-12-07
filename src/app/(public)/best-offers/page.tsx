@@ -4,7 +4,7 @@ import { couponService } from "@/lib/services/coupon.service";
 import { PremiumOfferCard } from "@/components/ui/PremiumOfferCard";
 import { BestOffersFilterGrid } from "@/components/modules/offers/BestOffersFilterGrid";
 import { Tag, ShieldCheck, ArrowRight, CheckCircle2 } from "lucide-react";
-import { getSiteUrl, getCurrentMonthYear } from "@/lib/seo-utils";
+import { getSiteUrl, getCurrentMonthYear, truncateMetaDescription } from "@/lib/seo-utils";
 import { cleanCouponCode, formatDiscountBadge, getOfferBadgeLabel } from "@/lib/coupon-ranking";
 
 export const revalidate = 21600; // 6h ISR to minimize Neon Free compute wakeups
@@ -12,8 +12,11 @@ export const revalidate = 21600; // 6h ISR to minimize Neon Free compute wakeups
 export async function generateMetadata(): Promise<Metadata> {
     const siteUrl = getSiteUrl();
     const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
-    const title = `Best Coupons & Verified Promo Codes India (${shortMonthYear})`;
-    const description = `Copy today's highest-value verified promo codes, instant bank card offers, and top shopping deals in India for ${fullMonthYear}. Updated daily with zero expired codes.`;
+    const title = `Best Verified Coupons & Codes (${shortMonthYear})`;
+    const description = truncateMetaDescription(
+        `Copy today's highest-value verified promo codes, instant bank card offers, and top shopping deals in India for ${fullMonthYear}. Updated daily.`,
+        155
+    );
     const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
         `Best Verified Promo Codes (${shortMonthYear})`
     )}&description=${encodeURIComponent(

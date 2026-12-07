@@ -29,11 +29,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store
 
 export const metadata: Metadata = {
   title: {
-    default: "CouponHub - Verified Coupons, Promo Codes & Cashback in India",
-    template: "%s | CouponHub India",
+    default: "CouponHub - Verified Coupons, Bank Offers & Cashback India",
+    template: "%s | CouponHub",
   },
   description:
-    "Save big on online shopping in India. Get 100% verified coupons, exclusive promo codes, UPI cashback, and bank card discounts for Amazon, Flipkart, Myntra, Ajio, Swiggy, and 250+ top brands.",
+    "Save big in India with verified promo codes, instant bank card offers, and cashback guides for Amazon, Flipkart, Myntra, AJIO & 300+ top stores.",
   keywords: [
     "coupons India",
     "promo codes India",

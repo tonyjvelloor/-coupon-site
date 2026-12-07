@@ -4,7 +4,7 @@ import { categoryService } from "@/lib/services/category.service";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
-import { getCurrentMonthYear, getSiteUrl, refreshSeoDate, cleanSeoTitle, MIN_STORE_OFFERS_FOR_INDEXING } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING } from "@/lib/seo-utils";
 import { cleanCouponCode, formatDiscountBadge, rankCoupons } from "@/lib/coupon-ranking";
 
 // Global Shared Components
@@ -61,16 +61,22 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const siteUrl = getSiteUrl();
     const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
     
-    const offerLabel = store.activeOfferCount && store.activeOfferCount > 0 ? `${store.activeOfferCount} Verified Deals` : 'Verified Deals';
-    
-    const rawTitle = store.seoTitle 
-        ? store.seoTitle 
-        : `${store.name} Coupon Code (${shortMonthYear}): ${offerLabel}`;
+    const offerLabel = store.activeOfferCount && store.activeOfferCount > 0 ? `${store.activeOfferCount} Verified Deals` : "Verified Deals";
+    const fallbackTitle = `${store.name} Coupon Code (${shortMonthYear}): ${offerLabel}`;
+    const shortFallbackTitle = `${store.name} Coupons (${shortMonthYear})`;
+
+    const rawTitle = store.seoTitle
+        ? store.seoTitle
+        : fallbackTitle.length <= 50
+            ? fallbackTitle
+            : shortFallbackTitle;
     const ogTitle = cleanSeoTitle(rawTitle);
 
-    const cashbackSnippet = store.cashbackRate ? `Earn ${store.cashbackRate} Cashback & ` : '';
-    const rawDescription = store.seoDescription || `${cashbackSnippet}Save big with 100% verified ${store.name} coupon codes and promo codes for ${fullMonthYear}. Tested today by CouponHub.`;
-    const ogDescription = refreshSeoDate(rawDescription);
+    const cashbackSnippet = store.cashbackRate ? `Earn ${store.cashbackRate} cashback. ` : "";
+    const rawDescription =
+        store.seoDescription ||
+        `Save with ${store.activeOfferCount || ""} verified ${store.name} promo codes & deals for ${fullMonthYear}. ${cashbackSnippet}Checked daily on CouponHub.`;
+    const ogDescription = truncateMetaDescription(rawDescription, 155);
 
 
     const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription)}&type=store${store.logo ? `&logo=${encodeURIComponent(store.logo)}` : ''}`;

@@ -1,21 +1,65 @@
 import { getAllSaleEvents } from "@/lib/events-data";
+import { getSiteUrl } from "@/lib/seo-utils";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Icon } from "@/components/ui/Icon";
 
+const siteUrl = getSiteUrl();
+
 export const metadata: Metadata = {
-    title: "Upcoming Shopping Events & Diwali Sales 2026 - CouponHub",
+    title: "Indian Sale Events Calendar 2026–2027",
     description:
-        "Track upcoming sales events like Diwali Sale 2026, Great Indian Festival, and Big Billion Days. Verified coupon codes and bank offers.",
+        "Track major Indian shopping events including Myntra EORS, Republic Day Sales, Prime Day & Great Indian Festival with verified codes.",
+    alternates: { canonical: `${siteUrl}/events` },
+    openGraph: {
+        title: "Indian Sale Events Calendar 2026–2027 | CouponHub",
+        description:
+            "Track upcoming Indian online shopping sales, bank discount windows & exclusive coupon drops on CouponHub.",
+        url: `${siteUrl}/events`,
+        siteName: "CouponHub",
+        type: "website",
+    },
 };
 
 export const revalidate = 3600;
 
 export default async function EventsIndexPage() {
     const events = await getAllSaleEvents();
+    const schemaGraph = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "CollectionPage",
+                name: "Indian Shopping Sale Events Calendar 2026–2027",
+                url: `${siteUrl}/events`,
+                inLanguage: "en-IN",
+            },
+            {
+                "@type": "BreadcrumbList",
+                itemListElement: [
+                    { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+                    { "@type": "ListItem", position: 2, name: "Sale Events", item: `${siteUrl}/events` },
+                ],
+            },
+            {
+                "@type": "ItemList",
+                numberOfItems: events.length,
+                itemListElement: events.map((ev, i) => ({
+                    "@type": "ListItem",
+                    position: i + 1,
+                    name: ev.title,
+                    url: `${siteUrl}/events/${ev.slug}`,
+                })),
+            },
+        ],
+    };
 
     return (
         <div className="bg-background min-h-screen">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaGraph) }}
+            />
             {/* Hero */}
             <section className="bg-gradient-to-br from-orange-500 to-red-600 text-white py-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

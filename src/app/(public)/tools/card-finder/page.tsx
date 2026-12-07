@@ -13,7 +13,7 @@ import {
   CardFinderOffer,
   CardOfferFinderClient,
 } from "@/components/modules/tools/CardOfferFinderClient";
-import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, truncateMetaDescription } from "@/lib/seo-utils";
 import { CardCpaBanner } from "@/components/modules/cards/CardCpaBanner";
 
 export const revalidate = 21600; // 6h ISR
@@ -21,8 +21,11 @@ export const revalidate = 21600; // 6h ISR
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
-  const title = `My Cards & Bank Offer Finder India (${shortMonthYear})`;
-  const description = `Match your HDFC, ICICI, SBI, Axis, Kotak, or AU Bank cards to verified ${fullMonthYear} instant discounts and stackable promo codes across AJIO, Klook, Croma, Amazon & Flipkart.`;
+  const title = `Card & Bank Offer Finder (${shortMonthYear})`;
+  const description = truncateMetaDescription(
+    `Match HDFC, ICICI, SBI, Axis & Kotak cards to verified ${fullMonthYear} instant discounts across AJIO, Klook, Croma, Amazon & Flipkart.`,
+    155
+  );
   const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
     `My Cards & Bank Offer Finder (${shortMonthYear})`
   )}&description=${encodeURIComponent(

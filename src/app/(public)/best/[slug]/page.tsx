@@ -11,6 +11,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Icon } from "@/components/ui/Icon";
 import { Stack } from "@/components/ui/Stack";
+import { cleanSeoTitle, getCurrentMonthYear, getSiteUrl, truncateMetaDescription } from "@/lib/seo-utils";
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -113,11 +114,13 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
     if (!category) return { title: "Category Offers & Coupons" };
     const isIndexable = activeStores >= 1 && activeOffers >= 1;
-    const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store";
-
-    const monthYear = new Intl.DateTimeFormat('en-IN', { month: 'long', year: 'numeric' }).format(new Date());
-    const ogTitle = `Best ${category.name} Coupon Codes India: ${activeOffers} Verified Deals – ${monthYear}`;
-    const ogDescription = `Save with ${activeOffers} verified ${category.name.toLowerCase()} coupon codes and cashback offers for Indian shoppers in ${monthYear}. Hand-tested promo codes from ${activeStores}+ stores — updated daily by CouponHub.`;
+    const siteUrl = getSiteUrl();
+    const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
+    const ogTitle = cleanSeoTitle(`Best ${category.name} Coupons (${shortMonthYear}): ${activeOffers} Deals`);
+    const ogDescription = truncateMetaDescription(
+        `Save with ${activeOffers} verified ${category.name.toLowerCase()} coupon codes and cashback offers across ${activeStores}+ stores for ${fullMonthYear}. Updated daily.`,
+        155
+    );
     
     const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription)}&type=category`;
 

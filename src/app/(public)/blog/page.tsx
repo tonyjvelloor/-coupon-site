@@ -6,9 +6,9 @@ import { Metadata } from "next";
 import { getSiteUrl } from "@/lib/seo-utils";
 
 export const metadata: Metadata = {
-    title: "Consumer Savings Guides, Credit Card Math & Sale Playbooks",
+    title: "Consumer Savings Guides & Credit Card Math",
     description:
-        "Original Indian shopping research from CouponHub: credit card cashback vs. instant discount calculators, No-Cost EMI GST audits, seasonal sale calendars, and store comparisons.",
+        "Original Indian shopping research: credit card cashback vs. instant discounts, No-Cost EMI GST audits & store comparisons.",
     alternates: { canonical: `${getSiteUrl()}/blog` },
 };
 

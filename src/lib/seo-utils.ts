@@ -46,14 +46,49 @@ export function refreshSeoDate(text: string, date: Date = new Date()): string {
 }
 
 /**
- * Strips redundant "| CouponHub", "| CouponHub India", or "| CouponHub by TheBrandManiacs"
- * suffixes when RootLayout's title.template already appends "| CouponHub India".
+ * Strips redundant "| CouponHub", "| CouponHub India", "- CouponHub",
+ * refreshes stale month-year dates, and caps title length so adding the
+ * RootLayout " | CouponHub" suffix keeps rendered <title> tags <= 62 chars.
  */
-export function cleanSeoTitle(text: string, date: Date = new Date()): string {
+export function cleanSeoTitle(
+  text: string,
+  date: Date = new Date(),
+  maxLen = 50
+): string {
   if (!text) return text;
-  return refreshSeoDate(text, date)
-    .replace(/\s*\|\s*CouponHub(?:\s+India|\s+by\s+TheBrandManiacs)?$/i, "")
+  let clean = refreshSeoDate(text, date)
+    .replace(/\s*[|\-–]\s*CouponHub(?:\s+India|\s+by\s+TheBrandManiacs)?$/i, "")
     .trim();
+
+  if (clean.length > maxLen) {
+    // Drop trailing parenthetical/subtitle clutter after colon/dash if shorter fits cleanly
+    const cut = clean.slice(0, maxLen);
+    const lastSpace = cut.lastIndexOf(" ");
+    clean = (lastSpace > maxLen * 0.55 ? cut.slice(0, lastSpace) : cut).replace(/[:\-–,\s]+$/, "").trim();
+  }
+
+  return clean;
+}
+
+/**
+ * Refreshes stale dates and trims meta descriptions cleanly at word boundaries
+ * to stay under Google Search snippet truncation limits (~156 characters).
+ */
+export function truncateMetaDescription(
+  text: string,
+  maxLen = 155,
+  date: Date = new Date()
+): string {
+  if (!text) return text;
+  const refreshed = refreshSeoDate(text, date).replace(/\s+/g, " ").trim();
+  if (refreshed.length <= maxLen) return refreshed;
+  const cut = refreshed.slice(0, maxLen - 1);
+  const lastPeriod = cut.lastIndexOf(". ");
+  if (lastPeriod >= maxLen * 0.65) {
+    return cut.slice(0, lastPeriod + 1).trim();
+  }
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > maxLen * 0.6 ? cut.slice(0, lastSpace) : cut).replace(/[,:\-–\s]+$/, "").trim();
 }
 
 export function slugifyHeading(text: string): string {

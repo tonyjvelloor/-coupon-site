@@ -14,9 +14,9 @@ const calcOgImage = `${siteUrl}/api/og?title=${encodeURIComponent(
 )}&type=tool`;
 
 export const metadata: Metadata = {
-  title: "Card Instant Discount vs Cashback Calculator (India)",
+  title: "Card Discount vs 5% Cashback Calculator India",
   description:
-    "Compare 10% instant bank discount cards (HDFC, SBI, ICICI) against 5% cashback credit cards and hidden 18% No-Cost EMI GST fees before checking out.",
+    "Compare 10% instant bank discount cards (HDFC, SBI, ICICI) against 5% cashback cards & 18% No-Cost EMI GST fees before checkout.",
   alternates: {
     canonical: `${siteUrl}/tools/card-vs-cashback-calculator`,
   },

@@ -3,15 +3,18 @@ import Link from "next/link";
 import { ChevronRight, CreditCard, ShieldCheck } from "lucide-react";
 import { INDIAN_SHOPPING_CARDS } from "@/lib/credit-cards-data";
 import { CreditCardHubClient } from "@/components/modules/cards/CreditCardHubClient";
-import { getCurrentMonthYear, getSiteUrl } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, truncateMetaDescription } from "@/lib/seo-utils";
 
 export const revalidate = 43200; // 12h static/ISR
 
 export async function generateMetadata(): Promise<Metadata> {
   const siteUrl = getSiteUrl();
   const { shortMonthYear, fullMonthYear } = getCurrentMonthYear();
-  const title = `Best Shopping Credit Cards India (${shortMonthYear}): 5% Cashback`;
-  const description = `Compare India's best online shopping credit cards for ${fullMonthYear}: SBI Cashback, Amazon Pay ICICI, Swiggy HDFC, Flipkart Axis & HDFC Millennia. Calculate net annual savings after fees and caps.`;
+  const title = `Best Shopping Credit Cards (${shortMonthYear})`;
+  const description = truncateMetaDescription(
+    `Compare India's top online shopping credit cards for ${fullMonthYear}: SBI Cashback, Amazon Pay ICICI, Swiggy HDFC & Flipkart Axis.`,
+    155
+  );
   const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
     `Best Shopping Credit Cards India (${shortMonthYear})`
   )}&description=${encodeURIComponent(

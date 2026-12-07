@@ -10,13 +10,13 @@ import { FALLBACK_BANKS } from "@/lib/fallback-catalog";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store";
 
 export const metadata: Metadata = {
-    title: "Bank & Credit Card Offers in India – HDFC, ICICI, SBI & Axis Deals",
-    description: "Discover verified credit and debit card instant discounts, no-cost EMI offers, and cashback vouchers for HDFC, ICICI, SBI, Axis, and Kotak banks across India.",
+    title: "Bank & Credit Card Offers India – HDFC, ICICI, SBI",
+    description: "Verified credit and debit card instant discounts, No-Cost EMI offers, and cashback vouchers for HDFC, ICICI, SBI, Axis & Kotak banks.",
     alternates: {
         canonical: `${siteUrl}/banks`,
     },
     openGraph: {
-        title: "Bank & Credit Card Offers in India – CouponHub",
+        title: "Bank & Credit Card Offers India – CouponHub",
         description: "Save with verified credit and debit card instant discounts across leading Indian banks.",
         url: `${siteUrl}/banks`,
         siteName: "CouponHub",
