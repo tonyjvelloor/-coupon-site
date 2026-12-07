@@ -145,15 +145,15 @@ export default async function StorePage({ params }: PageProps) {
     const summaryRows = activeCoupons.slice(0, 5);
     const hasStudent = store.contents.some(c => c.type === 'STUDENT');
     const { fullMonthYear } = getCurrentMonthYear();
-    const verifiedDateLabel = new Intl.DateTimeFormat("en-IN", {
+    const snapshotDateLabel = new Intl.DateTimeFormat("en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
     }).format(new Date());
 
-    const lastCheckedText = activeCoupons.length > 0 
-        ? formatDistanceToNow(new Date(Math.max(...activeCoupons.map((c: any) => new Date(c.createdAt).getTime()))), { addSuffix: true }) 
-        : "today";
+    const lastOfferAddedText = activeCoupons.length > 0
+        ? formatDistanceToNow(new Date(Math.max(...activeCoupons.map((c: any) => new Date(c.createdAt).getTime()))), { addSuffix: true })
+        : null;
 
     const bestBankOffer = bankOffers.length > 0 ? (bankOffers[0].discountDetails || (bankOffers[0] as any).discountValue) : undefined;
     const uniqueBankLinks = Array.from(
@@ -183,9 +183,9 @@ export default async function StorePage({ params }: PageProps) {
         {
             question: `What is the best working ${store.name} coupon code in ${fullMonthYear}?`,
             answer: bestVerifiedCode
-                ? `As of ${verifiedDateLabel}, the top working ${store.name} coupon code on CouponHub is ${bestVerifiedCode} for ${formatDiscountBadge(topCodeCoupon?.discountValue, topCodeCoupon?.discountType, topCodeCoupon?.title)} (${topCodeCoupon?.title}). CouponHub currently tracks ${activeCoupons.length} active ${store.name} offers including ${promoCodeCount} verified promo ${promoCodeCount === 1 ? "code" : "codes"}.`
+                ? `As of ${snapshotDateLabel}, the top working ${store.name} coupon code on CouponHub is ${bestVerifiedCode} for ${formatDiscountBadge(topCodeCoupon?.discountValue, topCodeCoupon?.discountType, topCodeCoupon?.title)} (${topCodeCoupon?.title}). CouponHub currently tracks ${activeCoupons.length} active ${store.name} offers including ${promoCodeCount} verified promo ${promoCodeCount === 1 ? "code" : "codes"}.`
                 : bestDeal?.discountValue
-                ? `As of ${verifiedDateLabel}, the best verified ${store.name} offer on CouponHub saves ${bestDeal.discountValue} across ${activeCoupons.length} active deals—no promo code is required because the discount applies directly through the verified offer link.`
+                ? `As of ${snapshotDateLabel}, the best verified ${store.name} offer on CouponHub saves ${bestDeal.discountValue} across ${activeCoupons.length} active deals—no promo code is required because the discount applies directly through the verified offer link.`
                 : `Active ${store.name} discounts are updated daily on CouponHub based on live partner promotions and bank card campaigns.`
         },
         {
@@ -230,7 +230,7 @@ export default async function StorePage({ params }: PageProps) {
             <StickyStoreAssistant storeSlug={store.slug} storeName={store.name} />
 
             {/* STAGE 1: Immediate Answer (Hero) */}
-            <StoreHero store={store} activeCoupons={activeCoupons} bestDeal={bestDeal} lastCheckedText={lastCheckedText} />
+            <StoreHero store={store} activeCoupons={activeCoupons} bestDeal={bestDeal} lastOfferAddedText={lastOfferAddedText} />
 
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">
                 
@@ -256,7 +256,7 @@ export default async function StorePage({ params }: PageProps) {
                     bestTitle={topCodeCoupon?.title || bestDeal?.title || null}
                     cashbackRate={store.cashbackRate}
                     monthYear={fullMonthYear}
-                    verifiedDateLabel={verifiedDateLabel}
+                    snapshotDateLabel={snapshotDateLabel}
                     bankLinks={uniqueBankLinks}
                 />
 
@@ -315,7 +315,7 @@ export default async function StorePage({ params }: PageProps) {
                 {/* STAGE 5 & 6: Smart Shopping, Trust & FAQ */}
                 <div id="shopping-guide" className="scroll-mt-24 space-y-12">
                     <ShoppingTips storeSlug={store.slug} tips={shoppingTips} />
-                    <TrustCenter storeName={store.name} lastCheckedText={lastCheckedText} activeCouponsCount={activeCoupons.length} cashbackRate={store.cashbackRate} />
+                    <TrustCenter storeName={store.name} lastOfferAddedText={lastOfferAddedText} activeCouponsCount={activeCoupons.length} cashbackRate={store.cashbackRate} />
                     <ShoppingGuide storeName={store.name} storeSlug={store.slug} bestDeal={bestDeal} contents={store.contents} />
                     <StoreFAQSection storeName={store.name} faqs={allFaqs} />
                 </div>

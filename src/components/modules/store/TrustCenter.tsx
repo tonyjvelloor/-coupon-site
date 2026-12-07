@@ -5,12 +5,12 @@ import { ShieldCheck, Clock, Tag, CheckCircle2, BadgePercent, FileCheck } from '
 
 export interface TrustCenterProps {
     storeName: string;
-    lastCheckedText: string;
+    lastOfferAddedText: string | null;
     activeCouponsCount?: number;
     cashbackRate?: string | null;
 }
 
-export function TrustCenter({ storeName, lastCheckedText, activeCouponsCount = 0, cashbackRate }: TrustCenterProps) {
+export function TrustCenter({ storeName, lastOfferAddedText, activeCouponsCount = 0, cashbackRate }: TrustCenterProps) {
     return (
         <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-premium-sm">
             <div className="flex items-center gap-2 mb-4 pb-4 border-b border-slate-100">
@@ -38,9 +38,9 @@ export function TrustCenter({ storeName, lastCheckedText, activeCouponsCount = 0
                 <li className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5 text-slate-600">
                         <Clock className="w-4 h-4 text-slate-500" />
-                        <span className="text-body font-medium">Last Checked</span>
+                        <span className="text-body font-medium">Latest Offer Added</span>
                     </div>
-                    <span className="text-label text-slate-900 font-medium">{lastCheckedText}</span>
+                    <span className="text-label text-slate-900 font-medium">{lastOfferAddedText ?? "No active offers"}</span>
                 </li>
 
                 <li className="flex items-center justify-between">

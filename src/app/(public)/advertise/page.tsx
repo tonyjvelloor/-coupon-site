@@ -176,13 +176,13 @@ export default function AdvertisePage() {
             <h2 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
               Request Media Kit or Submit an Exclusive Code
             </h2>
-            <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
+              <p className="text-sm text-slate-600 dark:text-slate-400 mb-6">
               Prefer email? Reach us directly at{" "}
               <a
-                href="mailto:support@couponhub.store"
+                href="mailto:partnerships@couponhub.store?subject=CouponHub%20partnership%20inquiry"
                 className="text-indigo-600 font-bold hover:underline"
               >
-                support@couponhub.store
+                partnerships@couponhub.store
               </a>
               . We integrate with Cuelinks, vCommission, Admitad, Impact, CJ, Amazon Associates, and direct Shopify/D2C tracking.
             </p>

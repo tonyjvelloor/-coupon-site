@@ -1106,3 +1106,20 @@ model ShoppingTip {
   @@index([category])
 }
 
+model ContactInquiry {
+  id        String   @id @default(uuid())
+  firstName String
+  lastName  String   @default("")
+  email     String
+  topic     String   @default("General Inquiry")
+  message   String
+  source    String   @default("website")
+  status    String   @default("NEW")
+  ipAddress String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([status, createdAt])
+  @@index([email])
+}
+

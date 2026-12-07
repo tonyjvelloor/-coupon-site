@@ -2,7 +2,6 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { formatDistanceToNow } from "date-fns";
 import { useShoppingProfile } from "@/components/providers/UserProvider";
 import confetti from "canvas-confetti";
 import { ArrowRight, Check, CheckCircle2, Copy, ExternalLink, Heart, ShieldCheck, Tag, TrendingUp } from "lucide-react";
@@ -14,10 +13,10 @@ export interface StoreHeroProps {
     store: any;
     activeCoupons: any[];
     bestDeal: any;
-    lastCheckedText?: string;
+    lastOfferAddedText?: string | null;
 }
 
-export function StoreHero({ store, activeCoupons, bestDeal, lastCheckedText }: StoreHeroProps) {
+export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText }: StoreHeroProps) {
     const [copied, setCopied] = useState(false);
     const { openCouponModal } = useCouponModal();
     const { isStoreSaved, saveStore, removeStore, addRecentStore } = useShoppingProfile();
@@ -133,18 +132,15 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastCheckedText }: S
                                     <span>{activeCoupons.length} Active Offers</span>
                                 </div>
 
-                                <div className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
+                                {lastOfferAddedText && <div className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                                     <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
                                     <span>
-                                        Updated{" "}
+                                        Latest offer added{" "}
                                         <strong className="text-slate-900 dark:text-slate-200">
-                                            {lastCheckedText ||
-                                                (store.updatedAt
-                                                    ? formatDistanceToNow(new Date(store.updatedAt), { addSuffix: true })
-                                                    : "today")}
+                                            {lastOfferAddedText}
                                         </strong>
                                     </span>
-                                </div>
+                                </div>}
 
                                 <div className="inline-flex items-center gap-1.5 text-slate-600 dark:text-slate-400">
                                     <TrendingUp className="w-4 h-4 text-brand-indigo dark:text-indigo-400 shrink-0" />

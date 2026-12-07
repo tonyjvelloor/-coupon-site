@@ -35,6 +35,7 @@ export function AdvertiseFormClient() {
           email: email.trim(),
           topic: `Brand Partnership: ${partnershipType}`,
           message: details.trim(),
+          source: "advertise",
         }),
       });
       const data = await res.json();
@@ -53,7 +54,7 @@ export function AdvertiseFormClient() {
     } catch {
       setResult({
         ok: false,
-        msg: "Unable to submit right now. Please email support@couponhub.store directly.",
+        msg: "Unable to submit right now. Please email partnerships@couponhub.store directly.",
       });
     } finally {
       setSubmitting(false);

@@ -15,7 +15,6 @@ export function SmartShoppingBlocks({ storeName, storeSlug, bestDeal, contents =
     const returns = getPolicy('RETURNS');
     const warranty = getPolicy('WARRANTY');
     const student = getPolicy('STUDENT');
-    const sale = getPolicy('SALE');
     
     const hasPolicies = shipping || returns || warranty || student;
     const tipsRaw = getPolicy('BUYING_GUIDE');
@@ -27,7 +26,6 @@ export function SmartShoppingBlocks({ storeName, storeSlug, bestDeal, contents =
 
     const slug = storeSlug || storeName.toLowerCase().replace(/[^a-z0-9]+/g, '-');
     const expectedSavings = bestDeal?.discountValue || "Verified Store Deals";
-    const nextMajorSale = sale || "Black Friday, Pink Friday & Seasonal Sales";
 
     return (
         <section className="mt-12 space-y-6">
@@ -72,10 +70,6 @@ export function SmartShoppingBlocks({ storeName, storeSlug, bestDeal, contents =
                         <div className="flex justify-between items-center text-sm">
                             <span className="text-slate-500">Peak Discount Today</span>
                             <span className="font-bold text-slate-900 dark:text-white">{expectedSavings}</span>
-                        </div>
-                        <div className="flex justify-between items-center text-sm">
-                            <span className="text-slate-500">Upcoming Major Sale</span>
-                            <span className="font-bold text-brand-indigo text-right line-clamp-1">{nextMajorSale}</span>
                         </div>
                     </div>
                 </div>

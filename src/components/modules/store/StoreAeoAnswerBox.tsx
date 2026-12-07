@@ -11,7 +11,7 @@ interface StoreAeoAnswerBoxProps {
     bestTitle: string | null;
     cashbackRate?: string | null;
     monthYear: string;
-    verifiedDateLabel: string;
+    snapshotDateLabel: string;
     bankLinks: Array<{ bankSlug: string; bankName: string }>;
 }
 
@@ -25,7 +25,7 @@ export function StoreAeoAnswerBox({
     bestTitle,
     cashbackRate,
     monthYear,
-    verifiedDateLabel,
+    snapshotDateLabel,
     bankLinks,
 }: StoreAeoAnswerBoxProps) {
     return (
@@ -36,11 +36,8 @@ export function StoreAeoAnswerBox({
             <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-indigo dark:text-indigo-400">
                     <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                    <span>Quick Verified Answer &middot; {monthYear}</span>
+                    <span>Offer Snapshot &middot; {monthYear}</span>
                 </div>
-                <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
-                    Verified {verifiedDateLabel} by CouponHub Editorial Team
-                </span>
             </div>
 
             <div className="space-y-2">
@@ -51,7 +48,7 @@ export function StoreAeoAnswerBox({
                     What is the best working {storeName} coupon code today?
                 </h2>
                 <p className="aeo-direct-answer text-pretty text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed">
-                    As of <strong>{verifiedDateLabel}</strong>, CouponHub lists{" "}
+                    As of <strong>{snapshotDateLabel}</strong>, CouponHub lists{" "}
                     <strong className="tabular-nums">{activeOfferCount} active {storeName} offers</strong>
                     {promoCodeCount > 0 ? (
                         <>

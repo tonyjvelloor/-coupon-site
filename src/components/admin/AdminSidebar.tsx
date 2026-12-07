@@ -45,6 +45,7 @@ const menuItems = [
     { href: "/admin/business-metrics", label: "Business Metrics", icon: LineChart },
     { href: "/admin/connector-benchmarks", label: "Benchmarks", icon: LayoutDashboard },
     { href: "/admin/subscribers", label: "Subscribers", icon: Mail },
+    { href: "/admin/inquiries", label: "Leads & Inquiries", icon: Activity },
     { href: "/admin/bulk-upload", label: "Bulk Upload", icon: Upload },
     { href: "/admin/images", label: "Images", icon: Image },
     { href: "/admin/settings", label: "Settings", icon: Settings },
