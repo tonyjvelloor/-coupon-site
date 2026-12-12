@@ -3,6 +3,7 @@ import { cleanCouponCode, formatDiscountBadge, scoreCoupon } from "@/lib/coupon-
 import { submitToIndexNow } from "@/lib/indexnow";
 
 export interface MaintenanceSummary {
+  expiredArchived: number;
   evaluated: number;
   updated: number;
   featuredHighlighted: number;
@@ -12,13 +13,23 @@ export interface MaintenanceSummary {
 
 /**
  * Lightweight, Neon-Free-friendly post-import maintenance pass:
- * 1. Scores recent/active coupons and cleans whitespace from promo codes (batched writes).
- * 2. Promotes the top 24 diverse highest-value coupons (max 2 per store) to isFeatured = true.
- * 3. Re-syncs activeOfferCount for stores whose count drifted.
- * 4. Pings IndexNow with refreshed core & top merchant URLs.
+ * 1. Soft-deletes expired coupons (expiresAt <= now) so stale promos never accumulate.
+ * 2. Scores recent/active coupons and cleans whitespace from promo codes (batched writes).
+ * 3. Promotes the top 24 diverse highest-value coupons (max 2 per store) to isFeatured = true.
+ * 4. Re-syncs activeOfferCount for stores whose count drifted (including zeroing depleted stores).
+ * 5. Pings IndexNow with refreshed core & top merchant URLs.
  */
 export async function runCouponScoringAndIndexNow(): Promise<MaintenanceSummary> {
   const now = new Date();
+
+  const expiredRes = await prisma.coupon.updateMany({
+    where: {
+      deletedAt: null,
+      expiresAt: { lte: now },
+    },
+    data: { deletedAt: now, isFeatured: false },
+  });
+  const expiredArchived = expiredRes.count;
 
   const coupons = await prisma.coupon.findMany({
     where: {
@@ -128,7 +139,7 @@ export async function runCouponScoringAndIndexNow(): Promise<MaintenanceSummary>
     });
   }
 
-  // Sync activeOfferCount only for stores whose count differs
+  // Sync activeOfferCount for ALL active stores whose live count differs (including zeroing depleted stores)
   const countsByStore = new Map<string, number>();
   for (const c of coupons) {
     const sid = c.merchantIdentity?.store?.id;
@@ -136,26 +147,26 @@ export async function runCouponScoringAndIndexNow(): Promise<MaintenanceSummary>
   }
 
   let storeCountsUpdated = 0;
-  if (countsByStore.size > 0) {
-    const storeIds = Array.from(countsByStore.keys());
-    const stores = await prisma.store.findMany({
-      where: { id: { in: storeIds } },
-      select: { id: true, activeOfferCount: true },
-    });
-    const toSync = stores.filter((s) => (countsByStore.get(s.id) || 0) !== s.activeOfferCount).slice(0, 100);
-    for (let i = 0; i < toSync.length; i += 25) {
-      const chunk = toSync.slice(i, i + 25);
-      await Promise.all(
-        chunk.map((s) =>
-          prisma.store.update({
-            where: { id: s.id },
-            data: { activeOfferCount: countsByStore.get(s.id) || 0 },
-          })
-        )
-      );
-    }
-    storeCountsUpdated = toSync.length;
+  const stores = await prisma.store.findMany({
+    where: {
+      isActive: true,
+      OR: [{ activeOfferCount: { gt: 0 } }, { id: { in: Array.from(countsByStore.keys()) } }],
+    },
+    select: { id: true, activeOfferCount: true },
+  });
+  const toSync = stores.filter((s) => (countsByStore.get(s.id) || 0) !== s.activeOfferCount).slice(0, 150);
+  for (let i = 0; i < toSync.length; i += 25) {
+    const chunk = toSync.slice(i, i + 25);
+    await Promise.all(
+      chunk.map((s) =>
+        prisma.store.update({
+          where: { id: s.id },
+          data: { activeOfferCount: countsByStore.get(s.id) || 0 },
+        })
+      )
+    );
   }
+  storeCountsUpdated = toSync.length;
 
   // Notify IndexNow of refreshed top URLs
   const urlsToPing = [
@@ -173,6 +184,7 @@ export async function runCouponScoringAndIndexNow(): Promise<MaintenanceSummary>
   );
 
   return {
+    expiredArchived,
     evaluated: coupons.length,
     updated: cappedUpdates.length,
     featuredHighlighted: featuredIds.length,

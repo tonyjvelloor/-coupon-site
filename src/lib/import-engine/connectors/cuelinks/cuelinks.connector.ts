@@ -39,7 +39,7 @@ export class CuelinksConnector implements AffiliateConnector {
 
     async *fetch(cursor?: string, since?: Date): AsyncGenerator<RawOffer> {
         const limit = 50;
-        const maxPages = 5; // Fetch up to 250 fresh offers per run to stay well within serverless timeouts
+        const maxPages = Math.max(1, Math.min(5, Number(process.env.CUELINKS_MAX_PAGES || 1)));
         let page = 1;
 
         try {
@@ -95,23 +95,29 @@ export class CuelinksConnector implements AffiliateConnector {
             destinationUrl = raw.tracking_url || "";
         }
 
+        let expiry: Date | undefined = undefined;
+        if (raw.end_date) {
+            const dStr = String(raw.end_date).trim();
+            expiry = /^\d{4}-\d{2}-\d{2}$/.test(dStr) ? new Date(`${dStr}T23:59:59.999Z`) : new Date(dStr);
+        }
+
         return {
-            merchantName: raw.campaign_name || "Unknown",
+            merchantName: raw.campaign_name || raw.campaign || "Unknown",
             title: raw.title,
             description: raw.description,
             code: cleanCouponCode(raw.coupon_code) || undefined,
             destinationUrl, 
-            affiliateUrl: raw.tracking_url || "",
+            affiliateUrl: raw.tracking_url || raw.affiliate_url || "",
             discountType,
             discountValue,
-            expiry: raw.end_date ? new Date(raw.end_date) : undefined,
+            expiry,
             category,
             provenance: {
                 connector: this.id,
                 connectorVersion: this.version,
                 normalizerVersion: "1.0.0",
                 connectorOfferId: String(raw.id || ""),
-                connectorMerchantId: String(raw.campaign_id || ""),
+                connectorMerchantId: String(raw.campaign_id || raw.camapign_id || ""),
                 connectorFetchedAt: new Date(),
                 connectorPayload: raw
             }

@@ -11,6 +11,7 @@ import { PublishService } from "./publish-service";
 import { EnrichmentHook } from "./types";
 import { DomainNormalizerHook } from "./hooks/domain-normalizer.hook";
 import { revalidatePath } from "next/cache";
+import { isPolicyRestrictedOffer } from "./policy-guard";
 
 export class ImportPipeline {
   private validator = new OfferValidator();
@@ -97,6 +98,19 @@ export class ImportPipeline {
             // 3.5 Enrichment Hooks
             for (const hook of this.hooks) {
                 normalized = await hook.execute(normalized);
+            }
+
+            // Skip policy-violating or already-expired offers immediately
+            if (
+                isPolicyRestrictedOffer({
+                    merchantName: normalized.merchantName,
+                    title: normalized.title,
+                    description: normalized.description,
+                    destinationUrl: normalized.destinationUrl,
+                }) ||
+                (normalized.expiry && normalized.expiry.getTime() <= Date.now())
+            ) {
+                continue;
             }
 
             if (normalized.provenance.connectorOfferId) {
@@ -316,7 +330,7 @@ export class ImportPipeline {
 
       // 12. Notify
       await notificationEngine.notify({
-        title: `Import Completed: ${connector.name || connector.sourceId}`,
+        title: `Import Completed: ${connector.manifest?.name || connector.id}`,
         message: `Processed ${totalRows} rows. ${autoPublishedCount} auto-published. Avg Quality: ${avgQuality.toFixed(1)}`,
         level: "SUCCESS",
         source: "import-engine",

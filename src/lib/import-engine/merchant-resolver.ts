@@ -1,5 +1,6 @@
 import { fuzzy } from 'fast-fuzzy';
 import { prisma } from '@/lib/db';
+import { isPolicyRestrictedOffer } from './policy-guard';
 
 export interface ResolutionSignals {
   externalId: number;
@@ -320,6 +321,11 @@ export class MerchantResolver {
       throw new Error(`Invalid merchant name for auto-provisioning: "${cleanName}"`);
     }
 
+    const baseSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
+    if (isPolicyRestrictedOffer({ merchantName: cleanName, merchantSlug: baseSlug, destinationUrl: domainOrUrl })) {
+      throw new Error(`Merchant "${cleanName}" blocked by AdSense policy guard`);
+    }
+
     // Extract clean domain
     let cleanDomain = '';
     if (domainOrUrl) {
@@ -328,8 +334,6 @@ export class MerchantResolver {
         cleanDomain = extracted;
       }
     }
-
-    const baseSlug = cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
 
     // DEDUPLICATION SAFEGUARD 1: Check if store already exists by domain in in-memory cache
     if (cleanDomain && this.storesByDomain.has(cleanDomain)) {
@@ -352,13 +356,16 @@ export class MerchantResolver {
       cleanDomain = `${baseSlug}.com`;
     }
 
-    // Unique slug check in DB
-    let slug = baseSlug;
+    // Unique slug check in DB (skip inactive/deactivated stores)
+    const slug = baseSlug;
     const existingDbStore = await prisma.store.findUnique({
       where: { slug },
       include: { merchantIdentity: true }
     });
     if (existingDbStore) {
+      if (!existingDbStore.isActive) {
+        throw new Error(`Store "${slug}" is deactivated and cannot receive imported offers`);
+      }
       let identityId = existingDbStore.merchantIdentity?.id;
       if (!identityId) {
         const ident = await prisma.merchantIdentity.create({
@@ -369,12 +376,12 @@ export class MerchantResolver {
       return identityId;
     }
 
-    // Deterministic SEO fields (Month & Year dynamic, zero LLM cost)
-    const monthYear = new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' }).format(new Date());
+    // Deterministic SEO fields (concise SERP-compliant lengths)
+    const shortMonthYear = new Intl.DateTimeFormat('en-IN', { month: 'short', year: 'numeric' }).format(new Date());
     const website = `https://${cleanDomain}`;
     const logo = `https://www.google.com/s2/favicons?domain=${cleanDomain}&sz=128`;
-    const seoTitle = `${cleanName} Coupons & Offers – ${monthYear}`;
-    const seoDescription = `Find the latest verified ${cleanName} coupons, promo codes, and special discounts for ${monthYear}. Save more on your orders today with CouponHub.`;
+    const seoTitle = `${cleanName} Coupons (${shortMonthYear})`.slice(0, 50);
+    const seoDescription = `Save with verified ${cleanName} promo codes and deals for ${shortMonthYear}. Checked daily on CouponHub India.`.slice(0, 155);
     const description = `Save more with the latest verified ${cleanName} coupons, discount codes, and special promotional offers on CouponHub.`;
 
     // Transactional creation of Store + MerchantIdentity + MerchantAlias
