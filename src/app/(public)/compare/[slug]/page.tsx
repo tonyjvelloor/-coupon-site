@@ -6,7 +6,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { Button } from "@/components/ui/Button";
 import { Metadata } from "next";
 import { CURATED_COMPARE_PAIRS } from "@/lib/compare-pairs";
-import { getSiteUrl, getCurrentMonthYear } from "@/lib/seo-utils";
+import { getSiteUrl, getCurrentMonthYear, cleanSeoTitle, truncateMetaDescription, isGlobalStore } from "@/lib/seo-utils";
 import { getFallbackCompareStore } from "@/lib/fallback-catalog";
 
 export const revalidate = 86400; // 24h — compare pages are stable
@@ -43,8 +43,14 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const siteUrl = getSiteUrl();
   const { shortMonthYear } = getCurrentMonthYear();
   const isCurated = CURATED_COMPARE_PAIRS.some((p) => p.slug === slug);
-  const title = `${store1.name} vs ${store2.name}: Coupons & Offers (${shortMonthYear})`;
-  const description = `${store1.name} (${store1.activeOfferCount} live offers) vs ${store2.name} (${store2.activeOfferCount} live offers). Compare verified promo codes, shipping, returns, and bank card discounts side-by-side.`;
+  const globalCompare = isGlobalStore(slug1) || isGlobalStore(slug2);
+  const rawTitle = `${store1.name} vs ${store2.name}: Coupons & Deals (${shortMonthYear})`;
+  const title = cleanSeoTitle(rawTitle);
+  const description = truncateMetaDescription(
+    `${store1.name} (${store1.activeOfferCount} live offers) vs ${store2.name} (${store2.activeOfferCount} live offers). Compare verified promo codes, terms, and rewards side-by-side.`,
+    155
+  );
+  const canonicalUrl = `${siteUrl}/compare/${slug}`;
   const ogImage = `${siteUrl}/api/og?title=${encodeURIComponent(
     `${store1.name} vs ${store2.name}`
   )}&description=${encodeURIComponent(description.slice(0, 110))}&type=compare`;
@@ -53,13 +59,28 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title,
     description,
     robots: { index: isCurated, follow: true },
-    alternates: { canonical: `${siteUrl}/compare/${slug}` },
+    alternates: {
+      canonical: canonicalUrl,
+      ...(globalCompare
+        ? {
+            languages: {
+              "x-default": canonicalUrl,
+              en: canonicalUrl,
+              "en-US": canonicalUrl,
+              "en-GB": canonicalUrl,
+              "en-SG": canonicalUrl,
+              "en-AE": canonicalUrl,
+              "en-IN": canonicalUrl,
+            },
+          }
+        : {}),
+    },
     openGraph: {
       title,
       description,
-      url: `${siteUrl}/compare/${slug}`,
-      siteName: "CouponHub India",
-      locale: "en_IN",
+      url: canonicalUrl,
+      siteName: globalCompare ? "CouponHub" : "CouponHub India",
+      locale: globalCompare ? "en_US" : "en_IN",
       type: "website",
       images: [{ url: ogImage, width: 1200, height: 630, alt: title }],
     },
@@ -296,7 +317,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
       <div className="bg-card border rounded-2xl p-8 mb-10">
         <h3 className="text-2xl font-bold mb-4">Editorial Verdict &amp; How to Pick</h3>
         <p className="text-base text-muted-foreground leading-relaxed mb-4">
-          Both <span className="text-primary font-semibold">{store1.name}</span> and <span className="text-primary font-semibold">{store2.name}</span> run frequent seasonal campaigns in India.{" "}
+          Both <span className="text-primary font-semibold">{store1.name}</span> and <span className="text-primary font-semibold">{store2.name}</span> run frequent seasonal campaigns{isGlobalStore(slug1) || isGlobalStore(slug2) ? " worldwide and across Asia/India" : " in India"}.{" "}
           {store1Score > store2Score
             ? `${store1.name} currently holds a slight edge in active deal coverage (${store1.activeOfferCount || store1.offerCount} verified offers) and policy documentation.`
             : store2Score > store1Score
@@ -382,7 +403,9 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
               },
               {
                 "@type": "Question",
-                name: `Does ${store1.name} or ${store2.name} offer better cashback in India?`,
+                name: (isGlobalStore(slug1) || isGlobalStore(slug2))
+                  ? `Does ${store1.name} or ${store2.name} offer better cashback & promo savings?`
+                  : `Does ${store1.name} or ${store2.name} offer better cashback in India?`,
                 acceptedAnswer: {
                   "@type": "Answer",
                   text: `${store1.name} offers ${store1.cashbackRate || "exclusive deals"} on CouponHub, whereas ${store2.name} offers ${store2.cashbackRate || "exclusive deals"}. Users can also combine bank cards for instant discounts.`,
