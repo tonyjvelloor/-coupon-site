@@ -23,6 +23,16 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       {
+        source: '/stores/trip-com',
+        destination: '/stores/tripcom',
+        permanent: true,
+      },
+      {
+        source: '/stores/trip',
+        destination: '/stores/tripcom',
+        permanent: true,
+      },
+      {
         source: '/deals',
         destination: '/best-offers',
         permanent: false,

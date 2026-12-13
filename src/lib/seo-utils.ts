@@ -12,6 +12,61 @@ const SHORT_MONTH_YEAR_RE =
 export const MIN_STORE_OFFERS_FOR_INDEXING = 3;
 export const MIN_STORE_OFFERS_FOR_SUBPAGES = 5;
 
+export const GLOBAL_STORE_SLUGS = new Set([
+  "tripcom",
+  "klook",
+  "kkday",
+  "fly-fairly",
+  "hostinger",
+  "nordvpn",
+  "surfshark-vpn",
+  "coursera",
+  "appsumo",
+  "agoda",
+  "booking-com",
+  "namecheap",
+  "godaddy",
+  "canva",
+  "udemy",
+  "semrush",
+  "aliexpress",
+  "fiverr",
+  "grammarly",
+  "adobe",
+]);
+
+export function isGlobalStore(slug: string, website?: string | null): boolean {
+  const normalized = (slug || "").toLowerCase().trim();
+  if (GLOBAL_STORE_SLUGS.has(normalized)) return true;
+  if (!website) return false;
+  try {
+    const host = new URL(website).hostname.toLowerCase();
+    return (
+      host.includes("trip.com") ||
+      host.includes("klook.com") ||
+      host.includes("kkday.com") ||
+      host.includes("hostinger.") ||
+      host.includes("nordvpn.") ||
+      host.includes("surfshark.") ||
+      host.includes("appsumo.com") ||
+      host.includes("coursera.org")
+    );
+  } catch {
+    return false;
+  }
+}
+
+export function isGlobalBlogSlug(slug: string): boolean {
+  const s = (slug || "").toLowerCase();
+  return (
+    s.includes("trip-com") ||
+    s.includes("international") ||
+    s.includes("global") ||
+    s.includes("klook") ||
+    s.includes("hostinger")
+  );
+}
+
 export function getSiteUrl(): string {
   return (process.env.NEXT_PUBLIC_SITE_URL || "https://www.couponhub.store").replace(/\/$/, "");
 }

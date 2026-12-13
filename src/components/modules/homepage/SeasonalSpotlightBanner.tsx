@@ -18,12 +18,19 @@ export function SeasonalSpotlightBanner() {
                     </h2>
 
                     <p className="text-pretty text-slate-300 text-sm sm:text-base leading-relaxed">
-                        Stack winter sale markdowns across <strong className="text-white">Myntra EORS</strong>,{" "}
-                        <strong className="text-white">AJIO</strong>, <strong className="text-white">Klook</strong>, and{" "}
-                        <strong className="text-white">Air India Express</strong> with instant HDFC, ICICI, and SBI card discounts.
+                        Stack winter sale markdowns across <strong className="text-white">Trip.com</strong> (global hotels &amp; flights),{" "}
+                        <strong className="text-white">Myntra EORS</strong>, <strong className="text-white">Klook</strong>, and{" "}
+                        <strong className="text-white">Air India Express</strong> with instant card discounts &amp; zero-FX rewards.
                     </p>
 
                     <div className="flex flex-wrap gap-2 pt-1 text-xs font-semibold">
+                        <Link
+                            href="/stores/tripcom"
+                            className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 px-3 py-1.5 text-emerald-200 border border-emerald-500/40 transition-colors duration-200"
+                        >
+                            <Plane className="w-3.5 h-3.5 text-emerald-300" />
+                            Trip.com Global Codes
+                        </Link>
                         <Link
                             href="/events/end-of-reason-sale-2026"
                             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-slate-100 border border-slate-700 transition-colors duration-200"
@@ -32,11 +39,11 @@ export function SeasonalSpotlightBanner() {
                             Myntra EORS Dec 2026
                         </Link>
                         <Link
-                            href="/blog/december-new-year-flight-hotel-coupons-india-2026-2027"
+                            href="/blog/trip-com-promo-codes-global-hotel-flight-discount-guide"
                             className="inline-flex items-center gap-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 px-3 py-1.5 text-slate-100 border border-slate-700 transition-colors duration-200"
                         >
                             <Plane className="w-3.5 h-3.5 text-sky-400" />
-                            Dec Flight &amp; Hotel Codes
+                            Global Trip.com Savings Guide
                         </Link>
                         <Link
                             href="/tools/card-vs-cashback-calculator"

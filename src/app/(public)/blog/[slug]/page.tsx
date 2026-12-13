@@ -16,7 +16,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import NewsletterSignup from "@/components/ui/NewsletterSignup";
 import { AdBannerInArticle, AdBannerSidebar } from "@/components/ui/AdBanner";
 import { ContextualDealsStrip } from "@/components/modules/shared/ContextualDealsStrip";
-import { cleanSeoTitle, getSiteUrl, slugifyHeading, truncateMetaDescription } from "@/lib/seo-utils";
+import { cleanSeoTitle, getSiteUrl, isGlobalBlogSlug, slugifyHeading, truncateMetaDescription } from "@/lib/seo-utils";
 
 interface BlogPostPageProps {
     params: Promise<{
@@ -82,17 +82,34 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
     const siteUrl = getSiteUrl();
     const ogTitle = cleanSeoTitle(post.seoTitle || post.title);
     const ogDescription = truncateMetaDescription(post.seoDescription || post.excerpt || post.content, 155);
+    const canonicalUrl = `${siteUrl}/blog/${post.slug}`;
+    const globalPost = isGlobalBlogSlug(post.slug);
 
     return {
         title: ogTitle,
         description: ogDescription,
         keywords: post.keywords?.split(","),
         alternates: {
-            canonical: `${siteUrl}/blog/${post.slug}`,
+            canonical: canonicalUrl,
+            ...(globalPost
+                ? {
+                      languages: {
+                          "x-default": canonicalUrl,
+                          en: canonicalUrl,
+                          "en-US": canonicalUrl,
+                          "en-GB": canonicalUrl,
+                          "en-SG": canonicalUrl,
+                          "en-AE": canonicalUrl,
+                          "en-IN": canonicalUrl,
+                      },
+                  }
+                : {}),
         },
         openGraph: {
             title: ogTitle,
             description: ogDescription,
+            locale: globalPost ? "en_US" : "en_IN",
+            ...(globalPost ? { alternateLocale: ["en_IN", "en_GB", "en_SG", "en_AE"] } : {}),
             type: "article",
             publishedTime:
                 post.publishedAt instanceof Date
@@ -156,11 +173,13 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         })
         .slice(0, 3);
 
+    const globalPost = isGlobalBlogSlug(post.slug);
+
     const graphEntities: any[] = [
         {
             "@type": "BlogPosting",
             "@id": `${pageUrl}#article`,
-            inLanguage: "en-IN",
+            inLanguage: globalPost ? "en" : "en-IN",
             mainEntityOfPage: {
                 "@type": "WebPage",
                 "@id": pageUrl,
@@ -252,7 +271,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         </span>
                         <span className="flex items-center gap-1.5 bg-white dark:bg-slate-800 px-3 py-1 rounded-full border border-slate-200 dark:border-slate-700 shadow-sm">
                             <Calendar className="w-3.5 h-3.5 text-brand-indigo dark:text-indigo-400" />
-                            {postPublishedDate.toLocaleDateString("en-IN", {
+                            {postPublishedDate.toLocaleDateString(globalPost ? "en-US" : "en-IN", {
                                 year: "numeric",
                                 month: "long",
                                 day: "numeric",

@@ -78,4 +78,22 @@ export const CURATED_COMPARE_PAIRS: CuratedComparePair[] = [
         category: "Fragrance & Skincare",
         summary: "Compare multi-perfume value packs, BOGO skincare promos, and prepaid extra-discount tiers.",
     },
+    {
+        slug: "tripcom-vs-klook",
+        title: "Trip.com vs Klook",
+        category: "Global Travel, Hotels & Tours",
+        summary: "Compare Trip.com flight, hotel, car rental (TRIPCAR8), and rail bundles against Klook activity vouchers, theme park passes, and eSIM discounts.",
+    },
+    {
+        slug: "tripcom-vs-kkday",
+        title: "Trip.com vs KKday",
+        category: "International Tours & Rail Passes",
+        summary: "Compare Trip.com worldwide hotel + car + flight promo codes against KKday curated day tours, airport transfers, and Asia rail passes.",
+    },
+    {
+        slug: "tripcom-vs-makemytrip-hotels",
+        title: "Trip.com vs MakeMyTrip Hotels",
+        category: "Hotels & Global Stays",
+        summary: "Compare Trip.com multi-currency hotel deals and Trip Coins rewards against MakeMyTrip domestic Indian hotel bank-card instant discounts.",
+    },
 ];

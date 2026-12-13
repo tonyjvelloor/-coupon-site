@@ -13,6 +13,7 @@ interface StoreAeoAnswerBoxProps {
     monthYear: string;
     snapshotDateLabel: string;
     bankLinks: Array<{ bankSlug: string; bankName: string }>;
+    isGlobal?: boolean;
 }
 
 export function StoreAeoAnswerBox({
@@ -27,6 +28,7 @@ export function StoreAeoAnswerBox({
     monthYear,
     snapshotDateLabel,
     bankLinks,
+    isGlobal = false,
 }: StoreAeoAnswerBoxProps) {
     return (
         <section
@@ -110,9 +112,11 @@ export function StoreAeoAnswerBox({
                     </li>
                     <li className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 p-3">
                         <span className="font-bold text-slate-900 dark:text-white block mb-1">
-                            3. Stack a bank card offer
+                            3. {isGlobal ? "Stack a rewards or bank card" : "Stack a bank card offer"}
                         </span>
-                        Pay with an eligible HDFC, ICICI, SBI, or Axis credit card or a flat 5% cashback card for extra savings.
+                        {isGlobal
+                            ? "Pay with a zero-FX, travel-rewards, or 5% cashback card (including HDFC, ICICI, SBI, Axis, Visa, or Mastercard) for extra savings."
+                            : "Pay with an eligible HDFC, ICICI, SBI, or Axis credit card or a flat 5% cashback card for extra savings."}
                     </li>
                 </ol>
             </div>

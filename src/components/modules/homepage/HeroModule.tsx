@@ -6,11 +6,11 @@ import { SearchBox } from "@/components/ui/SearchBox";
 import { ArrowRight, CreditCard, ShieldCheck, SlidersHorizontal, TicketPercent } from "lucide-react";
 
 const TRENDING_STORES = [
+  { label: "Trip.com", slug: "tripcom" },
   { label: "Amazon", slug: "amazon" },
   { label: "Flipkart", slug: "flipkart" },
   { label: "Myntra", slug: "myntra" },
   { label: "AJIO", slug: "ajio" },
-  { label: "Nykaa Beauty", slug: "nykaa-beauty" },
   { label: "Klook", slug: "klook" },
   { label: "Hostinger", slug: "hostinger" },
 ];

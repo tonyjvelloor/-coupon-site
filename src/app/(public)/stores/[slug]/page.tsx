@@ -4,7 +4,7 @@ import { categoryService } from "@/lib/services/category.service";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
-import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING } from "@/lib/seo-utils";
+import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING, isGlobalStore } from "@/lib/seo-utils";
 import { cleanCouponCode, formatDiscountBadge, rankCoupons } from "@/lib/coupon-ranking";
 
 // Global Shared Components
@@ -79,19 +79,37 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const ogDescription = truncateMetaDescription(rawDescription, 155);
 
 
+    const globalStore = isGlobalStore(store.slug, store.website);
+    const canonicalUrl = `${siteUrl}/stores/${store.slug}`;
     const ogImageUrl = `${siteUrl}/api/og?title=${encodeURIComponent(ogTitle)}&description=${encodeURIComponent(ogDescription)}&type=store${store.logo ? `&logo=${encodeURIComponent(store.logo)}` : ''}`;
 
     return {
         title: ogTitle,
         description: ogDescription,
         alternates: {
-            canonical: `${siteUrl}/stores/${store.slug}`,
+            canonical: canonicalUrl,
+            ...(globalStore
+                ? {
+                      languages: {
+                          "x-default": canonicalUrl,
+                          en: canonicalUrl,
+                          "en-US": canonicalUrl,
+                          "en-GB": canonicalUrl,
+                          "en-SG": canonicalUrl,
+                          "en-AU": canonicalUrl,
+                          "en-AE": canonicalUrl,
+                          "en-IN": canonicalUrl,
+                      },
+                  }
+                : {}),
         },
         openGraph: {
             title: ogTitle,
             description: ogDescription,
-            url: `${siteUrl}/stores/${store.slug}`,
+            url: canonicalUrl,
             siteName: "CouponHub",
+            locale: globalStore ? "en_US" : "en_IN",
+            ...(globalStore ? { alternateLocale: ["en_IN", "en_GB", "en_SG", "en_AE"] } : {}),
             type: "website",
             images: [
                 {
@@ -144,8 +162,9 @@ export default async function StorePage({ params }: PageProps) {
     const promoCodeCount = activeCoupons.filter((c) => Boolean(cleanCouponCode(c.code))).length;
     const summaryRows = activeCoupons.slice(0, 5);
     const hasStudent = store.contents.some(c => c.type === 'STUDENT');
+    const globalStore = isGlobalStore(store.slug, store.website);
     const { fullMonthYear } = getCurrentMonthYear();
-    const snapshotDateLabel = new Intl.DateTimeFormat("en-IN", {
+    const snapshotDateLabel = new Intl.DateTimeFormat(globalStore ? "en-US" : "en-IN", {
         day: "numeric",
         month: "short",
         year: "numeric",
@@ -196,7 +215,9 @@ export default async function StorePage({ params }: PageProps) {
             question: `Can I stack bank card discounts with ${store.name} coupon codes?`,
             answer: bankOffers.length > 0
                 ? `Yes, ${store.name} currently features ${bankOffers.length} bank card offers on CouponHub (${uniqueBankLinks.map((b) => b.bankName).slice(0, 4).join(", ")}). Apply your ${store.name} promo code on the cart page first, verify the post-coupon total meets the bank minimum spend, and pay with your eligible credit or debit card.`
-                : `Many Indian online stores allow stacking HDFC, ICICI, SBI, or Axis Bank instant card discounts or 5% cashback cards on top of store promo codes, provided your post-coupon total meets the card promotion threshold.`
+                : globalStore
+                    ? `Yes, international shoppers on ${store.name} can apply a verified promo code at checkout and pay with a travel-rewards, zero-FX, or 5% cashback Visa/Mastercard (including HDFC, ICICI, SBI, or Axis cards) to stack card rewards with partner discounts.`
+                    : `Many Indian online stores allow stacking HDFC, ICICI, SBI, or Axis Bank instant card discounts or 5% cashback cards on top of store promo codes, provided your post-coupon total meets the card promotion threshold.`
         },
         {
             question: `How does CouponHub verify ${store.name} coupons?`,
@@ -206,7 +227,9 @@ export default async function StorePage({ params }: PageProps) {
 
     if (shippingContent) {
         defaultFaqs.push({
-            question: `Does ${store.name} offer free shipping in India?`,
+            question: globalStore
+                ? `Are ${store.name} promo codes valid for international bookings?`
+                : `Does ${store.name} offer free shipping in India?`,
             answer: shippingContent
         });
     }
@@ -258,6 +281,7 @@ export default async function StorePage({ params }: PageProps) {
                     monthYear={fullMonthYear}
                     snapshotDateLabel={snapshotDateLabel}
                     bankLinks={uniqueBankLinks}
+                    isGlobal={globalStore}
                 />
 
                 {/* STAGE 2: Savings Strategy Pipeline */}
@@ -325,7 +349,7 @@ export default async function StorePage({ params }: PageProps) {
                 
             </div>
             
-            <StoreSchema store={store} coupons={activeCoupons} faqs={allFaqs} />
+            <StoreSchema store={store} coupons={activeCoupons} faqs={allFaqs} isGlobal={globalStore} />
             {bestDeal && (
                 <MobileStickyDealBar
                     storeId={store.id}
@@ -343,7 +367,17 @@ export default async function StorePage({ params }: PageProps) {
 
 
 // Unified Schema.org @graph JSON-LD for Store (SEO + AEO + GEO)
-function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]; faqs?: any[] }) {
+function StoreSchema({
+    store,
+    coupons,
+    faqs = [],
+    isGlobal = false,
+}: {
+    store: any;
+    coupons: any[];
+    faqs?: any[];
+    isGlobal?: boolean;
+}) {
     const siteUrl = getSiteUrl();
     const pageUrl = `${siteUrl}/stores/${store.slug}`;
     const merchantId = `${pageUrl}#merchant`;
@@ -372,14 +406,16 @@ function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]
             description:
                 store.seoDescription ||
                 store.description ||
-                `Verified ${store.name} coupon codes and deals in India.`,
+                (isGlobal
+                    ? `Verified ${store.name} promo codes and global travel or online deals.`
+                    : `Verified ${store.name} coupon codes and deals in India.`),
             url: pageUrl,
-            inLanguage: "en-IN",
+            inLanguage: isGlobal ? "en" : "en-IN",
             dateModified: latestModified,
             isPartOf: {
                 "@type": "WebSite",
                 "@id": `${siteUrl}#website`,
-                name: "CouponHub India",
+                name: isGlobal ? "CouponHub" : "CouponHub India",
                 url: siteUrl,
             },
             about: { "@id": merchantId },
@@ -405,7 +441,16 @@ function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]
             name: store.name,
             url: store.website || pageUrl,
             logo: absoluteLogo,
-            areaServed: { "@type": "Country", name: "India", identifier: "IN" },
+            areaServed: isGlobal
+                ? [
+                      "Worldwide",
+                      { "@type": "Country", name: "United States", identifier: "US" },
+                      { "@type": "Country", name: "United Kingdom", identifier: "GB" },
+                      { "@type": "Country", name: "Singapore", identifier: "SG" },
+                      { "@type": "Country", name: "United Arab Emirates", identifier: "AE" },
+                      { "@type": "Country", name: "India", identifier: "IN" },
+                  ]
+                : { "@type": "Country", name: "India", identifier: "IN" },
         },
         {
             "@type": "ItemList",
@@ -421,7 +466,7 @@ function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]
                         "@type": "Offer",
                         name: coupon.title,
                         description: coupon.description || coupon.title,
-                        priceCurrency: "INR",
+                        priceCurrency: isGlobal ? "USD" : "INR",
                         availability: "https://schema.org/InStock",
                         category: code ? "Promo Code" : "Deal",
                         seller: { "@id": merchantId },
@@ -454,8 +499,10 @@ function StoreSchema({ store, coupons, faqs = [] }: { store: any; coupons: any[]
                 {
                     "@type": "HowToStep",
                     position: 3,
-                    name: "Stack a bank card offer",
-                    text: "Pay with an eligible HDFC, ICICI, SBI, or Axis credit card or a flat 5% cashback card for extra savings.",
+                    name: isGlobal ? "Stack a rewards or bank card" : "Stack a bank card offer",
+                    text: isGlobal
+                        ? "Pay with a zero-FX, travel-rewards, or 5% cashback card (including HDFC, ICICI, SBI, Axis, Visa, or Mastercard) for extra savings."
+                        : "Pay with an eligible HDFC, ICICI, SBI, or Axis credit card or a flat 5% cashback card for extra savings.",
                 },
             ],
         },

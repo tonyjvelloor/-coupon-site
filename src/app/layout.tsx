@@ -47,22 +47,23 @@ export const metadata: Metadata = {
     "bank credit card offers",
     "verified coupons",
   ],
-  authors: [{ name: "CouponHub India" }],
+  authors: [{ name: "CouponHub Editorial Team" }],
   creator: "CouponHub",
   metadataBase: new URL(siteUrl),
   openGraph: {
     type: "website",
-    locale: "en_IN",
-    siteName: "CouponHub India",
-    title: "CouponHub - Verified Coupons, Promo Codes & Cashback in India",
+    locale: "en_US",
+    alternateLocale: ["en_IN", "en_GB", "en_SG", "en_AE"],
+    siteName: "CouponHub",
+    title: "CouponHub - Verified Coupons, Travel Deals & Cashback",
     description:
-      "Save big on online shopping in India with tested coupons, promo codes, UPI cashback, and bank card discounts.",
+      "Save across India and worldwide with tested promo codes, Trip.com travel deals, SaaS discounts, and bank card offers.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "CouponHub - Verified Coupons, Promo Codes & Cashback in India",
+    title: "CouponHub - Verified Coupons, Travel Deals & Cashback",
     description:
-      "Save big on online shopping in India with tested coupons, promo codes, UPI cashback, and bank card discounts.",
+      "Save across India and worldwide with tested promo codes, Trip.com travel deals, SaaS discounts, and bank card offers.",
   },
   robots: {
     index: true,
@@ -87,7 +88,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-IN" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -187,9 +188,9 @@ export default function RootLayout({
                 {
                   "@type": "WebSite",
                   "@id": `${siteUrl}#website`,
-                  name: "CouponHub India",
+                  name: "CouponHub",
                   url: siteUrl,
-                  inLanguage: "en-IN",
+                  inLanguage: "en",
                   publisher: { "@id": `${siteUrl}#organization` },
                   potentialAction: {
                     "@type": "SearchAction",
@@ -204,7 +205,7 @@ export default function RootLayout({
                   "@type": "Organization",
                   "@id": `${siteUrl}#organization`,
                   name: "CouponHub",
-                  alternateName: "CouponHub India",
+                  alternateName: "CouponHub Global & India",
                   url: siteUrl,
                   logo: {
                     "@type": "ImageObject",
@@ -212,16 +213,40 @@ export default function RootLayout({
                   },
                   publishingPrinciples: `${siteUrl}/editorial-policy`,
                   correctionsPolicy: `${siteUrl}/contact`,
-                  areaServed: {
-                    "@type": "Country",
-                    name: "India",
-                    identifier: "IN",
-                  },
+                  areaServed: [
+                    "Worldwide",
+                    {
+                      "@type": "Country",
+                      name: "India",
+                      identifier: "IN",
+                    },
+                    {
+                      "@type": "Country",
+                      name: "United States",
+                      identifier: "US",
+                    },
+                    {
+                      "@type": "Country",
+                      name: "United Kingdom",
+                      identifier: "GB",
+                    },
+                    {
+                      "@type": "Country",
+                      name: "Singapore",
+                      identifier: "SG",
+                    },
+                    {
+                      "@type": "Country",
+                      name: "United Arab Emirates",
+                      identifier: "AE",
+                    },
+                  ],
                   knowsAbout: [
-                    "Indian E-Commerce Promo Codes",
+                    "Global Travel & Hotel Promo Codes",
+                    "Trip.com Flight and Hotel Discounts",
+                    "E-Commerce Promo Codes",
                     "Credit Card Instant Discounts",
-                    "No-Cost EMI GST Calculations",
-                    "5% Cashback Credit Cards India",
+                    "5% Cashback Credit Cards",
                   ],
                   contactPoint: {
                     "@type": "ContactPoint",
