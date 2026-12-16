@@ -404,17 +404,29 @@ export function monetizeAffiliateUrl(rawUrl: string, subid: string, cuelinksId =
     if (parsed.searchParams.get("tag")?.toLowerCase() === "couponhub-21") {
         parsed.searchParams.delete("tag");
     }
+    if (/^ch-/i.test(parsed.searchParams.get("subid1") || "")) {
+        parsed.searchParams.delete("subid1");
+    }
+    if (/^ch-/i.test(parsed.searchParams.get("subid") || "")) {
+        parsed.searchParams.delete("subid");
+    }
 
-    const isAlreadyAffiliate =
-        KNOWN_AFFILIATE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`)) ||
-        parsed.searchParams.has("tag") ||
-        parsed.searchParams.has("affid") ||
-        parsed.searchParams.has("subid") ||
-        parsed.searchParams.has("subid1") ||
-        parsed.searchParams.get("utm_medium")?.toLowerCase() === "affiliate";
+    // Use direct Amazon Associates tag if configured on Amazon domains
+    const amazonTag = process.env.NEXT_PUBLIC_AMAZON_TAG?.trim();
+    if (amazonTag && /(^|\.)amazon\.(in|com|co\.uk|ae|sg)$/i.test(host)) {
+        parsed.searchParams.set("tag", amazonTag);
+        return parsed.toString();
+    }
 
-    if (isAlreadyAffiliate) {
-        if (!parsed.searchParams.has("subid1") && !parsed.searchParams.has("subid")) {
+    const isKnownAffiliateHost = KNOWN_AFFILIATE_HOSTS.some((h) => host === h || host.endsWith(`.${h}`));
+    const hasRealNetworkParams = parsed.searchParams.has("tag") || parsed.searchParams.has("affid");
+
+    if (isKnownAffiliateHost || hasRealNetworkParams) {
+        if (host === "linksredirect.com" || host.endsWith(".linksredirect.com")) {
+            if (!parsed.searchParams.has("subid")) {
+                parsed.searchParams.set("subid", subid);
+            }
+        } else if (!parsed.searchParams.has("subid1") && !parsed.searchParams.has("subid")) {
             parsed.searchParams.set("subid1", subid);
         }
         return parsed.toString();

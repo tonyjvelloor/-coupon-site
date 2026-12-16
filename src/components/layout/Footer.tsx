@@ -7,10 +7,10 @@ import { BrandLogo } from "@/components/ui/BrandLogo";
 const footerLinks = {
     stores: [
         { name: "Trip.com Promo Codes", href: "/stores/tripcom" },
+        { name: "Hostinger Hosting Codes", href: "/stores/hostinger" },
+        { name: "AppSumo Lifetime Deals", href: "/stores/appsumo" },
         { name: "Klook Activity Deals", href: "/stores/klook" },
-        { name: "Amazon Coupons", href: "/stores/amazon" },
-        { name: "Flipkart Coupons", href: "/stores/flipkart" },
-        { name: "Myntra & AJIO Codes", href: "/stores/myntra" },
+        { name: "Amazon & Flipkart Deals", href: "/stores/amazon" },
         { name: "All Partner Stores", href: "/stores" },
     ],
     categories: [

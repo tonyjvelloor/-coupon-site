@@ -63,7 +63,7 @@ export const INDIAN_SHOPPING_CARDS: IndianShoppingCard[] = [
     ],
     applyUrl:
       process.env.NEXT_PUBLIC_CARD_URL_SBI_CASHBACK ||
-      "https://www.sbicard.com/en/personal/credit-cards/rewards/cashback-sbi-card.page",
+      "https://www.sbicard.com/sprint/cashback",
     accentFrom: "#1d4ed8",
     accentTo: "#0f172a",
   },
@@ -305,6 +305,75 @@ export const INDIAN_SHOPPING_CARDS: IndianShoppingCard[] = [
       "https://www.aubank.in/personal-banking/credit-cards/lit-credit-card",
     accentFrom: "#7c3aed",
     accentTo: "#3b0764",
+  },
+  {
+    id: "federal-scapia",
+    name: "Scapia Federal Bank Credit Card",
+    issuer: "Federal Bank",
+    bankSlug: "federal-bank",
+    badge: "Best Zero-Forex Travel Card",
+    tagline: "Lifetime Free card with 0% forex markup on Trip.com & international bookings plus unlimited domestic lounge access.",
+    categoryTags: ["lifetime-free", "all-rounder"],
+    joiningFee: 0,
+    annualFee: 0,
+    feeLabel: "₹0 (Lifetime Free)",
+    feeWaiver: "Lifetime Free — zero joining or annual fee",
+    headlineReward: "0% Forex Markup + 10% Travel Rewards",
+    rewardRateOnline: 0.04,
+    monthlyCapInr: null,
+    bestForStores: [
+      { name: "Trip.com", slug: "tripcom" },
+      { name: "Klook", slug: "klook" },
+      { name: "MakeMyTrip", slug: "makemytrip-hotels" },
+      { name: "Air India", slug: "air-india" },
+    ],
+    pros: [
+      "Zero forex markup fees (saves 3.5% + GST vs standard cards) on international hotels & flights",
+      "10% rewards on online spends & 20% rewards on travel booked through Scapia",
+      "Unlimited domestic airport lounge access on ₹10,000+ monthly Visa spend",
+    ],
+    watchouts: [
+      "Reward points redeem primarily within the Scapia travel ecosystem",
+    ],
+    applyUrl:
+      process.env.NEXT_PUBLIC_CARD_URL_SCAPIA ||
+      "https://apply.scapia.cards/landing_page",
+    accentFrom: "#ec4899",
+    accentTo: "#4c1d95",
+  },
+  {
+    id: "tata-neu-hdfc",
+    name: "Tata Neu Plus / Infinity HDFC Card",
+    issuer: "HDFC Bank",
+    bankSlug: "hdfc",
+    badge: "Best Tata CLiQ & Croma Card",
+    tagline: "Earn 2%–5% base Tata NeuCoins plus up to 5% bonus NeuCoins on Tata CLiQ, Croma, Air India & BigBasket.",
+    categoryTags: ["all-rounder", "sale-discounts"],
+    joiningFee: 499,
+    annualFee: 499,
+    feeLabel: "₹499 – ₹1,499 + GST",
+    feeWaiver: "Waived on ₹1,00,000–₹3,00,000 annual spend",
+    headlineReward: "Up to 10% Back as NeuCoins on Tata Brands",
+    rewardRateOnline: 0.05,
+    monthlyCapInr: null,
+    bestForStores: [
+      { name: "Tata CLiQ", slug: "tata-cliq" },
+      { name: "Croma Retail", slug: "croma-retail" },
+      { name: "Air India", slug: "air-india" },
+    ],
+    pros: [
+      "1 NeuCoin = ₹1 redeemable directly across Croma, Tata CLiQ, BigBasket, and Air India",
+      "Up to 1.5% back on UPI payments via RuPay variant",
+      "Zero-hassle digital onboarding with instant approval checks",
+    ],
+    watchouts: [
+      "Highest 10% total earn applies specifically via Tata Neu app checkouts",
+    ],
+    applyUrl:
+      process.env.NEXT_PUBLIC_CARD_URL_TATA_NEU ||
+      "https://www.tataneu.com/creditcard/",
+    accentFrom: "#7e22ce",
+    accentTo: "#0f172a",
   },
 ];
 

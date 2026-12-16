@@ -11,11 +11,19 @@ import { logger } from '@/lib/logger';
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);
   
-  const network = searchParams.get('network') || 'unknown';
-  const transactionId = searchParams.get('transaction_id');
-  const clickId = searchParams.get('click_id');
-  const saleAmount = parseFloat(searchParams.get('sale') || '0');
-  const commissionAmount = parseFloat(searchParams.get('commission') || '0');
+  const network = searchParams.get('network') || 'cuelinks';
+  const transactionId = searchParams.get('transaction_id') || searchParams.get('txn_id');
+  const clickId =
+    searchParams.get('click_id') ||
+    searchParams.get('subid') ||
+    searchParams.get('aff_sub') ||
+    searchParams.get('subid1');
+  const saleAmount = parseFloat(
+    searchParams.get('sale') || searchParams.get('sale_amount') || searchParams.get('amount') || '0'
+  );
+  const commissionAmount = parseFloat(
+    searchParams.get('commission') || searchParams.get('payout') || searchParams.get('commission_amount') || '0'
+  );
   
   const log = logger.child({ module: 'PostbackWebhook', network, transactionId });
 
@@ -55,18 +63,24 @@ export async function GET(request: Request) {
       if (outbound && outbound.merchantId) {
         const storeId = outbound.merchantId;
         
-        // Increment the store's revenue
+        // Increment the store's revenue & conversion count
         await prisma.store.update({
           where: { id: storeId },
-          data: { revenue: { increment: commissionAmount } }
+          data: {
+            revenue: { increment: commissionAmount },
+            conversions: { increment: 1 },
+          }
         });
         
-        // If a specific coupon was used, increment its revenue too
+        // If a specific coupon was used, increment its revenueAttribution & totalConversions
         if (outbound.couponId) {
             await prisma.coupon.update({
                 where: { id: outbound.couponId },
-                data: { revenue: { increment: commissionAmount } }
-            });
+                data: {
+                  revenueAttribution: { increment: commissionAmount },
+                  totalConversions: { increment: 1 },
+                }
+            }).catch(() => {});
         }
         
         await prisma.affiliatePostback.update({

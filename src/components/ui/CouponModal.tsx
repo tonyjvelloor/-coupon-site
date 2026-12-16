@@ -243,21 +243,29 @@ export function CouponModal({ coupon, onClose }: CouponModalProps) {
             </div>
           )}
 
-          {/* Stacking Tip linking to Bank Card Finder */}
+          {/* Stacking Tip linking to High-Yield Cashback / Zero-FX Cards */}
           <div className="w-full h-px bg-slate-100 dark:bg-slate-800 my-4" />
           <div className="w-full bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/60 rounded-xl p-3 text-left flex items-center justify-between gap-3">
             <div className="flex items-start gap-2.5">
               <CreditCard className="w-4 h-4 text-brand-indigo dark:text-indigo-400 shrink-0 mt-0.5" />
               <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
-                <strong className="text-slate-950 dark:text-white">Tip:</strong> Stack HDFC, ICICI, SBI, or Axis instant card discounts at checkout.
+                {/trip\.com|klook|kkday|air\s*india|fly\s*fairly|makemytrip/i.test(coupon.storeName) ? (
+                  <>
+                    <strong className="text-slate-950 dark:text-white">Travel Hack:</strong> Avoid 3.5% forex markup with a 0% FX Card on {coupon.storeName}.
+                  </>
+                ) : (
+                  <>
+                    <strong className="text-slate-950 dark:text-white">Stack 5% Back:</strong> Layer 5% online cashback or HDFC/ICICI/SBI bank offers at checkout.
+                  </>
+                )}
               </p>
             </div>
             <Link
-              href="/tools/card-finder"
+              href="/cards"
               onClick={onClose}
               className="shrink-0 text-xs font-bold text-brand-indigo dark:text-indigo-300 hover:underline inline-flex items-center gap-0.5"
             >
-              Cards <ArrowRight className="w-3 h-3" />
+              Best Cards <ArrowRight className="w-3 h-3" />
             </Link>
           </div>
         </div>

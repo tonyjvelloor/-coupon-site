@@ -96,4 +96,16 @@ export const CURATED_COMPARE_PAIRS: CuratedComparePair[] = [
         category: "Hotels & Global Stays",
         summary: "Compare Trip.com multi-currency hotel deals and Trip Coins rewards against MakeMyTrip domestic Indian hotel bank-card instant discounts.",
     },
+    {
+        slug: "appsumo-vs-hostinger",
+        title: "AppSumo vs Hostinger",
+        category: "SaaS & Web Hosting",
+        summary: "Compare AppSumo lifetime AI & productivity software deals (60%–98% off) against Hostinger multi-year cloud hosting & VPS discounts.",
+    },
+    {
+        slug: "the-derma-co-vs-wellbeing-nutrition",
+        title: "The Derma Co vs Wellbeing Nutrition",
+        category: "Skincare & Wellness",
+        summary: "Compare BOGO skincare bundles vs marine collagen & magnesium supplement promo codes (STAY5, MY15) and prepaid extra savings.",
+    },
 ];
