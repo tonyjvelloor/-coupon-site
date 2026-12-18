@@ -350,7 +350,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <Button>Compare attraction tickets (Trip.com)</Button>
+                  <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">Compare attraction tickets (Trip.com)</Button>
                 </a>
                 <a
                   href={`/out?url=${encodeURIComponent(otherStore.website)}&storeId=${encodeURIComponent(otherStore.id)}&source=${encodeURIComponent(`compare-${slug}-attractions-${otherStore.slug}`)}`}
@@ -373,7 +373,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Button>Check prices for your dates</Button>
+                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">Check prices for your dates</Button>
               </a>
             );
           })()}
