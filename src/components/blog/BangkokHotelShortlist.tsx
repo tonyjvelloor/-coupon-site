@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, ShieldAlert, TrainFront } from "lucide-react";
 import { BANGKOK_BTS_HOTELS, BANGKOK_FOLLOW_ONS, TRIPCOM_STORE_ID } from "@/lib/travel-shortlists";
 import { openInstantAffiliateLink } from "@/lib/outbound";
+import { TripcomBangkokBanner } from "@/components/affiliate/TripcomBangkokBanner";
 
 export function BangkokHotelShortlist() {
     return (
@@ -94,6 +95,9 @@ export function BangkokHotelShortlist() {
                     </article>
                 ))}
             </div>
+
+            {/* Official Trip.com Dynamic Banner (DB22363273) */}
+            <TripcomBangkokBanner />
 
             {/* Tied Follow-On Decision (#4) */}
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-white p-5 sm:p-6">

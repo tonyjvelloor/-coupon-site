@@ -33,6 +33,12 @@ async function runTests() {
     "Apex trip.com host with expected Allianceid & SID must be recognized"
   );
 
+  // 1b. Official Dynamic Banner widget URL must pass verbatim without Cuelinks wrapping
+  const bannerUrl =
+    "https://www.trip.com/partners/widgets/DB22363273?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bangkok-banner";
+  assert.equal(isApprovedDirectTripUrl(bannerUrl), true, "Trip.com DB22363273 widget URL must pass direct check");
+  assert.equal(monetizeAffiliateUrl(bannerUrl, "sub_ignored"), bannerUrl, "Widget URL must never wrap in Cuelinks");
+
   // Security / spoofing / HTTP / untagged negative tests
   assert.equal(
     isApprovedDirectTripUrl(

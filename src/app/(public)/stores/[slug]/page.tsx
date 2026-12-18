@@ -6,6 +6,7 @@ import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING, isGlobalStore } from "@/lib/seo-utils";
 import { cleanCouponCode, formatDiscountBadge, isApprovedDirectTripUrl, rankCoupons, TRIPCOM_DIRECT_HOTELS_URL, TRIPCOM_DIRECT_LINKS } from "@/lib/coupon-ranking";
+import { TripcomBangkokBanner } from "@/components/affiliate/TripcomBangkokBanner";
 
 // Global Shared Components
 import { RecentStoreTracker } from "@/components/ui/RecentStoreTracker";
@@ -333,6 +334,8 @@ export default async function StorePage({ params }: PageProps) {
 
                 {/* STAGE 3: Active Offers */}
                 <OfferFeed store={store} offers={activeCoupons} />
+
+                {store.slug === "tripcom" && <TripcomBangkokBanner />}
 
                 {/* SEO & AI Overview Scannable Summary Table */}
                 {summaryRows.length > 0 && (
