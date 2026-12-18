@@ -4,6 +4,7 @@ import {
   TRIPCOM_APPROVED_ALLIANCE_ID,
   TRIPCOM_APPROVED_SITE_ID,
   TRIPCOM_DIRECT_HOTELS_URL,
+  TRIPCOM_DIRECT_LINKS,
   detectAffiliateProvider,
   formatDiscountBadge,
   isApprovedDirectTripUrl,
@@ -65,7 +66,27 @@ async function runTests() {
     "Untagged Trip.com URL without Allianceid & SID must NOT match direct bypass"
   );
 
-  // 2. monetizeAffiliateUrl preserves exact Trip.com direct URL & parameters
+  // 2. monetizeAffiliateUrl preserves ALL 9 official Trip.com direct links & parameters verbatim
+  for (const [key, link] of Object.entries(TRIPCOM_DIRECT_LINKS)) {
+    assert.equal(isApprovedDirectTripUrl(link), true, `Approved link '${key}' must be recognized`);
+    assert.equal(detectAffiliateProvider(link), "tripcom_direct", `Provider for '${key}' must be tripcom_direct`);
+
+    const directOut = monetizeAffiliateUrl(link, "subid_should_not_appear");
+    assert.equal(directOut, link, `monetizeAffiliateUrl must preserve '${key}' verbatim`);
+    assert.ok(!directOut?.includes("linksredirect.com"), `Must NOT wrap '${key}' in Cuelinks`);
+    assert.ok(!directOut?.includes("subid="), `Must NOT add subid to '${key}'`);
+    assert.ok(!directOut?.includes("subid1="), `Must NOT add subid1 to '${key}'`);
+
+    const clientResolved = resolveDirectAffiliateUrl(link, `tripcom-direct-${key}`);
+    assert.equal(clientResolved.url, link, `Client resolver must preserve '${key}' verbatim`);
+    assert.equal(clientResolved.provider, "tripcom_direct");
+
+    const redirectReq = new NextRequest(`https://www.couponhub.store/out?url=${encodeURIComponent(link)}`);
+    const redirectRes = await outRedirectHandler(redirectReq);
+    assert.equal(redirectRes.status, 302);
+    assert.equal(redirectRes.headers.get("location"), link, `/out redirect must preserve '${key}' verbatim`);
+  }
+
   const directOut = monetizeAffiliateUrl(verifiedUrl, "subid_should_not_appear");
   assert.equal(directOut, verifiedUrl, "monetizeAffiliateUrl must return exact Trip.com direct URL verbatim");
   assert.ok(!directOut?.includes("linksredirect.com"), "Must NOT wrap approved Trip.com URL in Cuelinks");

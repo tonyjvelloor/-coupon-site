@@ -1,7 +1,26 @@
 export const TRIPCOM_APPROVED_ALLIANCE_ID = "11770361";
 export const TRIPCOM_APPROVED_SITE_ID = "338745639";
-export const TRIPCOM_DIRECT_HOTELS_URL =
-    "https://www.trip.com/hotels?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-hotels&trip_sub3=D22362699";
+export const TRIPCOM_DIRECT_LINKS = {
+    homepage:
+        "https://www.trip.com/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-home&trip_sub3=D22362699",
+    hotels:
+        "https://www.trip.com/hotels?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-hotels&trip_sub3=D22362699",
+    flights:
+        "https://www.trip.com/flights?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-flights&trip_sub3=D22362699",
+    trains:
+        "https://www.trip.com/trains?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-trains&trip_sub3=D22362699",
+    attractions_and_tours:
+        "https://www.trip.com/things-to-do?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-tours&trip_sub3=D22362699",
+    car_rentals:
+        "https://www.trip.com/carhire/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-cars&trip_sub3=D22362699",
+    flight_plus_hotel:
+        "https://www.trip.com/packages/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-packages&trip_sub3=D22362699",
+    airport_transfers:
+        "https://www.trip.com/airport-transfers/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-transfers&trip_sub3=D22362699",
+    hotel_promo_codes:
+        "https://www.trip.com/hot/trip.com-hotel-promo-code?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-hotel-promos&trip_sub3=D22362699",
+} as const;
+export const TRIPCOM_DIRECT_HOTELS_URL = TRIPCOM_DIRECT_LINKS.hotels;
 
 export type AffiliateProvider =
     | "tripcom_direct"

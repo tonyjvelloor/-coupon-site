@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING, isGlobalStore } from "@/lib/seo-utils";
-import { cleanCouponCode, formatDiscountBadge, isApprovedDirectTripUrl, rankCoupons, TRIPCOM_DIRECT_HOTELS_URL } from "@/lib/coupon-ranking";
+import { cleanCouponCode, formatDiscountBadge, isApprovedDirectTripUrl, rankCoupons, TRIPCOM_DIRECT_HOTELS_URL, TRIPCOM_DIRECT_LINKS } from "@/lib/coupon-ranking";
 
 // Global Shared Components
 import { RecentStoreTracker } from "@/components/ui/RecentStoreTracker";
@@ -159,16 +159,29 @@ export default async function StorePage({ params }: PageProps) {
     const bestDeal = activeCoupons.find((c) => !isApprovedDirectTripUrl(c.affiliateUrl || "")) || (activeCoupons.length > 0 ? activeCoupons[0] : null);
     const directTripPilotCoupon =
         store.slug === "tripcom"
-            ? activeCoupons.find((c) => isApprovedDirectTripUrl(c.affiliateUrl || "")) || null
+            ? activeCoupons.find((c) => c.affiliateUrl === TRIPCOM_DIRECT_HOTELS_URL) || null
             : null;
     const directHotelsCta =
         store.slug === "tripcom"
             ? {
-                  url: directTripPilotCoupon?.affiliateUrl || TRIPCOM_DIRECT_HOTELS_URL,
+                  url: TRIPCOM_DIRECT_HOTELS_URL,
                   couponId: directTripPilotCoupon?.id || null,
                   label: "Browse Trip.com Hotels",
               }
             : null;
+    const findCouponIdByUrl = (u: string) => activeCoupons.find((c) => c.affiliateUrl === u)?.id || null;
+    const directQuickLinks =
+        store.slug === "tripcom"
+            ? [
+                  { label: "Flights", url: TRIPCOM_DIRECT_LINKS.flights, source: "tripcom-direct-flights", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.flights) },
+                  { label: "Trains", url: TRIPCOM_DIRECT_LINKS.trains, source: "tripcom-direct-trains", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.trains) },
+                  { label: "Tours & Tickets", url: TRIPCOM_DIRECT_LINKS.attractions_and_tours, source: "tripcom-direct-tours", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.attractions_and_tours) },
+                  { label: "Car Rentals", url: TRIPCOM_DIRECT_LINKS.car_rentals, source: "tripcom-direct-cars", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.car_rentals) },
+                  { label: "Flight + Hotel", url: TRIPCOM_DIRECT_LINKS.flight_plus_hotel, source: "tripcom-direct-packages", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.flight_plus_hotel) },
+                  { label: "Airport Transfers", url: TRIPCOM_DIRECT_LINKS.airport_transfers, source: "tripcom-direct-transfers", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.airport_transfers) },
+                  { label: "Hotel Promo Codes", url: TRIPCOM_DIRECT_LINKS.hotel_promo_codes, source: "tripcom-direct-hotel-promos", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.hotel_promo_codes) },
+              ]
+            : [];
     const topCodeCoupon = activeCoupons.find((c) => Boolean(cleanCouponCode(c.code))) || null;
     const bestVerifiedCode = cleanCouponCode(topCodeCoupon?.code);
     const promoCodeCount = activeCoupons.filter((c) => Boolean(cleanCouponCode(c.code))).length;
@@ -271,6 +284,7 @@ export default async function StorePage({ params }: PageProps) {
                 bestDeal={bestDeal}
                 lastOfferAddedText={lastOfferAddedText}
                 directHotelsCta={directHotelsCta}
+                directQuickLinks={directQuickLinks}
             />
 
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">

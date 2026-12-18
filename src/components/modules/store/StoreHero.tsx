@@ -10,6 +10,13 @@ import { useCouponModal } from "@/components/providers/CouponModalProvider";
 import { cleanCouponCode, formatDiscountBadge } from "@/lib/coupon-ranking";
 import { openInstantAffiliateLink } from "@/lib/outbound";
 
+export interface DirectQuickLink {
+    label: string;
+    url: string;
+    source: string;
+    couponId?: string | null;
+}
+
 export interface StoreHeroProps {
     store: any;
     activeCoupons: any[];
@@ -20,9 +27,17 @@ export interface StoreHeroProps {
         couponId?: string | null;
         label: string;
     } | null;
+    directQuickLinks?: DirectQuickLink[];
 }
 
-export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText, directHotelsCta }: StoreHeroProps) {
+export function StoreHero({
+    store,
+    activeCoupons,
+    bestDeal,
+    lastOfferAddedText,
+    directHotelsCta,
+    directQuickLinks = [],
+}: StoreHeroProps) {
     const [copied, setCopied] = useState(false);
     const { openCouponModal } = useCouponModal();
     const { isStoreSaved, saveStore, removeStore, addRecentStore } = useShoppingProfile();
@@ -162,6 +177,35 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText, 
                                     Disclosure
                                 </Link>
                             </p>
+
+                            {directQuickLinks.length > 0 && (
+                                <div className="flex flex-wrap items-center gap-1.5 mt-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+                                    <span className="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mr-1">
+                                        Direct Links:
+                                    </span>
+                                    {directQuickLinks.map((ql) => (
+                                        <a
+                                            key={ql.source}
+                                            href={`/out?url=${encodeURIComponent(ql.url)}&storeId=${encodeURIComponent(store.id)}${ql.couponId ? `&couponId=${encodeURIComponent(ql.couponId)}` : ""}&source=${encodeURIComponent(ql.source)}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            onClick={(e) => {
+                                                e.preventDefault();
+                                                openInstantAffiliateLink({
+                                                    rawUrl: ql.url,
+                                                    storeId: store.id,
+                                                    couponId: ql.couponId || undefined,
+                                                    source: ql.source,
+                                                });
+                                            }}
+                                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 dark:bg-slate-800 dark:hover:bg-indigo-950/60 text-slate-700 hover:text-brand-indigo dark:text-slate-300 dark:hover:text-indigo-300 text-xs font-semibold transition-colors"
+                                        >
+                                            <span>{ql.label}</span>
+                                            <ExternalLink className="w-3 h-3 opacity-70" />
+                                        </a>
+                                    ))}
+                                </div>
+                            )}
                         </div>
                     </div>
 

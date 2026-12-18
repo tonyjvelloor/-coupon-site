@@ -187,6 +187,7 @@ export function OfferFeed({ store, offers }: OfferFeedProps) {
                             }
 
                             const isDirectTripPilot = isApprovedDirectTripUrl(coupon.affiliateUrl || "");
+                            const isDirectoryEntry = coupon.discountType === "directory" || coupon.title.startsWith("Browse Trip.com") || coupon.title.startsWith("View Trip.com");
                             return (
                                 <div key={coupon.id} id={anchorId} className={anchorId ? "scroll-mt-28" : undefined}>
                                     <PremiumOfferCard
@@ -201,8 +202,8 @@ export function OfferFeed({ store, offers }: OfferFeedProps) {
                                         storeName={store.name}
                                         storeLogo={store.logo}
                                         badgeLabel={isDirectTripPilot ? "Direct Partner" : badgeLabel}
-                                        dealCtaLabel={isDirectTripPilot ? "Browse Trip.com Hotels" : "Activate Deal"}
-                                        source={isDirectTripPilot ? "tripcom-direct-hotels" : isTopPick ? "store-top-pick" : "store-feed"}
+                                        dealCtaLabel={isDirectTripPilot && isDirectoryEntry ? coupon.title : "Activate Deal"}
+                                        source={isDirectTripPilot ? "tripcom-direct" : isTopPick ? "store-top-pick" : "store-feed"}
                                     />
                                 </div>
                             );
