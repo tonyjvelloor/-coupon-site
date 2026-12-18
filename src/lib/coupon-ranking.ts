@@ -190,6 +190,7 @@ const HIGH_EPC_SLUGS = new Set([
 
 // Tier 2: High-commission Indian D2C & high-AOV Travel (8%–20% commission)
 const STRONG_D2C_TRAVEL_SLUGS = new Set([
+    "tripcom",
     "klook",
     "makemytrip-hotels",
     "air-india-express",
@@ -393,6 +394,9 @@ export function scoreCoupon(coupon: RankableCoupon, now: Date = new Date()): num
     const cashbackRate = coupon.store?.cashbackRate || coupon.merchantIdentity?.store?.cashbackRate || null;
     if (storeSlug) {
         score += getMerchantEpcBonus(storeSlug, cashbackRate);
+    }
+    if (coupon.affiliateUrl && isApprovedDirectTripUrl(coupon.affiliateUrl)) {
+        score += 8;
     }
     if (storeClicks > 0) {
         score += Math.min(8, Math.floor(Math.log10(storeClicks + 1) * 3));

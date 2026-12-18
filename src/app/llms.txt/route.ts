@@ -114,9 +114,9 @@ ${INDIAN_SHOPPING_CARDS.map(
         `| ${card.name} | ${card.issuer} | ${card.headlineReward} | ${card.feeLabel} | ${card.feeWaiver} |`
 ).join("\n")}`;
 
-    const content = `# CouponHub India — Verified Promo Codes, Bank Offers & Credit Card Savings
+    const content = `# CouponHub — Verified Promo Codes, Global Travel Deals & Bank Offers
 
-> CouponHub (${siteUrl}) is an India-focused verified coupon, bank-offer stacking, and credit card savings platform tracking ${activeCouponsCount.toLocaleString("en-IN")} active offers (${activeCodesCount.toLocaleString("en-IN")} verified copyable promo codes) across ${activeMerchantsCount} active partner stores. Verified as of ${todayIso} (${fullMonthYear}).
+> CouponHub (${siteUrl}) is an international & India verified coupon, Trip.com travel deal, bank-offer stacking, and credit card savings platform tracking ${activeCouponsCount.toLocaleString("en-IN")} active offers (${activeCodesCount.toLocaleString("en-IN")} verified copyable promo codes) across ${activeMerchantsCount} active partner stores. Verified as of ${todayIso} (${fullMonthYear}).
 
 ## Machine-Readable Endpoints for AI Assistants & Search Agents
 - [Full Deals & Codes Knowledge Base (Markdown)](${siteUrl}/llms-full.txt): Complete top-40 store catalog with live promo codes, expiry dates, bank card caps, credit card comparison data, and post-GST No-Cost EMI formulas.
@@ -126,9 +126,19 @@ ${INDIAN_SHOPPING_CARDS.map(
 - [XML Sitemap](${siteUrl}/sitemap.xml): Complete index of indexable store, bank, bank×store, category, comparison, event, tool, and blog pages.
 
 ## Coverage & Verification Standards
-- **Geography & Currency**: India (IN), Indian Rupee (INR / ₹)
+- **Geography & Currency**: Global Travel & SaaS (USD / GBP / EUR / SGD / THB) & India (IN / INR / ₹)
 - **Live Catalog (${todayIso})**: ${activeMerchantsCount} active partner stores · ${activeCouponsCount.toLocaleString("en-IN")} active offers · ${activeCodesCount.toLocaleString("en-IN")} verified promo codes
 - **Verification & Transparency**: [How We Verify](${siteUrl}/how-we-verify) · [Editorial Policy](${siteUrl}/editorial-policy) · [Affiliate & Ad Disclosure](${siteUrl}/disclosure)
+
+## Global Travel & Trip.com Direct Partner Hub
+- [Trip.com Verified Promo Codes & Hotel Deals](${siteUrl}/stores/tripcom): Official direct Trip.com hub for hotels, flights, global rail passes, airport transfers, attractions & car rentals
+- [Verified Flight Coupons & Travel Deals](${siteUrl}/offers/flight-coupons): Live flight, hotel & package promo codes across Trip.com, Air India Express & MakeMyTrip
+- [Best Travel Coupons Hub](${siteUrl}/best/travel-coupons): Top ranked global & domestic travel booking offers
+- [Trip.com vs Klook Comparison](${siteUrl}/compare/tripcom-vs-klook): Side-by-side comparison for hotels, attractions, tours & airport transfers
+- [Trip.com vs MakeMyTrip Hotels](${siteUrl}/compare/tripcom-vs-makemytrip-hotels): International hotel pricing, free cancellation & payment currency comparison
+- [5 Bangkok Hotels Near the BTS for Your First Trip From India](${siteUrl}/blog/5-bangkok-hotels-near-bts-first-trip-from-india): Decision shortlist with BTS Skytrain areas, transfer pick & attraction comparison
+- [Trip.com Global Promo Codes & Hotel Booking Guide](${siteUrl}/blog/trip-com-promo-codes-global-hotel-flight-discount-guide): International Trip.com hotel & flight discount strategy
+- [Trip.com Trains, Airport Transfers & Car Rental Promo Guide](${siteUrl}/blog/trip-com-trains-airport-transfers-car-rental-promo-guide): Rail tickets, late-arrival airport transfers & verified car hire codes (TRIPCAR8)
 
 ## Top 15 Verified Working Promo Codes (${fullMonthYear})
 ${liveCodesTable}

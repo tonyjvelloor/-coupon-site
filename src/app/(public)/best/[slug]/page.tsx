@@ -11,6 +11,7 @@ import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { SafeImage } from "@/components/ui/SafeImage";
 import { Icon } from "@/components/ui/Icon";
 import { Stack } from "@/components/ui/Stack";
+import { rankCoupons } from "@/lib/coupon-ranking";
 import { cleanSeoTitle, getCurrentMonthYear, getSiteUrl, truncateMetaDescription } from "@/lib/seo-utils";
 
 interface PageProps {
@@ -187,17 +188,26 @@ export default async function CategoryPage({ params }: PageProps) {
         });
 
         if (category) {
-            stores = category.storeCategories.map((sc: any) => ({
-                ...sc.store,
-                offerCount: sc.store.activeOfferCount || sc.store.offerCount,
-            }));
+            stores = category.storeCategories
+                .map((sc: any) => ({
+                    ...sc.store,
+                    offerCount: sc.store.activeOfferCount || sc.store.offerCount,
+                }))
+                .sort((a: any, b: any) => {
+                    if (Boolean(b.isFeatured) !== Boolean(a.isFeatured)) {
+                        return b.isFeatured ? 1 : -1;
+                    }
+                    const offerDiff = (b.offerCount || 0) - (a.offerCount || 0);
+                    if (offerDiff !== 0) return offerDiff;
+                    return (b.clicks || 0) - (a.clicks || 0);
+                });
 
             const storeIdentityIds = category.storeCategories
                 .map((sc: any) => sc.store.merchantIdentity?.id)
                 .filter(Boolean) as string[];
 
             if (storeIdentityIds.length > 0) {
-                categoryCoupons = await prisma.coupon.findMany({
+                const rawCategoryCoupons = await prisma.coupon.findMany({
                     where: {
                         merchantIdentityId: { in: storeIdentityIds },
                         deletedAt: null,
@@ -207,9 +217,10 @@ export default async function CategoryPage({ params }: PageProps) {
                         ]
                     },
                     include: { merchantIdentity: { include: { store: true } } },
-                    orderBy: { createdAt: "desc" },
-                    take: 30,
+                    orderBy: [{ isFeatured: "desc" }, { qualityScore: "desc" }, { createdAt: "desc" }],
+                    take: 60,
                 });
+                categoryCoupons = rankCoupons(rawCategoryCoupons).slice(0, 30);
             }
         }
     } catch (err) {

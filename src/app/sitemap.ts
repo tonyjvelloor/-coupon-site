@@ -348,7 +348,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
 
     const blogRoutes = blogPosts.map((post) => {
-        const isSeasonal = /diwali|festival|black-friday|pink-friday|cyber-monday|eors/.test(post.slug);
+        const isSeasonal = /diwali|festival|black-friday|pink-friday|cyber-monday|eors|trip-com|bangkok|december-new-year/.test(post.slug);
         return {
             url: `${baseUrl}/blog/${post.slug}`,
             lastModified: post.publishedAt || new Date(),

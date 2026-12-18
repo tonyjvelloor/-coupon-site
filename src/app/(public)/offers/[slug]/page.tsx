@@ -49,14 +49,28 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!collection) return { title: "Featured Deals & Offers" };
 
     const siteUrl = getSiteUrl();
+    const isGlobalCollection = slug === "flight-coupons";
     const ogTitle = cleanSeoTitle(collection.seoTitle || `${collection.name} Coupons & Offers`);
     const ogDescription = refreshSeoDate(collection.seoDescription || `Discover the best ${collection.name} coupons and deals today.`);
+    const canonicalUrl = `${siteUrl}/offers/${collection.slug}`;
 
     return {
         title: ogTitle,
         description: ogDescription,
         alternates: {
-            canonical: `${siteUrl}/offers/${collection.slug}`,
+            canonical: canonicalUrl,
+            ...(isGlobalCollection
+                ? {
+                      languages: {
+                          "x-default": canonicalUrl,
+                          en: canonicalUrl,
+                          "en-US": canonicalUrl,
+                          "en-GB": canonicalUrl,
+                          "en-SG": canonicalUrl,
+                          "en-IN": canonicalUrl,
+                      },
+                  }
+                : {}),
         },
         robots: {
             index: collection.isIndexable,
@@ -135,7 +149,7 @@ export default async function CollectionPage({ params }: PageProps) {
                     "@type": "Service",
                     name: coupon.title,
                 },
-                priceCurrency: "INR",
+                priceCurrency: slug === "flight-coupons" ? "USD" : "INR",
                 price: "0",
                 description: coupon.description || coupon.title,
                 url: `${siteUrl}/offers/${collection.slug}`,
