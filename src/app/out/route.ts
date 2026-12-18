@@ -10,6 +10,7 @@ async function logOutboundClick(params: {
     storeId: string | null;
     couponId: string | null;
     affiliateUrl: string;
+    source?: string | null;
     sessionId?: string;
     gclid?: string;
     utmSource?: string;
@@ -18,7 +19,7 @@ async function logOutboundClick(params: {
     landingPage?: string;
 }) {
     try {
-        const { subid, storeId, couponId, affiliateUrl, sessionId, gclid, utmSource, utmMedium, utmCampaign, landingPage } = params;
+        const { subid, storeId, couponId, affiliateUrl, source, sessionId, gclid, utmSource, utmMedium, utmCampaign, landingPage } = params;
         const ops: Promise<any>[] = [];
 
         if (couponId && !couponId.startsWith("fb-")) {
@@ -63,6 +64,15 @@ async function logOutboundClick(params: {
                     }
 
                     const provider = detectAffiliateProvider(affiliateUrl);
+                    const cleanSource = source ? source.replace(/[^a-z0-9_:-]/gi, "").slice(0, 64) : null;
+                    const redirectMode =
+                        provider === "tripcom_direct"
+                            ? cleanSource
+                                ? cleanSource.startsWith("tripcom_direct:")
+                                    ? cleanSource
+                                    : `tripcom_direct:${cleanSource}`
+                                : "tripcom_direct:redirect"
+                            : cleanSource || "INSTANT";
                     await prisma.outboundEvent.create({
                         data: {
                             id: subid,
@@ -70,7 +80,7 @@ async function logOutboundClick(params: {
                             clickSessionId: dbSessionId,
                             merchantId: storeId,
                             couponId: couponId && !couponId.startsWith("fb-") ? couponId : null,
-                            redirectMode: provider === "tripcom_direct" ? "tripcom_direct:redirect" : "INSTANT",
+                            redirectMode,
                             affiliateUrl,
                             status: "SUCCESS",
                         },
@@ -96,6 +106,7 @@ export async function GET(request: NextRequest) {
     const storeIdRaw = sp.get("storeId");
     const storeId = storeIdRaw && storeIdRaw !== "none" ? storeIdRaw : null;
     const couponId = sp.get("couponId");
+    const source = sp.get("source");
 
     const subid = crypto.randomUUID();
     const finalUrl = rawUrl ? monetizeAffiliateUrl(rawUrl, subid) : null;
@@ -119,6 +130,7 @@ export async function GET(request: NextRequest) {
                 storeId,
                 couponId,
                 affiliateUrl: finalUrl,
+                source,
                 ...sessionData,
             })
         );

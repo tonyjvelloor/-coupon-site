@@ -166,20 +166,32 @@ export default async function StorePage({ params }: PageProps) {
             ? {
                   url: TRIPCOM_DIRECT_HOTELS_URL,
                   couponId: directTripPilotCoupon?.id || null,
-                  label: "Browse Trip.com Hotels",
+                  label: "Check prices for your dates",
+                  source: "tripcom-hero-hotel-dates",
+              }
+            : store.slug === "makemytrip-hotels"
+            ? {
+                  url: store.website || "https://www.makemytrip.com/hotels",
+                  couponId: bestDeal?.id || null,
+                  label: "Check prices for your dates",
+                  source: "mmt-hero-hotel-dates",
               }
             : null;
     const findCouponIdByUrl = (u: string) => activeCoupons.find((c) => c.affiliateUrl === u)?.id || null;
     const directQuickLinks =
         store.slug === "tripcom"
             ? [
-                  { label: "Flights", url: TRIPCOM_DIRECT_LINKS.flights, source: "tripcom-direct-flights", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.flights) },
-                  { label: "Trains", url: TRIPCOM_DIRECT_LINKS.trains, source: "tripcom-direct-trains", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.trains) },
-                  { label: "Tours & Tickets", url: TRIPCOM_DIRECT_LINKS.attractions_and_tours, source: "tripcom-direct-tours", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.attractions_and_tours) },
-                  { label: "Car Rentals", url: TRIPCOM_DIRECT_LINKS.car_rentals, source: "tripcom-direct-cars", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.car_rentals) },
-                  { label: "Flight + Hotel", url: TRIPCOM_DIRECT_LINKS.flight_plus_hotel, source: "tripcom-direct-packages", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.flight_plus_hotel) },
-                  { label: "Airport Transfers", url: TRIPCOM_DIRECT_LINKS.airport_transfers, source: "tripcom-direct-transfers", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.airport_transfers) },
-                  { label: "Hotel Promo Codes", url: TRIPCOM_DIRECT_LINKS.hotel_promo_codes, source: "tripcom-direct-hotel-promos", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.hotel_promo_codes) },
+                  { label: "Compare attraction tickets", url: TRIPCOM_DIRECT_LINKS.attractions_and_tours, source: "tripcom-hero-attractions", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.attractions_and_tours) },
+                  { label: "Flights", url: TRIPCOM_DIRECT_LINKS.flights, source: "tripcom-hero-flights", couponId: findCouponIdByUrl(TRIPCOM_DIRECT_LINKS.flights) },
+                  { label: "Bangkok BTS Hotel Shortlist", url: "/blog/5-bangkok-hotels-near-bts-first-trip-from-india", source: "tripcom-hero-bangkok-shortlist", isInternal: true },
+              ]
+            : store.slug === "klook"
+            ? [
+                  { label: "Compare attraction tickets (Trip.com vs Klook)", url: "/compare/tripcom-vs-klook", source: "klook-hero-compare-tripcom", isInternal: true },
+              ]
+            : store.slug === "makemytrip-hotels"
+            ? [
+                  { label: "Compare Trip.com vs MakeMyTrip Hotels", url: "/compare/tripcom-vs-makemytrip-hotels", source: "mmt-hero-compare-tripcom", isInternal: true },
               ]
             : [];
     const topCodeCoupon = activeCoupons.find((c) => Boolean(cleanCouponCode(c.code))) || null;

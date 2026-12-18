@@ -46,13 +46,19 @@ export default async function BusinessMetricsPage() {
   });
 
   const providerCounts = new Map<AffiliateProvider, number>();
+  const tripDirectPlacements = new Map<string, number>();
   for (const ev of recentOutbound) {
     const prov: AffiliateProvider = ev.redirectMode?.startsWith("tripcom_direct")
       ? "tripcom_direct"
       : detectAffiliateProvider(ev.affiliateUrl);
     providerCounts.set(prov, (providerCounts.get(prov) || 0) + 1);
+    if (prov === "tripcom_direct") {
+      const placement = (ev.redirectMode || "tripcom_direct:redirect").replace(/^tripcom_direct:/, "") || "redirect";
+      tripDirectPlacements.set(placement, (tripDirectPlacements.get(placement) || 0) + 1);
+    }
   }
   const providerRows = Array.from(providerCounts.entries()).sort((a, b) => b[1] - a[1]);
+  const tripPlacementRows = Array.from(tripDirectPlacements.entries()).sort((a, b) => b[1] - a[1]);
 
   // Calculate global RPIP (Revenue Per Indexed Page)
   // For now, approximate "indexed pages" as stores + collections + published offers
@@ -180,6 +186,28 @@ export default async function BusinessMetricsPage() {
                     </span>
                   )}
                 </div>
+                <span className="font-bold text-slate-900 tabular-nums">{formatNumber(count)} clicks</span>
+              </div>
+            ))
+          )}
+        </div>
+      </div>
+
+      {/* Trip.com Direct Placement Attribution */}
+      <div className="bg-white rounded-xl border shadow-sm border-slate-200 overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-100 bg-slate-50">
+          <h3 className="font-semibold text-slate-800">Trip.com Direct Clicks by Placement Tag</h3>
+          <p className="text-xs text-slate-500 mt-0.5">
+            Compare placement click volume here against confirmed bookings in Trip.com&apos;s partner portal to compute commission per 100 clicks.
+          </p>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {tripPlacementRows.length === 0 ? (
+            <div className="p-6 text-center text-slate-500">No Trip.com direct placement clicks recorded yet.</div>
+          ) : (
+            tripPlacementRows.map(([tag, count]) => (
+              <div key={tag} className="p-3.5 px-6 flex justify-between items-center text-sm">
+                <code className="font-mono text-xs bg-slate-100 px-2 py-1 rounded text-slate-800">{tag}</code>
                 <span className="font-bold text-slate-900 tabular-nums">{formatNumber(count)} clicks</span>
               </div>
             ))

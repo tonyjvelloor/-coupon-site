@@ -7,6 +7,7 @@ import {
     inferBlogCategory,
 } from "@/lib/blog-data";
 import { BlogContentRenderer } from "@/components/blog/BlogContentRenderer";
+import { BangkokHotelShortlist } from "@/components/blog/BangkokHotelShortlist";
 import { ShareArticleButton } from "@/components/blog/ShareArticleButton";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -338,6 +339,10 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                                     ))}
                                 </ol>
                             </nav>
+                        )}
+
+                        {post.slug === "5-bangkok-hotels-near-bts-first-trip-from-india" && (
+                            <BangkokHotelShortlist />
                         )}
 
                         <BlogContentRenderer content={post.content} />

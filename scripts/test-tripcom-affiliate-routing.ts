@@ -81,7 +81,9 @@ async function runTests() {
     assert.equal(clientResolved.url, link, `Client resolver must preserve '${key}' verbatim`);
     assert.equal(clientResolved.provider, "tripcom_direct");
 
-    const redirectReq = new NextRequest(`https://www.couponhub.store/out?url=${encodeURIComponent(link)}`);
+    const redirectReq = new NextRequest(
+      `https://www.couponhub.store/out?url=${encodeURIComponent(link)}&source=${encodeURIComponent(`placement-${key}`)}`
+    );
     const redirectRes = await outRedirectHandler(redirectReq);
     assert.equal(redirectRes.status, 302);
     assert.equal(redirectRes.headers.get("location"), link, `/out redirect must preserve '${key}' verbatim`);

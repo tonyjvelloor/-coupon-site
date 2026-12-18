@@ -60,6 +60,7 @@ export function isGlobalBlogSlug(slug: string): boolean {
   const s = (slug || "").toLowerCase();
   return (
     s.includes("trip-com") ||
+    s.includes("bangkok") ||
     s.includes("international") ||
     s.includes("global") ||
     s.includes("klook") ||

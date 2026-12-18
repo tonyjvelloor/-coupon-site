@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/Button";
 import { Metadata } from "next";
 import { CURATED_COMPARE_PAIRS } from "@/lib/compare-pairs";
 import { getSiteUrl, getCurrentMonthYear, cleanSeoTitle, truncateMetaDescription, isGlobalStore } from "@/lib/seo-utils";
+import { TRIPCOM_DIRECT_LINKS } from "@/lib/coupon-ranking";
 import { getFallbackCompareStore } from "@/lib/fallback-catalog";
 
 export const revalidate = 86400; // 24h — compare pages are stable
@@ -273,7 +274,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                       <span className="text-xs text-muted-foreground">Auto-applied deal</span>
                     )}
                     <a
-                      href={`/out?url=${encodeURIComponent(coupon.affiliateUrl || store1.website)}&storeId=${encodeURIComponent(store1.slug)}&couponId=${encodeURIComponent(coupon.id)}&source=compare-table`}
+                      href={`/out?url=${encodeURIComponent(coupon.affiliateUrl || store1.website)}&storeId=${encodeURIComponent(store1.id)}&couponId=${encodeURIComponent(coupon.id)}&source=${encodeURIComponent(`compare-${slug}-table`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs font-bold text-primary hover:underline shrink-0"
@@ -298,7 +299,7 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                       <span className="text-xs text-muted-foreground">Auto-applied deal</span>
                     )}
                     <a
-                      href={`/out?url=${encodeURIComponent(coupon.affiliateUrl || store2.website)}&storeId=${encodeURIComponent(store2.slug)}&couponId=${encodeURIComponent(coupon.id)}&source=compare-table`}
+                      href={`/out?url=${encodeURIComponent(coupon.affiliateUrl || store2.website)}&storeId=${encodeURIComponent(store2.id)}&couponId=${encodeURIComponent(coupon.id)}&source=${encodeURIComponent(`compare-${slug}-table`)}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs font-bold text-primary hover:underline shrink-0"
@@ -338,8 +339,46 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </div>
         </div>
         <div className="flex flex-wrap gap-3">
+          {(slug1 === "tripcom" || slug2 === "tripcom") && (() => {
+            const tripStore = slug1 === "tripcom" ? store1 : store2;
+            const otherStore = slug1 === "tripcom" ? store2 : store1;
+            const isAttractionsCompare = slug === "tripcom-vs-klook" || slug === "tripcom-vs-kkday";
+            return isAttractionsCompare ? (
+              <>
+                <a
+                  href={`/out?url=${encodeURIComponent(TRIPCOM_DIRECT_LINKS.attractions_and_tours)}&storeId=${encodeURIComponent(tripStore.id)}&source=${encodeURIComponent(`compare-${slug}-attractions-tripcom`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button>Compare attraction tickets (Trip.com)</Button>
+                </a>
+                <a
+                  href={`/out?url=${encodeURIComponent(otherStore.website)}&storeId=${encodeURIComponent(otherStore.id)}&source=${encodeURIComponent(`compare-${slug}-attractions-${otherStore.slug}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="outline">Compare attraction tickets ({otherStore.name})</Button>
+                </a>
+                <a
+                  href={`/out?url=${encodeURIComponent(TRIPCOM_DIRECT_LINKS.hotels)}&storeId=${encodeURIComponent(tripStore.id)}&source=${encodeURIComponent(`compare-${slug}-hotels`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Button variant="outline">Check prices for your dates</Button>
+                </a>
+              </>
+            ) : (
+              <a
+                href={`/out?url=${encodeURIComponent(TRIPCOM_DIRECT_LINKS.hotels)}&storeId=${encodeURIComponent(tripStore.id)}&source=${encodeURIComponent(`compare-${slug}-hotel-dates`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button>Check prices for your dates</Button>
+              </a>
+            );
+          })()}
           <Link href={`/stores/${store1.slug}`}>
-            <Button>Browse {store1.name} Coupons</Button>
+            <Button variant={slug1 === "tripcom" || slug2 === "tripcom" ? "outline" : "default"}>Browse {store1.name} Coupons</Button>
           </Link>
           <Link href={`/stores/${store2.slug}`}>
             <Button variant="outline">Browse {store2.name} Coupons</Button>
@@ -348,6 +387,12 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             <Button variant="outline">All Store Comparisons</Button>
           </Link>
         </div>
+        {(slug1 === "tripcom" || slug2 === "tripcom") && (
+          <p className="text-xs text-muted-foreground mt-4">
+            Affiliate Disclosure: CouponHub may earn a commission from qualifying bookings via partner links at no extra cost to you.{" "}
+            <Link href="/disclosure" className="underline">Disclosure</Link>
+          </p>
+        )}
       </div>
 
       {/* Structured Data: Comparison Breadcrumbs & FAQ */}
