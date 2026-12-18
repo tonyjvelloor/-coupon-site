@@ -1,3 +1,86 @@
+export const TRIPCOM_APPROVED_ALLIANCE_ID = "11770361";
+export const TRIPCOM_APPROVED_SITE_ID = "338745639";
+export const TRIPCOM_DIRECT_HOTELS_URL =
+    "https://www.trip.com/hotels?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-hotels&trip_sub3=D22362699";
+
+export type AffiliateProvider =
+    | "tripcom_direct"
+    | "cuelinks"
+    | "cj"
+    | "impact"
+    | "amazon"
+    | "direct"
+    | "other";
+
+export const AFFILIATE_PROVIDER_LABELS: Record<AffiliateProvider, string> = {
+    tripcom_direct: "Trip.com Direct (Alliance 11770361)",
+    cuelinks: "Cuelinks",
+    cj: "CJ Affiliate",
+    impact: "Impact",
+    amazon: "Amazon Associates",
+    direct: "Direct Merchant",
+    other: "Other",
+};
+
+const CJ_HOSTS = ["dpbolvw.net", "tkqlhce.com", "anrdoezrs.net", "jdoqocy.com", "kqzyfj.com", "cj.com"];
+const IMPACT_HOSTS = ["sjv.io", "pxf.io", "evyy.net", "impact.com", "ojrq.net"];
+const CUELINKS_HOSTS = ["linksredirect.com", "clnk.in", "cuelinks.com"];
+
+export function isApprovedDirectTripUrl(rawUrl: string): boolean {
+    if (!rawUrl || typeof rawUrl !== "string") return false;
+    let parsed: URL;
+    try {
+        parsed = new URL(rawUrl.trim());
+    } catch {
+        return false;
+    }
+
+    if (parsed.protocol !== "https:") return false;
+
+    const host = parsed.hostname.toLowerCase();
+    const isTripHost = host === "trip.com" || host.endsWith(".trip.com");
+    if (!isTripHost) return false;
+
+    return (
+        parsed.searchParams.get("Allianceid") === TRIPCOM_APPROVED_ALLIANCE_ID &&
+        parsed.searchParams.get("SID") === TRIPCOM_APPROVED_SITE_ID
+    );
+}
+
+export function detectAffiliateProvider(rawUrl?: string | null, connector?: string | null): AffiliateProvider {
+    if (rawUrl) {
+        if (isApprovedDirectTripUrl(rawUrl)) {
+            return "tripcom_direct";
+        }
+        try {
+            const parsed = new URL(rawUrl);
+            const host = parsed.hostname.toLowerCase();
+            if (CUELINKS_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) {
+                return "cuelinks";
+            }
+            if (CJ_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) {
+                return "cj";
+            }
+            if (IMPACT_HOSTS.some((h) => host === h || host.endsWith(`.${h}`))) {
+                return "impact";
+            }
+            if (/(^|\.)amazon\.(in|com|co\.uk|ae|sg)$/i.test(host) && parsed.searchParams.has("tag")) {
+                return "amazon";
+            }
+        } catch {
+            // Fall back to connector string if URL is relative or invalid
+        }
+    }
+
+    const normConnector = (connector || "").toLowerCase().trim();
+    if (normConnector === "tripcom-direct" || normConnector === "tripcom_direct") return "tripcom_direct";
+    if (normConnector === "cuelinks") return "cuelinks";
+    if (normConnector === "cj") return "cj";
+    if (normConnector === "impact") return "impact";
+
+    return rawUrl ? "direct" : "other";
+}
+
 export interface RankableCoupon {
     id: string;
     title: string;
@@ -186,6 +269,7 @@ export function formatDiscountBadge(
 
     if (type === "free_shipping") return "FREE SHIPPING";
     if (type === "freebie") return "FREE GIFT";
+    if (type === "direct_link" || type === "directory") return "OFFICIAL SITE";
 
     // Fallback: extract clean offer label from title
     if (title) {
@@ -384,15 +468,22 @@ export function selectDiverseTopCoupons<T extends RankableCoupon>(
  * - Wraps plain merchant URLs through Cuelinks deep-linking (cid=302299) so zero clicks leak unmonetized.
  */
 export function monetizeAffiliateUrl(rawUrl: string, subid: string, cuelinksId = "302299"): string | null {
+    const trimmed = typeof rawUrl === "string" ? rawUrl.trim() : "";
     let parsed: URL;
     try {
-        parsed = new URL(rawUrl);
+        parsed = new URL(trimmed);
     } catch {
         return null;
     }
 
     if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
         return null;
+    }
+
+    // Preserve approved Trip.com direct affiliate links verbatim BEFORE generic Cuelinks wrapping.
+    // Never add subid/subid1, overwrite trip_sub1, or wrap in Cuelinks.
+    if (isApprovedDirectTripUrl(trimmed)) {
+        return trimmed;
     }
 
     const host = parsed.hostname.toLowerCase();

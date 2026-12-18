@@ -2,6 +2,7 @@ import { prisma } from "@/lib/db";
 import { NormalizedOffer } from "./types";
 import { MerchantResolver } from "./merchant-resolver";
 import { submitToIndexNow } from "@/lib/indexnow";
+import { isApprovedDirectTripUrl } from "@/lib/coupon-ranking";
 
 export type PublishActorType = "SYSTEM" | "ADMIN" | "API";
 
@@ -97,12 +98,15 @@ export class PublishService {
       let couponId: string;
       if (existingCoupon) {
         couponId = existingCoupon.id;
+        const isProtectedDirect =
+          existingCoupon.connector === "tripcom-direct" ||
+          isApprovedDirectTripUrl(existingCoupon.affiliateUrl || "");
         await tx.coupon.update({
           where: { id: existingCoupon.id },
           data: {
-            description: offer.description || existingCoupon.description,
-            affiliateUrl: offer.affiliateUrl || existingCoupon.affiliateUrl,
-            discountValue: offer.discountValue || existingCoupon.discountValue,
+            description: isProtectedDirect ? existingCoupon.description : (offer.description || existingCoupon.description),
+            affiliateUrl: isProtectedDirect ? existingCoupon.affiliateUrl : (offer.affiliateUrl || existingCoupon.affiliateUrl),
+            discountValue: isProtectedDirect ? existingCoupon.discountValue : (offer.discountValue || existingCoupon.discountValue),
             expiresAt: offer.expiry ? new Date(offer.expiry) : existingCoupon.expiresAt,
             qualityScore: importedOffer.finalQualityScore,
             updatedAt: new Date(),

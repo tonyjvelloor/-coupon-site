@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse, after } from "next/server";
 import { prisma } from "@/lib/db";
-import { monetizeAffiliateUrl } from "@/lib/coupon-ranking";
+import { detectAffiliateProvider, monetizeAffiliateUrl } from "@/lib/coupon-ranking";
 import crypto from "crypto";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +62,7 @@ async function logOutboundClick(params: {
                         dbSessionId = session.sessionId;
                     }
 
+                    const provider = detectAffiliateProvider(affiliateUrl);
                     await prisma.outboundEvent.create({
                         data: {
                             id: subid,
@@ -69,7 +70,7 @@ async function logOutboundClick(params: {
                             clickSessionId: dbSessionId,
                             merchantId: storeId,
                             couponId: couponId && !couponId.startsWith("fb-") ? couponId : null,
-                            redirectMode: "INSTANT",
+                            redirectMode: provider === "tripcom_direct" ? "tripcom_direct:redirect" : "INSTANT",
                             affiliateUrl,
                             status: "SUCCESS",
                         },

@@ -5,7 +5,7 @@ import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { formatDistanceToNow } from "date-fns";
 import { getCurrentMonthYear, getSiteUrl, cleanSeoTitle, truncateMetaDescription, MIN_STORE_OFFERS_FOR_INDEXING, isGlobalStore } from "@/lib/seo-utils";
-import { cleanCouponCode, formatDiscountBadge, rankCoupons } from "@/lib/coupon-ranking";
+import { cleanCouponCode, formatDiscountBadge, isApprovedDirectTripUrl, rankCoupons, TRIPCOM_DIRECT_HOTELS_URL } from "@/lib/coupon-ranking";
 
 // Global Shared Components
 import { RecentStoreTracker } from "@/components/ui/RecentStoreTracker";
@@ -156,7 +156,19 @@ export default async function StorePage({ params }: PageProps) {
         discountValue: c._formattedDiscount,
     }));
 
-    const bestDeal = activeCoupons.length > 0 ? activeCoupons[0] : null;
+    const bestDeal = activeCoupons.find((c) => !isApprovedDirectTripUrl(c.affiliateUrl || "")) || (activeCoupons.length > 0 ? activeCoupons[0] : null);
+    const directTripPilotCoupon =
+        store.slug === "tripcom"
+            ? activeCoupons.find((c) => isApprovedDirectTripUrl(c.affiliateUrl || "")) || null
+            : null;
+    const directHotelsCta =
+        store.slug === "tripcom"
+            ? {
+                  url: directTripPilotCoupon?.affiliateUrl || TRIPCOM_DIRECT_HOTELS_URL,
+                  couponId: directTripPilotCoupon?.id || null,
+                  label: "Browse Trip.com Hotels",
+              }
+            : null;
     const topCodeCoupon = activeCoupons.find((c) => Boolean(cleanCouponCode(c.code))) || null;
     const bestVerifiedCode = cleanCouponCode(topCodeCoupon?.code);
     const promoCodeCount = activeCoupons.filter((c) => Boolean(cleanCouponCode(c.code))).length;
@@ -253,7 +265,13 @@ export default async function StorePage({ params }: PageProps) {
             <StickyStoreAssistant storeSlug={store.slug} storeName={store.name} />
 
             {/* STAGE 1: Immediate Answer (Hero) */}
-            <StoreHero store={store} activeCoupons={activeCoupons} bestDeal={bestDeal} lastOfferAddedText={lastOfferAddedText} />
+            <StoreHero
+                store={store}
+                activeCoupons={activeCoupons}
+                bestDeal={bestDeal}
+                lastOfferAddedText={lastOfferAddedText}
+                directHotelsCta={directHotelsCta}
+            />
 
             <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-12">
                 

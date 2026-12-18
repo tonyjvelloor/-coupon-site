@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useShoppingProfile } from "@/components/providers/UserProvider";
 import confetti from "canvas-confetti";
 import { ArrowRight, Check, CheckCircle2, Copy, ExternalLink, Heart, ShieldCheck, Tag, TrendingUp } from "lucide-react";
@@ -14,9 +15,14 @@ export interface StoreHeroProps {
     activeCoupons: any[];
     bestDeal: any;
     lastOfferAddedText?: string | null;
+    directHotelsCta?: {
+        url: string;
+        couponId?: string | null;
+        label: string;
+    } | null;
 }
 
-export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText }: StoreHeroProps) {
+export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText, directHotelsCta }: StoreHeroProps) {
     const [copied, setCopied] = useState(false);
     const { openCouponModal } = useCouponModal();
     const { isStoreSaved, saveStore, removeStore, addRecentStore } = useShoppingProfile();
@@ -149,6 +155,13 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText }
                                     </span>
                                 </div>
                             </div>
+
+                            <p className="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 mt-3 leading-relaxed">
+                                Affiliate Disclosure: CouponHub may earn an affiliate commission on qualifying purchases made through partner links, at no extra cost to you.{" "}
+                                <Link href="/disclosure" className="underline hover:text-brand-indigo dark:hover:text-indigo-300 font-medium">
+                                    Disclosure
+                                </Link>
+                            </p>
                         </div>
                     </div>
 
@@ -194,7 +207,27 @@ export function StoreHero({ store, activeCoupons, bestDeal, lastOfferAddedText }
                             </button>
                         </div>
 
-                        <div className="flex items-center gap-2 w-full justify-between sm:justify-end">
+                        <div className="flex flex-wrap items-center gap-2 w-full justify-between sm:justify-end">
+                            {directHotelsCta && (
+                                <a
+                                    href={`/out?url=${encodeURIComponent(directHotelsCta.url)}&storeId=${encodeURIComponent(store.id)}${directHotelsCta.couponId ? `&couponId=${encodeURIComponent(directHotelsCta.couponId)}` : ""}&source=tripcom-direct-hotels`}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        openInstantAffiliateLink({
+                                            rawUrl: directHotelsCta.url,
+                                            storeId: store.id,
+                                            couponId: directHotelsCta.couponId || undefined,
+                                            source: "tripcom-direct-hotels",
+                                        });
+                                    }}
+                                    className="text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900/70 text-brand-indigo dark:text-indigo-200 inline-flex items-center gap-1.5 transition-colors duration-200"
+                                >
+                                    <span>{directHotelsCta.label}</span>
+                                    <ExternalLink className="w-3.5 h-3.5" />
+                                </a>
+                            )}
                             <button
                                 type="button"
                                 onClick={() => (isSaved ? removeStore(store.slug) : saveStore(store.slug))}

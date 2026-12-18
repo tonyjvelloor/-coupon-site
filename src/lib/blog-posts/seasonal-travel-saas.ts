@@ -128,7 +128,7 @@ export const SEASONAL_TRAVEL_SAAS_POSTS: BlogPostData[] = [
         </tr>
         <tr>
             <td><strong>Trip.com Global (Hotels, Car Rentals &amp; Tours)</strong></td>
-            <td>Up to 50% OFF flash hotel drops, 10% off tours, 8% off global car hire &amp; 4.13% partner rewards</td>
+            <td>Up to 50% OFF flash hotel drops, 10% off tours, 8% off global car hire &amp; multi-currency deals</td>
             <td><code>WEEPDHSHUF</code> / <code>TRIPCAR8</code></td>
             <td><a href="/stores/tripcom">Trip.com Promo Codes</a> · <a href="/blog/trip-com-promo-codes-global-hotel-flight-discount-guide">Full Guide</a></td>
         </tr>
@@ -373,7 +373,7 @@ export const SEASONAL_TRAVEL_SAAS_POSTS: BlogPostData[] = [
         publishedAt: new Date("2026-12-13T18:00:00.000Z"),
         author: AUTHOR_COUPONHUB,
         content: `<h2>Quick Answer: Best Verified Trip.com Promo Codes &amp; Travel Deals Right Now</h2>
-<p>Travelers booking worldwide hotels, flights, airport car hire, and attractions on <a href="/stores/tripcom">Trip.com</a> can immediately apply verified promo codes including <code>WEEPDHSHUF</code> (<strong>10% off attractions &amp; tours</strong>), <code>TRIPCAR8</code> (<strong>8% off international car rentals</strong>), <code>SQYIMVPFZQ</code> (<strong>6% off China tours &amp; attractions</strong>), and <code>VDFJJATCYF</code> (<strong>5% off new-user attractions &amp; tours</strong>). New accounts also qualify for <strong>up to 10% welcome hotel discounts</strong>, Thursday hotel flash sales (up to 50% off), and partner cashback tracking via CouponHub.</p>
+<p>Travelers booking worldwide hotels, flights, airport car hire, and attractions on <a href="/stores/tripcom">Trip.com</a> can immediately apply verified promo codes including <code>WEEPDHSHUF</code> (<strong>10% off attractions &amp; tours</strong>), <code>TRIPCAR8</code> (<strong>8% off international car rentals</strong>), <code>SQYIMVPFZQ</code> (<strong>6% off China tours &amp; attractions</strong>), and <code>VDFJJATCYF</code> (<strong>5% off new-user attractions &amp; tours</strong>). New accounts also qualify for <strong>up to 10% welcome hotel discounts</strong>, Thursday hotel flash sales (up to 50% off), and direct hotel rate comparisons via CouponHub.</p>
 
 <h2>Verified Trip.com Promo Codes &amp; Worldwide Offers Summary</h2>
 <table>

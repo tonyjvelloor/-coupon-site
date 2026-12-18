@@ -10,7 +10,8 @@
     "postinstall": "prisma generate",
     "connector:cuelinks:seed": "npx tsx --env-file=.env.production scripts/connectors/cuelinks-seed-stores.ts",
     "connector:cuelinks:run": "npx tsx --env-file=.env.production scripts/connectors/cuelinks-connector.ts",
-    "connector:cuelinks:dry": "npx tsx --env-file=.env.production scripts/connectors/cuelinks-connector.ts --dry-run"
+    "connector:cuelinks:dry": "npx tsx --env-file=.env.production scripts/connectors/cuelinks-connector.ts --dry-run",
+    "test:affiliate": "npx tsx scripts/test-tripcom-affiliate-routing.ts"
   },
   "dependencies": {
     "@ai-sdk/openai": "^0.0.40",

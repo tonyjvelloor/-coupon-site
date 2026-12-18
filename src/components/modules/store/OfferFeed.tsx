@@ -3,7 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import { PremiumOfferCard } from "@/components/ui/PremiumOfferCard";
 import { Tag, Sparkles, CreditCard, ShieldCheck, ArrowUpDown } from "lucide-react";
-import { cleanCouponCode, formatDiscountBadge, getOfferBadgeLabel, parseNormalizedDiscountScore } from "@/lib/coupon-ranking";
+import { cleanCouponCode, formatDiscountBadge, getOfferBadgeLabel, isApprovedDirectTripUrl, parseNormalizedDiscountScore } from "@/lib/coupon-ranking";
 
 export interface OfferFeedProps {
     store: any;
@@ -186,6 +186,7 @@ export function OfferFeed({ store, offers }: OfferFeedProps) {
                                 assignedCodes = true;
                             }
 
+                            const isDirectTripPilot = isApprovedDirectTripUrl(coupon.affiliateUrl || "");
                             return (
                                 <div key={coupon.id} id={anchorId} className={anchorId ? "scroll-mt-28" : undefined}>
                                     <PremiumOfferCard
@@ -199,8 +200,9 @@ export function OfferFeed({ store, offers }: OfferFeedProps) {
                                         }}
                                         storeName={store.name}
                                         storeLogo={store.logo}
-                                        badgeLabel={badgeLabel}
-                                        source={isTopPick ? "store-top-pick" : "store-feed"}
+                                        badgeLabel={isDirectTripPilot ? "Direct Partner" : badgeLabel}
+                                        dealCtaLabel={isDirectTripPilot ? "Browse Trip.com Hotels" : "Activate Deal"}
+                                        source={isDirectTripPilot ? "tripcom-direct-hotels" : isTopPick ? "store-top-pick" : "store-feed"}
                                     />
                                 </div>
                             );

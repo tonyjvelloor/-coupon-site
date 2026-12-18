@@ -1,0 +1,137 @@
+import assert from "node:assert/strict";
+import { NextRequest } from "next/server";
+import {
+  TRIPCOM_APPROVED_ALLIANCE_ID,
+  TRIPCOM_APPROVED_SITE_ID,
+  TRIPCOM_DIRECT_HOTELS_URL,
+  detectAffiliateProvider,
+  formatDiscountBadge,
+  isApprovedDirectTripUrl,
+  monetizeAffiliateUrl,
+} from "../src/lib/coupon-ranking";
+import { resolveDirectAffiliateUrl } from "../src/lib/outbound";
+import { GET as outRedirectHandler } from "../src/app/out/route";
+
+async function runTests() {
+  const verifiedUrl = TRIPCOM_DIRECT_HOTELS_URL;
+
+  // 1. Direct Trip.com recognizer checks
+  assert.equal(isApprovedDirectTripUrl(verifiedUrl), true, "Official Trip.com Hotels URL must be recognized");
+  assert.equal(
+    isApprovedDirectTripUrl(
+      `https://uk.trip.com/hotels?Allianceid=${TRIPCOM_APPROVED_ALLIANCE_ID}&SID=${TRIPCOM_APPROVED_SITE_ID}&trip_sub1=uk-hotels`
+    ),
+    true,
+    "Approved .trip.com subdomain with expected Allianceid & SID must be recognized"
+  );
+  assert.equal(
+    isApprovedDirectTripUrl(
+      `https://trip.com/hotels?Allianceid=${TRIPCOM_APPROVED_ALLIANCE_ID}&SID=${TRIPCOM_APPROVED_SITE_ID}`
+    ),
+    true,
+    "Apex trip.com host with expected Allianceid & SID must be recognized"
+  );
+
+  // Security / spoofing / HTTP / untagged negative tests
+  assert.equal(
+    isApprovedDirectTripUrl(
+      `http://www.trip.com/hotels?Allianceid=${TRIPCOM_APPROVED_ALLIANCE_ID}&SID=${TRIPCOM_APPROVED_SITE_ID}`
+    ),
+    false,
+    "Insecure http:// Trip.com URL must NOT pass direct check"
+  );
+  assert.equal(
+    isApprovedDirectTripUrl(
+      `https://trip.com.evil.com/hotels?Allianceid=${TRIPCOM_APPROVED_ALLIANCE_ID}&SID=${TRIPCOM_APPROVED_SITE_ID}`
+    ),
+    false,
+    "Spoofed subdomain trip.com.evil.com must NOT match"
+  );
+  assert.equal(
+    isApprovedDirectTripUrl(
+      `https://faketrip.com/hotels?Allianceid=${TRIPCOM_APPROVED_ALLIANCE_ID}&SID=${TRIPCOM_APPROVED_SITE_ID}`
+    ),
+    false,
+    "Lookalike domain faketrip.com must NOT match"
+  );
+  assert.equal(
+    isApprovedDirectTripUrl("https://www.trip.com/hotels?Allianceid=1027674&SID=2904979"),
+    false,
+    "Third-party / different Allianceid & SID must NOT match CouponHub's approved direct IDs"
+  );
+  assert.equal(
+    isApprovedDirectTripUrl("https://www.trip.com/hotels?locale=en-XX"),
+    false,
+    "Untagged Trip.com URL without Allianceid & SID must NOT match direct bypass"
+  );
+
+  // 2. monetizeAffiliateUrl preserves exact Trip.com direct URL & parameters
+  const directOut = monetizeAffiliateUrl(verifiedUrl, "subid_should_not_appear");
+  assert.equal(directOut, verifiedUrl, "monetizeAffiliateUrl must return exact Trip.com direct URL verbatim");
+  assert.ok(!directOut?.includes("linksredirect.com"), "Must NOT wrap approved Trip.com URL in Cuelinks");
+  assert.ok(!directOut?.includes("subid="), "Must NOT add generic subid parameter");
+  assert.ok(!directOut?.includes("subid1="), "Must NOT add generic subid1 parameter");
+  assert.ok(directOut?.includes("trip_sub1=couponhub-hotels"), "Must preserve trip_sub1");
+  assert.ok(directOut?.includes("trip_sub3=D22362699"), "Must preserve trip_sub3");
+
+  // 3. Client path: resolveDirectAffiliateUrl in src/lib/outbound.ts (both raw and /out?url=... forms)
+  const clientDirect = resolveDirectAffiliateUrl(verifiedUrl, "tripcom-direct-hotels");
+  assert.equal(clientDirect.url, verifiedUrl, "Client resolver must preserve verified Trip.com URL");
+  assert.equal(clientDirect.provider, "tripcom_direct", "Client resolver must classify provider as tripcom_direct");
+
+  const clientFromOut = resolveDirectAffiliateUrl(
+    `/out?url=${encodeURIComponent(verifiedUrl)}&storeId=tripcom&source=tripcom-direct-hotels`,
+    "tripcom-direct-hotels"
+  );
+  assert.equal(clientFromOut.url, verifiedUrl, "Client resolver unwrapping /out must preserve verified Trip.com URL");
+  assert.equal(clientFromOut.provider, "tripcom_direct");
+
+  // 4. Server /out redirect path: src/app/out/route.ts (without storeId so zero DB calls needed in unit test)
+  const req = new NextRequest(
+    `https://www.couponhub.store/out?url=${encodeURIComponent(verifiedUrl)}`
+  );
+  const res = await outRedirectHandler(req);
+  assert.equal(res.status, 302, "/out must respond with 302 redirect");
+  assert.equal(
+    res.headers.get("location"),
+    verifiedUrl,
+    "/out redirect Location header must preserve exact approved Trip.com URL without Cuelinks wrapping or subid"
+  );
+
+  // 5. Unrelated merchants & untagged Trip.com links keep existing Cuelinks behavior
+  const untaggedTrip = monetizeAffiliateUrl("https://www.trip.com/hotels?locale=en-XX", "unit_sub_1");
+  assert.ok(
+    untaggedTrip?.startsWith("https://linksredirect.com/?cid=302299"),
+    "Untagged Trip.com URL must still wrap in Cuelinks"
+  );
+  assert.ok(untaggedTrip?.includes("subid=unit_sub_1"), "Untagged Trip.com link keeps Cuelinks subid");
+
+  const myntraSeeded = monetizeAffiliateUrl("https://www.myntra.com/?subid1=ch-myntra", "unit_sub_2");
+  assert.ok(
+    myntraSeeded?.startsWith("https://linksredirect.com/?cid=302299"),
+    "Direct Myntra placeholder URL must still wrap in Cuelinks"
+  );
+  assert.ok(!myntraSeeded?.includes("ch-myntra"), "Placeholder subid1=ch-myntra must remain stripped");
+
+  const existingCuelinks =
+    "https://linksredirect.com/?cid=302299&source=api&url=https%3A%2F%2Fwww.trip.com%2Fcarhire%2F%3Fchannelid%3D14409";
+  const cuelinksOut = monetizeAffiliateUrl(existingCuelinks, "unit_sub_3");
+  assert.ok(cuelinksOut?.startsWith("https://linksredirect.com/?cid=302299"), "Cuelinks link must stay Cuelinks");
+  assert.ok(cuelinksOut?.includes("subid=unit_sub_3"), "Cuelinks link receives subid");
+
+  // 6. Provider classification separates Direct Trip.com from Cuelinks/CJ/Impact
+  assert.equal(detectAffiliateProvider(verifiedUrl), "tripcom_direct");
+  assert.equal(detectAffiliateProvider(existingCuelinks), "cuelinks");
+  assert.equal(detectAffiliateProvider("https://www.dpbolvw.net/click-123-456"), "cj");
+  assert.equal(detectAffiliateProvider("https://sjv.io/c/123/456/789"), "impact");
+
+  // 7. Neutral directory badge test (no fake % off claim)
+  assert.equal(formatDiscountBadge("OFFICIAL SITE", "directory", "Browse Trip.com Hotels"), "OFFICIAL SITE");
+
+  console.log("ALL_TRIPCOM_AFFILIATE_TESTS_PASSED");
+}
+
+runTests().catch((err) => {
+  console.error("TEST FAILED:", err);
+  process.exit(1);
+});

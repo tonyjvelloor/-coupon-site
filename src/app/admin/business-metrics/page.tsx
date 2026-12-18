@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import { formatCurrency, formatNumber } from "@/lib/utils";
+import { AFFILIATE_PROVIDER_LABELS, detectAffiliateProvider, type AffiliateProvider } from "@/lib/coupon-ranking";
 
 export default async function BusinessMetricsPage() {
   // 1. Funnel Metrics
@@ -36,6 +37,22 @@ export default async function BusinessMetricsPage() {
     take: 5,
     select: { id: true, name: true, totalClicks: true, totalConversions: true, revenueAttribution: true }
   });
+
+  // 4. Outbound clicks separated by Affiliate Network (Trip.com Direct vs Cuelinks vs CJ vs Impact)
+  const recentOutbound = await prisma.outboundEvent.findMany({
+    select: { affiliateUrl: true, redirectMode: true },
+    orderBy: { createdAt: "desc" },
+    take: 2000,
+  });
+
+  const providerCounts = new Map<AffiliateProvider, number>();
+  for (const ev of recentOutbound) {
+    const prov: AffiliateProvider = ev.redirectMode?.startsWith("tripcom_direct")
+      ? "tripcom_direct"
+      : detectAffiliateProvider(ev.affiliateUrl);
+    providerCounts.set(prov, (providerCounts.get(prov) || 0) + 1);
+  }
+  const providerRows = Array.from(providerCounts.entries()).sort((a, b) => b[1] - a[1]);
 
   // Calculate global RPIP (Revenue Per Indexed Page)
   // For now, approximate "indexed pages" as stores + collections + published offers
@@ -132,6 +149,41 @@ export default async function BusinessMetricsPage() {
               ))
             )}
           </div>
+        </div>
+      </div>
+
+      {/* Affiliate Network Click Attribution Breakdown */}
+      <div className="bg-white rounded-xl border shadow-sm border-slate-200 overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-100 bg-slate-50 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h3 className="font-semibold text-slate-800">Outbound Clicks by Affiliate Program</h3>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Direct Trip.com clicks (Allianceid=11770361, SID=338745639) are tracked separately from Cuelinks &amp; CJ.
+              Reconcile eligible Trip.com bookings &amp; commissions directly in Trip.com&apos;s Affiliate Partner portal.
+            </p>
+          </div>
+          <span className="text-xs font-semibold text-slate-500 shrink-0">
+            Last {formatNumber(recentOutbound.length)} outbound events
+          </span>
+        </div>
+        <div className="divide-y divide-slate-100">
+          {providerRows.length === 0 ? (
+            <div className="p-6 text-center text-slate-500">No outbound clicks recorded yet.</div>
+          ) : (
+            providerRows.map(([prov, count]) => (
+              <div key={prov} className="p-4 px-6 flex justify-between items-center">
+                <div className="flex items-center gap-2">
+                  <span className="font-medium text-slate-900">{AFFILIATE_PROVIDER_LABELS[prov]}</span>
+                  {prov === "tripcom_direct" && (
+                    <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
+                      Direct Partner Portal Reporting
+                    </span>
+                  )}
+                </div>
+                <span className="font-bold text-slate-900 tabular-nums">{formatNumber(count)} clicks</span>
+              </div>
+            ))
+          )}
         </div>
       </div>
     </div>

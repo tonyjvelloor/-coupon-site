@@ -36,6 +36,7 @@ interface PremiumOfferCardProps {
     badgeLabel?: string;
     highlight?: boolean;
     source?: string;
+    dealCtaLabel?: string;
 }
 
 /** Masks the second half of a code: "FIRST10" -> "FIRS•••" */
@@ -51,6 +52,7 @@ export function PremiumOfferCard({
     badgeLabel,
     highlight = false,
     source = "coupon-card",
+    dealCtaLabel = "Activate Deal",
 }: PremiumOfferCardProps) {
     const [revealed, setRevealed] = useState(false);
     const [copied, setCopied] = useState(false);
@@ -271,7 +273,7 @@ export function PremiumOfferCard({
                             </>
                         ) : (
                             <>
-                                Activate Deal <ExternalLink className="w-4 h-4" />
+                                {dealCtaLabel} <ExternalLink className="w-4 h-4" />
                             </>
                         )}
                     </button>

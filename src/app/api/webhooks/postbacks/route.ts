@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { logger } from '@/lib/logger';
+import { isApprovedDirectTripUrl } from '@/lib/coupon-ranking';
 
 /**
  * Universal webhook endpoint for Affiliate Server-to-Server (S2S) Postbacks.
@@ -61,6 +62,11 @@ export async function GET(request: Request) {
       });
       
       if (outbound && outbound.merchantId) {
+        // Direct Trip.com program reconciles bookings & commissions exclusively in Trip.com's Affiliate Partner portal.
+        if (outbound.affiliateUrl && isApprovedDirectTripUrl(outbound.affiliateUrl)) {
+          log.warn({ clickId, transactionId }, 'Ignored webhook attribution for direct Trip.com click; verify via Trip.com reporting');
+          return NextResponse.json({ success: true, id: postback.id, ignoredDirectTripcom: true });
+        }
         const storeId = outbound.merchantId;
         
         // Increment the store's revenue & conversion count

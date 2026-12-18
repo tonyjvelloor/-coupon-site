@@ -1,11 +1,12 @@
 import { NextResponse, after } from "next/server";
 import { prisma } from "@/lib/db";
 import { logger } from "@/lib/logger";
+import { detectAffiliateProvider } from "@/lib/coupon-ranking";
 
 export async function POST(req: Request) {
     try {
         const body = await req.json();
-        const { type, id, experiment_id, variant, couponId, storeId, subid, affiliateUrl, source } = body || {};
+        const { type, id, experiment_id, variant, couponId, storeId, subid, affiliateUrl, source, provider } = body || {};
 
         if (!id && type !== "outbound") {
             return NextResponse.json({ error: "ID is required" }, { status: 400 });
@@ -50,6 +51,14 @@ export async function POST(req: Request) {
                         );
                     }
                     if (targetStoreId && subid && affiliateUrl) {
+                        const detectedProvider = provider || detectAffiliateProvider(String(affiliateUrl));
+                        const rawSource = String(source || "DIRECT");
+                        const redirectMode =
+                            detectedProvider === "tripcom_direct"
+                                ? rawSource.startsWith("tripcom_direct")
+                                    ? rawSource
+                                    : `tripcom_direct:${rawSource}`
+                                : rawSource;
                         ops.push(
                             prisma.outboundEvent
                                 .create({
@@ -57,7 +66,7 @@ export async function POST(req: Request) {
                                         subid: String(subid),
                                         merchantId: targetStoreId,
                                         couponId: targetCouponId,
-                                        redirectMode: String(source || "DIRECT"),
+                                        redirectMode,
                                         affiliateUrl: String(affiliateUrl),
                                         status: "SUCCESS",
                                     },

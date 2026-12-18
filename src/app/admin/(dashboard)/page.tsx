@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/db";
 import Link from "next/link";
+import { AFFILIATE_PROVIDER_LABELS, detectAffiliateProvider, type AffiliateProvider } from "@/lib/coupon-ranking";
 import {
     ShieldAlert, AlertTriangle, CheckCircle, Activity,
     Store, Tag, TrendingUp, Package, ArrowRight,
@@ -20,6 +21,7 @@ async function getDashboardData() {
         recentCoupons,
         totalClicks,
         connectorBreakdown,
+        outboundEventsSample,
     ] = await Promise.all([
         // Active live coupons
         prisma.coupon.count({
@@ -59,7 +61,22 @@ async function getDashboardData() {
             where: { deletedAt: null },
             _count: { id: true }
         }),
+        // Outbound clicks for network attribution breakdown
+        prisma.outboundEvent.findMany({
+            select: { affiliateUrl: true, redirectMode: true },
+            orderBy: { createdAt: "desc" },
+            take: 1000,
+        }),
     ]);
+
+    const outboundNetworkCounts = new Map<AffiliateProvider, number>();
+    for (const ev of outboundEventsSample) {
+        const prov: AffiliateProvider = ev.redirectMode?.startsWith("tripcom_direct")
+            ? "tripcom_direct"
+            : detectAffiliateProvider(ev.affiliateUrl);
+        outboundNetworkCounts.set(prov, (outboundNetworkCounts.get(prov) || 0) + 1);
+    }
+    const outboundByNetwork = Array.from(outboundNetworkCounts.entries()).sort((a, b) => b[1] - a[1]);
 
     // Coverage score: % of stores that have at least 1 offer
     const coverageScore = totalStores > 0 ? Math.round((storesWithOffers / totalStores) * 100) : 0;
@@ -142,6 +159,7 @@ async function getDashboardData() {
         recentCoupons,
         totalClicks,
         connectorBreakdown,
+        outboundByNetwork,
         coverageScore,
         critical,
         high,
@@ -287,7 +305,7 @@ export default async function AdminDashboard() {
                         <div className="space-y-2">
                             {d.connectorBreakdown.map((src: { connector: string | null; _count: { id: number } }) => (
                                 <div key={src.connector || "unknown"} className="flex items-center justify-between">
-                                    <span className="text-sm text-gray-600 capitalize">{src.connector || "Unknown"}</span>
+                                    <span className="text-sm text-gray-600">{src.connector || "Unknown"}</span>
                                     <div className="flex items-center gap-3">
                                         <div className="w-24 bg-gray-100 rounded-full h-2">
                                             <div
@@ -299,6 +317,26 @@ export default async function AdminDashboard() {
                                     </div>
                                 </div>
                             ))}
+                        </div>
+                    </div>
+
+                    {/* Outbound clicks by affiliate network */}
+                    <div className="bg-white rounded-xl border border-gray-200 p-5 shadow-sm">
+                        <p className="text-sm font-semibold text-gray-700 mb-1">Outbound Clicks by Program</p>
+                        <p className="text-[11px] text-gray-400 mb-3">
+                            Trip.com Direct clicks reconcile conversions in Trip.com&apos;s partner portal.
+                        </p>
+                        <div className="space-y-2">
+                            {d.outboundByNetwork.length === 0 ? (
+                                <p className="text-xs text-gray-400">No outbound clicks tracked yet.</p>
+                            ) : (
+                                d.outboundByNetwork.map(([prov, count]: [AffiliateProvider, number]) => (
+                                    <div key={prov} className="flex items-center justify-between text-sm">
+                                        <span className="text-gray-600 truncate pr-2">{AFFILIATE_PROVIDER_LABELS[prov]}</span>
+                                        <span className="font-bold text-gray-900 tabular-nums shrink-0">{count.toLocaleString()}</span>
+                                    </div>
+                                ))
+                            )}
                         </div>
                     </div>
 
