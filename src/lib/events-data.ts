@@ -117,6 +117,22 @@ export const FALLBACK_SALE_EVENTS: SaleEventData[] = [
             slug: "myntra",
             logo: "/images/stores/myntra.png"
         }
+    },
+    {
+        id: "event-tripcom-year-end-2026",
+        slug: "trip-com-year-end-travel-sale-2026",
+        title: "Trip.com Year-End Travel Sale 2026",
+        subtitle: "Global Hotels, Flights, Car Rentals & Airport Transfers",
+        description: "Compare verified Trip.com hotel promo codes, international flight offers, UK/Asia rail deals, fixed-fare airport transfers, and 8% off car rentals (code TRIPCAR8) on CouponHub.",
+        seoTitle: "Trip.com Year-End Travel Sale 2026: Hotels & Flights | CouponHub",
+        date: new Date("2026-12-20T00:00:00.000Z"),
+        icon: "flight",
+        isActive: true,
+        store: {
+            name: "Trip.com",
+            slug: "tripcom",
+            logo: "/images/stores/tripcom.png"
+        }
     }
 ];
 

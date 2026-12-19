@@ -108,3 +108,93 @@ export const BANGKOK_FOLLOW_ONS = [
         placementTag: "bangkok-followup-attraction-tickets",
     },
 ];
+
+export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
+    {
+        id: "roplex-downtown-dubai",
+        name: "Rove Downtown Dubai",
+        btsStation: "Burj Khalifa / Dubai Mall Metro (10-min walk)",
+        area: "Downtown Dubai",
+        bestFor: "First-time visitors wanting Burj Khalifa views without luxury resort rates",
+        whyPick:
+            "Consistent mid-range pricing within walking distance of Dubai Mall and Burj Khalifa Metro station, plus shuttle drops to Kite Beach.",
+        tradeOff:
+            "Compact boutique rooms (about 26 sqm) fill up fast during December–March peak winter weeks.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "dubai-shortlist-rove-downtown",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "novotel-bur-dubai",
+        name: "Novotel Bur Dubai",
+        btsStation: "Dubai Healthcare City Metro (5-min walk)",
+        area: "Bur Dubai / Oud Metha",
+        bestFor: "Families prioritizing Green Line Metro access & Indian dining nearby",
+        whyPick:
+            "Larger family rooms near Oud Metha / Karama Indian vegetarian restaurants and a quick 15-minute ride from DXB Airport.",
+        tradeOff:
+            "Located east of Downtown, so Marina and Palm Jumeirah attractions require ~35–40 minutes by Metro.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "dubai-shortlist-novotel-burdubai",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "holiday-inn-express-internet-city",
+        name: "Holiday Inn Express Dubai Internet City",
+        btsStation: "Dubai Internet City Metro (6-min walk)",
+        area: "Barsha Heights / Internet City",
+        bestFor: "Budget-smart couples & Mall of the Emirates access",
+        whyPick:
+            "Usually includes complimentary breakfast and sits directly along Red Line Metro between Mall of the Emirates and Dubai Marina.",
+        tradeOff:
+            "Business-park surroundings with less evening street-level bustle than Marina Walk or Downtown Boulevard.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "dubai-shortlist-hiex-dic",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "millennium-place-marina",
+        name: "Millennium Place Marina",
+        btsStation: "DMCC Metro Interchange (2-min walk)",
+        area: "Dubai Marina",
+        bestFor: "Evening promenade walks, dhow cruises & JBR beach access",
+        whyPick:
+            "Steps from DMCC Metro (Red Line + Tram connection to JBR and Palm Monorail gateway) with clean modern rooms.",
+        tradeOff:
+            "Longer 35-minute airport ride from DXB compared with Bur Dubai or Deira stays.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "dubai-shortlist-millennium-marina",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "al-seef-heritage-deira",
+        name: "Canopy by Hilton Dubai Al Seef",
+        btsStation: "BurJuman Metro Interchange (12-min walk / Red + Green)",
+        area: "Al Seef / Dubai Creek",
+        bestFor: "Scenic Creek views near the Red + Green Metro hub",
+        whyPick:
+            "Sits on the Al Seef waterfront promenade near BurJuman dual-line interchange and old Gold/Spice Souk abra crossings.",
+        tradeOff:
+            "Short walk or taxi needed to reach BurJuman Metro during hot afternoon hours.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "dubai-shortlist-canopy-alseef",
+        ctaLabel: "Check prices for your dates",
+    },
+];
+
+export const DUBAI_FOLLOW_ONS = [
+    {
+        title: "Landing late at Dubai International (DXB Terminals 1, 2 or 3)?",
+        summary: "Dubai Metro pauses overnight—lock a fixed-fare private sedan or family MPV pickup before flying in from India.",
+        ctaLabel: "Book an airport transfer",
+        url: TRIPCOM_DIRECT_LINKS.airport_transfers,
+        placementTag: "dubai-followup-airport-transfer",
+    },
+    {
+        title: "Booking Burj Khalifa, Museum of the Future & Desert Safari?",
+        summary: "Check timed-entry availability and multi-attraction bundle rates once your Metro-adjacent hotel dates are locked.",
+        ctaLabel: "Compare attraction tickets",
+        url: TRIPCOM_DIRECT_LINKS.attractions_and_tours,
+        placementTag: "dubai-followup-attraction-tickets",
+    },
+];

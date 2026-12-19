@@ -51,9 +51,10 @@ export const INDIAN_SHOPPING_CARDS: IndianShoppingCard[] = [
       { name: "Flipkart", slug: "flipkart" },
       { name: "Myntra", slug: "myntra" },
       { name: "AJIO", slug: "ajio" },
+      { name: "Trip.com", slug: "tripcom" },
     ],
     pros: [
-      "5% cashback on online spends across Amazon, Flipkart, Myntra, AJIO, Nykaa, and D2C brands",
+      "5% cashback on online spends across Amazon, Flipkart, Myntra, AJIO, Nykaa, D2C brands & INR travel bookings (use zero-FX cards when billed in foreign currency on Trip.com)",
       "Auto-credited directly to statement within 2 days of bill generation (up to ₹5,000/month)",
       "Beats capped 10% sale discounts on carts above ₹35,000",
     ],

@@ -61,6 +61,8 @@ export function isGlobalBlogSlug(slug: string): boolean {
   return (
     s.includes("trip-com") ||
     s.includes("bangkok") ||
+    s.includes("dubai") ||
+    s.includes("singapore") ||
     s.includes("international") ||
     s.includes("global") ||
     s.includes("klook") ||

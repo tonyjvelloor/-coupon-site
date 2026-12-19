@@ -97,6 +97,18 @@ export const CURATED_COMPARE_PAIRS: CuratedComparePair[] = [
         summary: "Compare Trip.com multi-currency hotel deals and Trip Coins rewards against MakeMyTrip domestic Indian hotel bank-card instant discounts.",
     },
     {
+        slug: "tripcom-vs-air-india",
+        title: "Trip.com vs Air India",
+        category: "International Flights & Packages",
+        summary: "Compare Trip.com multi-carrier international flights, airport transfers, and hotel bundles against booking direct Air India fares and bank offers.",
+    },
+    {
+        slug: "tripcom-vs-air-india-express",
+        title: "Trip.com vs Air India Express",
+        category: "Budget International Travel",
+        summary: "Compare Trip.com Middle East & Southeast Asia hotel + flight packages against Air India Express low-cost routes and BOB/Mastercard bank codes.",
+    },
+    {
         slug: "appsumo-vs-hostinger",
         title: "AppSumo vs Hostinger",
         category: "SaaS & Web Hosting",

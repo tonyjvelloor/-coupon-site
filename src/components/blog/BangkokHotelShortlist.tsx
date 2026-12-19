@@ -3,24 +3,67 @@
 import React from "react";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, ExternalLink, MapPin, ShieldAlert, TrainFront } from "lucide-react";
-import { BANGKOK_BTS_HOTELS, BANGKOK_FOLLOW_ONS, TRIPCOM_STORE_ID } from "@/lib/travel-shortlists";
+import {
+    BANGKOK_BTS_HOTELS,
+    BANGKOK_FOLLOW_ONS,
+    DUBAI_FOLLOW_ONS,
+    DUBAI_METRO_HOTELS,
+    ShortlistHotel,
+    TRIPCOM_STORE_ID,
+} from "@/lib/travel-shortlists";
 import { openInstantAffiliateLink } from "@/lib/outbound";
 import { TripcomBangkokBanner } from "@/components/affiliate/TripcomBangkokBanner";
 
-export function BangkokHotelShortlist() {
+export interface TravelShortlistConfig {
+    headingId: string;
+    badge: string;
+    heading: string;
+    cityLabel: string;
+    hotels: ShortlistHotel[];
+    followOnEyebrow: string;
+    followOnHeading: string;
+    followOns: typeof BANGKOK_FOLLOW_ONS;
+    showBangkokBanner?: boolean;
+}
+
+const BANGKOK_CONFIG: TravelShortlistConfig = {
+    headingId: "bangkok-bts-shortlist-heading",
+    badge: "BTS Skytrain Decision Shortlist",
+    heading: "Compare All 5 BTS-Connected Bangkok Hotels",
+    cityLabel: "Bangkok",
+    hotels: BANGKOK_BTS_HOTELS,
+    followOnEyebrow: "Next Booking Step for Bangkok Arrivals",
+    followOnHeading: "Locked your BTS hotel? Cover the airport ride or family tickets next",
+    followOns: BANGKOK_FOLLOW_ONS,
+    showBangkokBanner: true,
+};
+
+const DUBAI_CONFIG: TravelShortlistConfig = {
+    headingId: "dubai-metro-shortlist-heading",
+    badge: "Dubai Metro Decision Shortlist",
+    heading: "Compare All 5 Metro-Connected Dubai Hotels",
+    cityLabel: "Dubai",
+    hotels: DUBAI_METRO_HOTELS,
+    followOnEyebrow: "Next Booking Step for Dubai Arrivals",
+    followOnHeading: "Locked your Metro hotel? Cover DXB airport pickup or attraction passes next",
+    followOns: DUBAI_FOLLOW_ONS,
+    showBangkokBanner: false,
+};
+
+export function TravelHotelShortlist({ config }: { config: TravelShortlistConfig }) {
     return (
-        <section aria-labelledby="bangkok-bts-shortlist-heading" className="my-8 space-y-6 not-prose">
+        <section aria-labelledby={config.headingId} className="my-8 space-y-6 not-prose">
             <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-slate-50 to-indigo-50/40 dark:from-slate-900 dark:to-indigo-950/20 p-5 sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-indigo dark:text-indigo-300">
-                        <TrainFront className="w-4 h-4" /> BTS Skytrain Decision Shortlist
+                        <TrainFront className="w-4 h-4" /> {config.badge}
                     </span>
                     <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
                         1 pick reason · 1 trade-off · Direct date check
                     </span>
                 </div>
-                <h2 id="bangkok-bts-shortlist-heading" className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">
-                    Compare All 5 BTS-Connected Bangkok Hotels
+                <h2 id={config.headingId} className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">
+                    {config.heading}
                 </h2>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
                     Each button opens Trip.com Hotels so you can check live rates for your exact dates.{" "}
@@ -31,7 +74,7 @@ export function BangkokHotelShortlist() {
             </div>
 
             <div className="space-y-4">
-                {BANGKOK_BTS_HOTELS.map((hotel, idx) => (
+                {config.hotels.map((hotel, idx) => (
                     <article
                         key={hotel.id}
                         className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4"
@@ -96,19 +139,19 @@ export function BangkokHotelShortlist() {
                 ))}
             </div>
 
-            {/* Official Trip.com Dynamic Banner (DB22363273) */}
-            <TripcomBangkokBanner />
+            {/* Official Trip.com Dynamic Banner (DB22363273) — Bangkok only */}
+            {config.showBangkokBanner && <TripcomBangkokBanner />}
 
             {/* Tied Follow-On Decision (#4) */}
             <div className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 text-white p-5 sm:p-6">
                 <div className="text-xs font-bold uppercase tracking-wider text-emerald-300 mb-1">
-                    Next Booking Step for Bangkok Arrivals
+                    {config.followOnEyebrow}
                 </div>
                 <h3 className="text-lg font-extrabold text-white mb-4">
-                    Locked your BTS hotel? Cover the airport ride or family tickets next
+                    {config.followOnHeading}
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    {BANGKOK_FOLLOW_ONS.map((item) => (
+                    {config.followOns.map((item) => (
                         <div key={item.placementTag} className="rounded-xl bg-slate-800/90 border border-slate-700 p-4 flex flex-col justify-between gap-3">
                             <div>
                                 <div className="font-bold text-sm text-white mb-1">{item.title}</div>
@@ -137,4 +180,12 @@ export function BangkokHotelShortlist() {
             </div>
         </section>
     );
+}
+
+export function BangkokHotelShortlist() {
+    return <TravelHotelShortlist config={BANGKOK_CONFIG} />;
+}
+
+export function DubaiHotelShortlist() {
+    return <TravelHotelShortlist config={DUBAI_CONFIG} />;
 }
