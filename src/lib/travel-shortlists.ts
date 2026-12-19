@@ -30,7 +30,8 @@ export const BANGKOK_BTS_HOTELS: ShortlistHotel[] = [
             "Direct indoor skybridge connection into Terminal 21 mall (home to Pier 21 budget food court) and both BTS Skytrain + MRT Blue Line platforms.",
         tradeOff:
             "Pricier nightly rate than side-soi boutique stays, and the shared mall elevator lobby gets busy in the evenings.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/bangkok-hotel-detail-701868/grande-centre-point-hotel-terminal21/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bkk-terminal21&trip_sub3=D22377021",
         placementTag: "bangkok-shortlist-gcp-terminal21",
         ctaLabel: "Check prices for your dates",
     },
@@ -44,7 +45,8 @@ export const BANGKOK_BTS_HOTELS: ShortlistHotel[] = [
             "Sits directly inside Siam Square steps from Siam BTS interchange (the only station connecting both BTS lines), Siam Paragon, and MBK Center.",
         tradeOff:
             "Rooms follow a compact business-hotel footprint, and street noise around Siam Square runs lively late on weekends.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/bangkok-hotel-detail-1497031/novotel-bangkok-on-siam-square/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bkk-novotel-siam&trip_sub3=D22377035",
         placementTag: "bangkok-shortlist-novotel-siam",
         ctaLabel: "Check prices for your dates",
     },
@@ -58,7 +60,8 @@ export const BANGKOK_BTS_HOTELS: ShortlistHotel[] = [
             "Directly opposite CentralwOrld and the Erawan Shrine with kid-friendly twin/connecting rooms and predictable InterContinental group service.",
         tradeOff:
             "Served only by the BTS Sukhumvit Line at Chit Lom (a short skywalk west to Siam is required for Silom Line transfers).",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/bangkok-hotel-detail-1306382/holiday-inn-bangkok-by-ihg/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bkk-holiday-inn&trip_sub3=D22377035",
         placementTag: "bangkok-shortlist-holidayinn-chidlom",
         ctaLabel: "Check prices for your dates",
     },
@@ -72,7 +75,8 @@ export const BANGKOK_BTS_HOTELS: ShortlistHotel[] = [
             "Modern Japanese hospitality directly beside Asok BTS exit, giving dual BTS/MRT access in a quieter building than mall-attached towers.",
         tradeOff:
             "Standard rooms are noticeably tighter for large multi-bag family luggage compared with older Sukhumvit hotels.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/bangkok-hotel-detail-56161658/solaria-nishitetsu-hotel-bangkok/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bkk-solaria&trip_sub3=D22377035",
         placementTag: "bangkok-shortlist-solaria-asok",
         ctaLabel: "Check prices for your dates",
     },
@@ -86,7 +90,8 @@ export const BANGKOK_BTS_HOTELS: ShortlistHotel[] = [
             "Steps from Phrom Phong BTS, EmQuartier/Emporium malls, and Benjakitti Park, featuring a 32nd-floor rooftop pool and calmer neighbourhood streets.",
         tradeOff:
             "Two stops east of Asok and less nightlife-heavy right outside the door—requires quick BTS hops back toward Siam.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/bangkok-hotel-detail-4661916/compass-skyview-hotel-bangkok/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-bkk-skyview&trip_sub3=D22377035",
         placementTag: "bangkok-shortlist-skyview-phromphong",
         ctaLabel: "Check prices for your dates",
     },
@@ -120,7 +125,8 @@ export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
             "Consistent mid-range pricing within walking distance of Dubai Mall and Burj Khalifa Metro station, plus shuttle drops to Kite Beach.",
         tradeOff:
             "Compact boutique rooms (about 26 sqm) fill up fast during December–March peak winter weeks.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/dubai-hotel-detail-4978346/rove-downtown-dubai/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-dxb-rove&trip_sub3=D22377035",
         placementTag: "dubai-shortlist-rove-downtown",
         ctaLabel: "Check prices for your dates",
     },
@@ -134,7 +140,8 @@ export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
             "Larger family rooms near Oud Metha / Karama Indian vegetarian restaurants and a quick 15-minute ride from DXB Airport.",
         tradeOff:
             "Located east of Downtown, so Marina and Palm Jumeirah attractions require ~35–40 minutes by Metro.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/dubai-hotel-detail-41630913/novotel-bur-dubai/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-dxb-novotel-bur&trip_sub3=D22377035",
         placementTag: "dubai-shortlist-novotel-burdubai",
         ctaLabel: "Check prices for your dates",
     },
@@ -148,7 +155,8 @@ export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
             "Usually includes complimentary breakfast and sits directly along Red Line Metro between Mall of the Emirates and Dubai Marina.",
         tradeOff:
             "Business-park surroundings with less evening street-level bustle than Marina Walk or Downtown Boulevard.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/dubai-hotel-detail-2196241/holiday-inn-express-dubai-internet-city-by-ihg/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-dxb-hiex-dic&trip_sub3=D22377035",
         placementTag: "dubai-shortlist-hiex-dic",
         ctaLabel: "Check prices for your dates",
     },
@@ -162,7 +170,8 @@ export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
             "Steps from DMCC Metro (Red Line + Tram connection to JBR and Palm Monorail gateway) with clean modern rooms.",
         tradeOff:
             "Longer 35-minute airport ride from DXB compared with Bur Dubai or Deira stays.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/dubai-hotel-detail-37499010/millennium-place-marina/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-dxb-millennium&trip_sub3=D22377056",
         placementTag: "dubai-shortlist-millennium-marina",
         ctaLabel: "Check prices for your dates",
     },
@@ -176,7 +185,8 @@ export const DUBAI_METRO_HOTELS: ShortlistHotel[] = [
             "Sits on the Al Seef waterfront promenade near BurJuman dual-line interchange and old Gold/Spice Souk abra crossings.",
         tradeOff:
             "Short walk or taxi needed to reach BurJuman Metro during hot afternoon hours.",
-        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        bookingUrl:
+            "https://www.trip.com/hotels/dubai-hotel-detail-15942198/zabeel-house-al-seef-by-jumeirah/?Allianceid=11770361&SID=338745639&trip_sub1=couponhub-dxb-canopy&trip_sub3=D22377056",
         placementTag: "dubai-shortlist-canopy-alseef",
         ctaLabel: "Check prices for your dates",
     },

@@ -11,6 +11,7 @@ import {
   monetizeAffiliateUrl,
 } from "../src/lib/coupon-ranking";
 import { resolveDirectAffiliateUrl } from "../src/lib/outbound";
+import { BANGKOK_BTS_HOTELS, DUBAI_METRO_HOTELS } from "../src/lib/travel-shortlists";
 import { GET as outRedirectHandler } from "../src/app/out/route";
 
 async function runTests() {
@@ -93,6 +94,24 @@ async function runTests() {
     const redirectRes = await outRedirectHandler(redirectReq);
     assert.equal(redirectRes.status, 302);
     assert.equal(redirectRes.headers.get("location"), link, `/out redirect must preserve '${key}' verbatim`);
+  }
+
+  // 2b. All 10 property-specific Bangkok & Dubai hotel bookingUrls must pass verbatim without Cuelinks wrapping
+  const allShortlistHotels = [...BANGKOK_BTS_HOTELS, ...DUBAI_METRO_HOTELS];
+  assert.equal(allShortlistHotels.length, 10, "Expected 10 property shortlist entries");
+  for (const hotel of allShortlistHotels) {
+    assert.ok(hotel.bookingUrl.includes("-hotel-detail-"), `Expected property detail URL for '${hotel.id}'`);
+    assert.equal(isApprovedDirectTripUrl(hotel.bookingUrl), true, `Approved property URL for '${hotel.id}' must match`);
+    assert.equal(monetizeAffiliateUrl(hotel.bookingUrl, "subid_ignored"), hotel.bookingUrl);
+    const clientResolved = resolveDirectAffiliateUrl(hotel.bookingUrl, hotel.placementTag);
+    assert.equal(clientResolved.url, hotel.bookingUrl);
+    assert.equal(clientResolved.provider, "tripcom_direct");
+    const redirectReq = new NextRequest(
+      `https://www.couponhub.store/out?url=${encodeURIComponent(hotel.bookingUrl)}&source=${encodeURIComponent(hotel.placementTag)}`
+    );
+    const redirectRes = await outRedirectHandler(redirectReq);
+    assert.equal(redirectRes.status, 302);
+    assert.equal(redirectRes.headers.get("location"), hotel.bookingUrl);
   }
 
   const directOut = monetizeAffiliateUrl(verifiedUrl, "subid_should_not_appear");
