@@ -109,6 +109,24 @@ export const CURATED_COMPARE_PAIRS: CuratedComparePair[] = [
         summary: "Compare Trip.com Middle East & Southeast Asia hotel + flight packages against Air India Express low-cost routes and BOB/Mastercard bank codes.",
     },
     {
+        slug: "tripcom-vs-booking-com",
+        title: "Trip.com vs Booking.com",
+        category: "Global Hotels & Free Cancellation",
+        summary: "Compare Trip.com multi-currency hotel rates, airport transfers, and Trip Coins rewards against Booking.com Genius tiers and European stays.",
+    },
+    {
+        slug: "tripcom-vs-agoda",
+        title: "Trip.com vs Agoda",
+        category: "Southeast Asia & Global Hotels",
+        summary: "Compare Trip.com bundled hotels, flights, and promo codes (TRIPCAR8, WEEPDHSHUF) against Agoda mobile/app rates in Bangkok, Dubai, and Singapore.",
+    },
+    {
+        slug: "tripcom-vs-skyscanner",
+        title: "Trip.com vs Skyscanner",
+        category: "International Flight Booking",
+        summary: "Compare direct one-step flight + transfer checkout and loyalty credits on Trip.com vs Skyscanner's metasearch fare comparison across airlines.",
+    },
+    {
         slug: "appsumo-vs-hostinger",
         title: "AppSumo vs Hostinger",
         category: "SaaS & Web Hosting",

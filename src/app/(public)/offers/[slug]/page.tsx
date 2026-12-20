@@ -11,7 +11,7 @@ import InternalLinks from "@/components/ui/InternalLinks";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { getFallbackCollectionBySlug } from "@/lib/fallback-catalog";
 
-export const revalidate = 21600; // 6h ISR to minimize Neon Free compute wakeups
+export const revalidate = 43200; // 12h ISR to minimize Neon Free compute wakeups
 
 interface PageProps {
     params: Promise<{ slug: string }>;

@@ -38,6 +38,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     store1 = getFallbackCompareStore(slug1);
     store2 = getFallbackCompareStore(slug2);
   }
+  store1 = store1 ?? getFallbackCompareStore(slug1);
+  store2 = store2 ?? getFallbackCompareStore(slug2);
 
   if (!store1 || !store2) return { title: "Compare Brands & Coupons", robots: { index: false, follow: true } };
 
@@ -134,6 +136,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
     store1 = getFallbackCompareStore(slug1);
     store2 = getFallbackCompareStore(slug2);
   }
+  store1 = store1 ?? getFallbackCompareStore(slug1);
+  store2 = store2 ?? getFallbackCompareStore(slug2);
 
   if (!store1 || !store2) {
     notFound();
@@ -197,8 +201,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             <span className="flex items-center gap-1"><Shield className="h-4 w-4" /> {store1Score}% Trust Score</span>
             <span className="flex items-center gap-1"><TrendingUp className="h-4 w-4" /> {store1.offerCount} Offers</span>
           </div>
-          <Link href={`/stores/${store1.slug}`}>
-            <Button variant="outline" className="w-full">View Store Profile</Button>
+          <Link href={store1.isEditorialBenchmark ? "/offers/flight-coupons" : `/stores/${store1.slug}`}>
+            <Button variant="outline" className="w-full">{store1.isEditorialBenchmark ? "View Flight & Travel Deals" : "View Store Profile"}</Button>
           </Link>
         </div>
 
@@ -217,8 +221,8 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
             <span className="flex items-center gap-1"><Shield className="h-4 w-4" /> {store2Score}% Trust Score</span>
             <span className="flex items-center gap-1"><TrendingUp className="h-4 w-4" /> {store2.offerCount} Offers</span>
           </div>
-          <Link href={`/stores/${store2.slug}`}>
-            <Button variant="outline" className="w-full">View Store Profile</Button>
+          <Link href={store2.isEditorialBenchmark ? "/offers/flight-coupons" : `/stores/${store2.slug}`}>
+            <Button variant="outline" className="w-full">{store2.isEditorialBenchmark ? "View Flight & Travel Deals" : "View Store Profile"}</Button>
           </Link>
         </div>
       </div>
@@ -367,6 +371,14 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                   <Button variant="outline">Check prices for your dates</Button>
                 </a>
               </>
+            ) : slug === "tripcom-vs-skyscanner" ? (
+              <a
+                href={`/out?url=${encodeURIComponent(TRIPCOM_DIRECT_LINKS.flights)}&storeId=${encodeURIComponent(tripStore.id)}&source=${encodeURIComponent(`compare-${slug}-flights`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">Compare flight prices on Trip.com</Button>
+              </a>
             ) : (
               <a
                 href={`/out?url=${encodeURIComponent(TRIPCOM_DIRECT_LINKS.hotels)}&storeId=${encodeURIComponent(tripStore.id)}&source=${encodeURIComponent(`compare-${slug}-hotel-dates`)}`}
@@ -377,11 +389,11 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
               </a>
             );
           })()}
-          <Link href={`/stores/${store1.slug}`}>
-            <Button variant={slug1 === "tripcom" || slug2 === "tripcom" ? "outline" : "default"}>Browse {store1.name} Coupons</Button>
+          <Link href={store1.isEditorialBenchmark ? "/offers/flight-coupons" : `/stores/${store1.slug}`}>
+            <Button variant={slug1 === "tripcom" || slug2 === "tripcom" ? "outline" : "default"}>{store1.isEditorialBenchmark ? "Verified Travel Deals" : `Browse ${store1.name} Coupons`}</Button>
           </Link>
-          <Link href={`/stores/${store2.slug}`}>
-            <Button variant="outline">Browse {store2.name} Coupons</Button>
+          <Link href={store2.isEditorialBenchmark ? "/offers/flight-coupons" : `/stores/${store2.slug}`}>
+            <Button variant="outline">{store2.isEditorialBenchmark ? "Compare Travel Hubs" : `Browse ${store2.name} Coupons`}</Button>
           </Link>
           <Link href="/compare">
             <Button variant="outline">All Store Comparisons</Button>

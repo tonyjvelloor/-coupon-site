@@ -734,4 +734,76 @@ export const SEASONAL_TRAVEL_SAAS_POSTS: BlogPostData[] = [
 <h3>When should I book Dubai Metro hotels on Trip.com?</h3>
 <p>December through March is peak winter season in Dubai—lock free-cancellation rates early on <a href="/out?url=https%3A%2F%2Fwww.trip.com%2Fhotels%3FAllianceid%3D11770361%26SID%3D338745639%26trip_sub1%3Dcouponhub-hotels%26trip_sub3%3DD22362699&storeId=77b74c5a-6b4b-49ad-8dcd-7ede07908e07&source=dubai-guide-faq-hotels" target="_blank" rel="noopener noreferrer">Trip.com Hotels</a> and keep an eye on refundable rate drops before check-in.</p>`,
     },
+    {
+        id: "post-singapore-mrt-hotels-indian-travellers-2026",
+        slug: "5-singapore-hotels-near-mrt-for-indian-travellers",
+        category: "Food & Travel",
+        title: "5 Singapore Hotels Near MRT Stations for Indian Travellers (2026 Shortlist)",
+        excerpt: "MRT-connected Singapore hotel shortlist: Bugis, Clarke Quay, City Hall, Farrer Park (Little India), and Orchard Somerset—each with 1 pick reason, 1 trade-off & transfer tips.",
+        seoTitle: "5 Singapore Hotels Near MRT (2026 Shortlist)",
+        seoDescription: "Compare 5 Singapore hotels steps from MRT stations (Bugis, Clarke Quay, City Hall, Little India & Orchard) with pick reasons, honest trade-offs & transfer tips.",
+        keywords: "where to stay in singapore near mrt from india,singapore hotels near mrt station,bugis vs little india hotel singapore,changi airport transfer trip.com,zero forex card singapore",
+        isPublished: true,
+        publishedAt: new Date("2026-12-20T07:00:00.000Z"),
+        author: AUTHOR_COUPONHUB,
+        content: `<h2>Quick Answer: Which Singapore MRT Area Suits Your First Trip From India?</h2>
+<p>Singapore hotels average higher nightly tariffs than Bangkok or Kuala Lumpur, so choosing a stay within a <strong>2-to-4 minute walk of an MRT interchange</strong> maximizes both room size value and sightseeing time. Focus on five hubs: <strong>Bugis MRT</strong> (family rooms + walkable central vibe), <strong>Clarke Quay MRT</strong> (direct Purple Line down to Sentosa / HarbourFront), <strong>City Hall MRT</strong> (Marina Bay walks), <strong>Farrer Park / Little India MRT</strong> (step-out Indian dining + Mustafa Centre), and <strong>Somerset MRT</strong> (indoor Orchard shopping).</p>
+
+<h2>Singapore MRT Area Decision Matrix</h2>
+<table>
+    <thead>
+        <tr>
+            <th>MRT Hub</th>
+            <th>Picked Hotel</th>
+            <th>MRT Connection</th>
+            <th>Ideal Traveller Profile</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Bugis MRT</strong></td>
+            <td>Village Hotel Bugis by Far East Hospitality</td>
+            <td>East-West &amp; Downtown Lines</td>
+            <td>Families wanting larger 32+ sqm rooms near central MRT</td>
+        </tr>
+        <tr>
+            <td><strong>Clarke Quay MRT</strong></td>
+            <td>Paradox Singapore Merchant Court</td>
+            <td>North-East (Purple) Line</td>
+            <td>Direct hop to HarbourFront/Sentosa + riverfront pool</td>
+        </tr>
+        <tr>
+            <td><strong>City Hall MRT</strong></td>
+            <td>Peninsula Excelsior Singapore</td>
+            <td>North-South &amp; East-West Interchange</td>
+            <td>Walkable Marina Bay Sands boardwalk &amp; Civic sights</td>
+        </tr>
+        <tr>
+            <td><strong>Farrer Park MRT</strong></td>
+            <td>Park Hotel Farrer Park</td>
+            <td>North-East Line (Little India)</td>
+            <td>Veg/Indian meals nearby + fast Mustafa Centre access</td>
+        </tr>
+        <tr>
+            <td><strong>Somerset MRT</strong></td>
+            <td>JEN Singapore Orchardgateway</td>
+            <td>North-South Line (Indoor link)</td>
+            <td>Rain-proof Orchard Road shopping &amp; rooftop pool</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Changi Arrivals, Zero-FX Math &amp; Attraction Planning</h2>
+<ul>
+    <li><strong>Late-Night Changi (SIN) Flights From India:</strong> Many flights from Delhi, Mumbai, Chennai, and Bengaluru land between 1:00 AM and 5:30 AM when the East-West MRT is closed. Pre-book a fixed-fare ride via <a href="/out?url=https%3A%2F%2Fwww.trip.com%2Fairport-transfers%2F%3FAllianceid%3D11770361%26SID%3D338745639%26trip_sub1%3Dcouponhub-transfers%26trip_sub3%3DD22362699&storeId=77b74c5a-6b4b-49ad-8dcd-7ede07908e07&source=singapore-guide-transfer-inline" target="_blank" rel="noopener noreferrer">Book an airport transfer</a>.</li>
+    <li><strong>Avoid 4.13% Forex Fees on SGD Bills:</strong> Test hotel + ticket spend on our <a href="/tools/card-vs-cashback-calculator">Card vs. Zero-FX Calculator</a> and check <a href="/cards">Scapia Federal Bank Credit Card</a> so SGD charges don't add 3.5% + GST.</li>
+    <li><strong>Compare Universal Studios &amp; Gardens Passes:</strong> Before buying entry tickets, compare <a href="/compare/tripcom-vs-klook">Trip.com vs Klook</a> or check live offers on <a href="/stores/tripcom">Trip.com Coupons Hub</a>.</li>
+</ul>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Is Bugis or Little India better for Indian families visiting Singapore?</h3>
+<p>Pick <strong>Bugis MRT</strong> if you want quieter central streets and quick two-line MRT access while staying two stops from Little India; pick <strong>Farrer Park (Little India)</strong> if walking straight downstairs for pure-vegetarian Indian meals matters most.</p>
+<h3>Which Singapore MRT line connects directly to Sentosa?</h3>
+<p>Ride the <strong>North-East (Purple) Line</strong> directly to <strong>HarbourFront MRT</strong> (VivoCity), then take the Sentosa Express monorail or boardwalk across.</p>`,
+    },
 ];

@@ -6,7 +6,7 @@ import StoresDirectoryClient from "./StoresDirectoryClient";
 import { getSiteUrl } from "@/lib/seo-utils";
 import { FALLBACK_CATEGORIES, FALLBACK_STORES } from "@/lib/fallback-catalog";
 
-export const revalidate = 21600; // 6h ISR to keep Neon Free compute usage minimal
+export const revalidate = 43200; // 12h ISR to minimize Neon Free compute usage
 
 export const metadata: Metadata = {
     title: "All Partner Stores & Promo Codes India",

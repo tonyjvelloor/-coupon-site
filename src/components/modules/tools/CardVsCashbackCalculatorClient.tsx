@@ -46,6 +46,14 @@ const PRESETS: Preset[] = [
     cashbackPercent: 5,
     cashbackCap: 5000,
   },
+  {
+    label: "Intl Hotel / Flight (₹60,000)",
+    cartValue: 60000,
+    instantPercent: 10,
+    instantCap: 2000,
+    cashbackPercent: 4.13,
+    cashbackCap: 5000,
+  },
 ];
 
 function formatInr(amount: number): string {
@@ -443,6 +451,24 @@ export function CardVsCashbackCalculatorClient() {
               >
                 <Calculator className="w-4 h-4" /> Try Multi-Coupon Stacking Calculator
               </Link>
+              <div className="rounded-xl bg-slate-800/80 border border-slate-700 p-3.5 text-xs text-slate-300 space-y-1.5">
+                <div className="font-bold text-white">Booking International Hotels or Flights?</div>
+                <p>
+                  Standard Indian credit cards add ~4.13% forex markup (3.5% + 18% GST) on foreign-currency invoices. Pair a 0% forex card with verified{" "}
+                  <Link href="/stores/tripcom" className="text-emerald-400 underline font-semibold">
+                    Trip.com deals
+                  </Link>{" "}
+                  or read our{" "}
+                  <Link href="/blog/5-bangkok-hotels-near-bts-first-trip-from-india" className="text-emerald-400 underline font-semibold">
+                    Bangkok
+                  </Link>{" "}
+                  &amp;{" "}
+                  <Link href="/blog/5-dubai-hotels-near-metro-for-indian-travellers" className="text-emerald-400 underline font-semibold">
+                    Dubai
+                  </Link>{" "}
+                  shortlists.
+                </p>
+              </div>
             </div>
           </div>
         </div>

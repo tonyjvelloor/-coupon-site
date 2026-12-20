@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { getSiteUrl, isStoreSubpageIndexable } from "@/lib/seo-utils";
 import { getFallbackMerchantBySlug } from "@/lib/fallback-catalog";
 
-export const revalidate = 21600;
+export const revalidate = 43200;
 
 interface PageProps {
     params: Promise<{ slug: string }>;
@@ -56,7 +56,8 @@ export default async function StoreReturnsPage({ params }: PageProps) {
 
     if (!store) notFound();
 
-    const returnsContent = store.storeContents.find((c: any) => c.type === 'RETURNS')?.content;
+    const rawReturns = store.storeContents.find((c: any) => c.type === 'RETURNS')?.content;
+    const returnsContent = rawReturns ? rawReturns.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim() : null;
     
     if (!returnsContent) {
         return (

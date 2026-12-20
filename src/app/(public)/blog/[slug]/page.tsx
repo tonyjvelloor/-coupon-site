@@ -7,7 +7,7 @@ import {
     inferBlogCategory,
 } from "@/lib/blog-data";
 import { BlogContentRenderer } from "@/components/blog/BlogContentRenderer";
-import { BangkokHotelShortlist, DubaiHotelShortlist } from "@/components/blog/BangkokHotelShortlist";
+import { BangkokHotelShortlist, DubaiHotelShortlist, SingaporeHotelShortlist } from "@/components/blog/BangkokHotelShortlist";
 import { ShareArticleButton } from "@/components/blog/ShareArticleButton";
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
@@ -346,6 +346,9 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
                         )}
                         {post.slug === "5-dubai-hotels-near-metro-for-indian-travellers" && (
                             <DubaiHotelShortlist />
+                        )}
+                        {post.slug === "5-singapore-hotels-near-mrt-for-indian-travellers" && (
+                            <SingaporeHotelShortlist />
                         )}
 
                         <BlogContentRenderer content={post.content} />

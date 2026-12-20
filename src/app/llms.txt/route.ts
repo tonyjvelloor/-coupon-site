@@ -9,7 +9,7 @@ import { cleanCouponCode, formatDiscountBadge } from "@/lib/coupon-ranking";
 import { getSiteUrl, getCurrentMonthYear } from "@/lib/seo-utils";
 import { FALLBACK_BANKS, FALLBACK_STORES } from "@/lib/fallback-catalog";
 
-export const revalidate = 21600; // 6h cache for AI crawlers to keep freshness high & Neon usage low
+export const revalidate = 43200; // 12h cache for AI crawlers to keep freshness high & Neon usage low
 
 export async function GET() {
     const siteUrl = getSiteUrl();
@@ -138,6 +138,7 @@ ${INDIAN_SHOPPING_CARDS.map(
 - [Trip.com vs MakeMyTrip Hotels](${siteUrl}/compare/tripcom-vs-makemytrip-hotels): International hotel pricing, free cancellation & payment currency comparison
 - [5 Bangkok Hotels Near the BTS for Your First Trip From India](${siteUrl}/blog/5-bangkok-hotels-near-bts-first-trip-from-india): Decision shortlist with BTS Skytrain areas, transfer pick & attraction comparison
 - [5 Dubai Hotels Near the Metro for Indian Travellers](${siteUrl}/blog/5-dubai-hotels-near-metro-for-indian-travellers): Decision shortlist along Red & Green Metro lines with DXB transfer pick & zero-FX tips
+- [5 Singapore Hotels Near MRT Stations for Indian Travellers](${siteUrl}/blog/5-singapore-hotels-near-mrt-for-indian-travellers): Decision shortlist near Bugis, Clarke Quay, City Hall, Little India & Orchard MRT lines
 - [Trip.com Global Promo Codes & Hotel Booking Guide](${siteUrl}/blog/trip-com-promo-codes-global-hotel-flight-discount-guide): International Trip.com hotel & flight discount strategy
 - [Trip.com Trains, Airport Transfers & Car Rental Promo Guide](${siteUrl}/blog/trip-com-trains-airport-transfers-car-rental-promo-guide): Rail tickets, late-arrival airport transfers & verified car hire codes (TRIPCAR8)
 

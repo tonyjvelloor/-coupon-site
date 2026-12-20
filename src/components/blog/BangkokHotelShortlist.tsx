@@ -8,6 +8,8 @@ import {
     BANGKOK_FOLLOW_ONS,
     DUBAI_FOLLOW_ONS,
     DUBAI_METRO_HOTELS,
+    SINGAPORE_FOLLOW_ONS,
+    SINGAPORE_MRT_HOTELS,
     ShortlistHotel,
     TRIPCOM_STORE_ID,
 } from "@/lib/travel-shortlists";
@@ -47,6 +49,18 @@ const DUBAI_CONFIG: TravelShortlistConfig = {
     followOnEyebrow: "Next Booking Step for Dubai Arrivals",
     followOnHeading: "Locked your Metro hotel? Cover DXB airport pickup or attraction passes next",
     followOns: DUBAI_FOLLOW_ONS,
+    showBangkokBanner: false,
+};
+
+const SINGAPORE_CONFIG: TravelShortlistConfig = {
+    headingId: "singapore-mrt-shortlist-heading",
+    badge: "Singapore MRT Decision Shortlist",
+    heading: "Compare All 5 MRT-Connected Singapore Hotels",
+    cityLabel: "Singapore",
+    hotels: SINGAPORE_MRT_HOTELS,
+    followOnEyebrow: "Next Booking Step for Singapore Arrivals",
+    followOnHeading: "Locked your MRT hotel? Cover Changi pickup or Sentosa passes next",
+    followOns: SINGAPORE_FOLLOW_ONS,
     showBangkokBanner: false,
 };
 
@@ -188,4 +202,8 @@ export function BangkokHotelShortlist() {
 
 export function DubaiHotelShortlist() {
     return <TravelHotelShortlist config={DUBAI_CONFIG} />;
+}
+
+export function SingaporeHotelShortlist() {
+    return <TravelHotelShortlist config={SINGAPORE_CONFIG} />;
 }

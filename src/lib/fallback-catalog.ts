@@ -1585,9 +1585,71 @@ export function getFallbackCollectionBySlug(slug: string) {
     };
 }
 
+const EDITORIAL_COMPARE_PROFILES: Record<string, any> = {
+    "booking-com": {
+        id: "compare-benchmark-booking-com",
+        name: "Booking.com",
+        slug: "booking-com",
+        logo: null,
+        website: "https://www.booking.com/",
+        cashbackRate: null,
+        cashbackType: null,
+        offerCount: 0,
+        activeOfferCount: 0,
+        knowledgeDensity: 0.7,
+        isEditorialBenchmark: true,
+        storeContents: [
+            { type: "SHIPPING", content: "Instant email reservation confirmation; property check-in handled digitally via booking PIN." },
+            { type: "RETURNS", content: "Flexible pay-at-property & free cancellation filters vary by hotel rate plan; post-stay refunds follow host terms." },
+            { type: "STUDENT", content: "Genius Loyalty Level 1–3 perks unlock 10%–20% selective property discounts and room upgrades." },
+        ],
+        merchantIdentity: { coupons: [] },
+    },
+    "agoda": {
+        id: "compare-benchmark-agoda",
+        name: "Agoda",
+        slug: "agoda",
+        logo: null,
+        website: "https://www.agoda.com/",
+        cashbackRate: null,
+        cashbackType: null,
+        offerCount: 0,
+        activeOfferCount: 0,
+        knowledgeDensity: 0.7,
+        isEditorialBenchmark: true,
+        storeContents: [
+            { type: "SHIPPING", content: "Instant e-voucher issuance via email and Agoda mobile app with QR check-in details." },
+            { type: "RETURNS", content: "Check Book Now Pay Later and free cancellation cutoff dates carefully—taxes & service charges vary in final checkout step." },
+            { type: "STUDENT", content: "App-exclusive Secret Deals and AgodaVIP tiers discount participating Asian & Middle East stays." },
+        ],
+        merchantIdentity: { coupons: [] },
+    },
+    "skyscanner": {
+        id: "compare-benchmark-skyscanner",
+        name: "Skyscanner",
+        slug: "skyscanner",
+        logo: null,
+        website: "https://www.skyscanner.net/",
+        cashbackRate: null,
+        cashbackType: null,
+        offerCount: 0,
+        activeOfferCount: 0,
+        knowledgeDensity: 0.7,
+        isEditorialBenchmark: true,
+        storeContents: [
+            { type: "SHIPPING", content: "Metasearch aggregator comparing live airline & OTA fares before redirecting to an external booking checkout." },
+            { type: "RETURNS", content: "Cancellation, refunds, and schedule changes are governed by whichever airline or OTA completes the final ticket payment." },
+            { type: "STUDENT", content: "Whole-month calendar view and Multi-City fare alerts help spot cheaper off-peak international departure dates." },
+        ],
+        merchantIdentity: { coupons: [] },
+    },
+};
+
 export function getFallbackCompareStore(slug: string) {
     const merchant = getFallbackMerchantBySlug(slug);
-    if (!merchant) return null;
+    if (!merchant) {
+        return EDITORIAL_COMPARE_PROFILES[slug] || null;
+    }
     const coupons = getFallbackCouponsByStoreSlug(slug).slice(0, 3);
     return {
         id: merchant.id,

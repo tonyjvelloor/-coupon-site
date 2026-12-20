@@ -11,7 +11,7 @@ import {
   monetizeAffiliateUrl,
 } from "../src/lib/coupon-ranking";
 import { resolveDirectAffiliateUrl } from "../src/lib/outbound";
-import { BANGKOK_BTS_HOTELS, DUBAI_METRO_HOTELS } from "../src/lib/travel-shortlists";
+import { BANGKOK_BTS_HOTELS, DUBAI_METRO_HOTELS, SINGAPORE_MRT_HOTELS } from "../src/lib/travel-shortlists";
 import { getFallbackCouponsByStoreSlug, getFallbackMerchantBySlug } from "../src/lib/fallback-catalog";
 import { GET as outRedirectHandler } from "../src/app/out/route";
 
@@ -97,11 +97,11 @@ async function runTests() {
     assert.equal(redirectRes.headers.get("location"), link, `/out redirect must preserve '${key}' verbatim`);
   }
 
-  // 2b. All 10 property-specific Bangkok & Dubai hotel bookingUrls must pass verbatim without Cuelinks wrapping
-  const allShortlistHotels = [...BANGKOK_BTS_HOTELS, ...DUBAI_METRO_HOTELS];
-  assert.equal(allShortlistHotels.length, 10, "Expected 10 property shortlist entries");
+  // 2b. All 15 shortlist hotel bookingUrls across Bangkok, Dubai & Singapore must pass verbatim without Cuelinks wrapping
+  const allShortlistHotels = [...BANGKOK_BTS_HOTELS, ...DUBAI_METRO_HOTELS, ...SINGAPORE_MRT_HOTELS];
+  assert.equal(allShortlistHotels.length, 15, "Expected 15 property shortlist entries");
   for (const hotel of allShortlistHotels) {
-    assert.ok(hotel.bookingUrl.includes("-hotel-detail-"), `Expected property detail URL for '${hotel.id}'`);
+    assert.ok(hotel.bookingUrl.includes("trip.com/hotels"), `Expected Trip.com hotels URL for '${hotel.id}'`);
     assert.equal(isApprovedDirectTripUrl(hotel.bookingUrl), true, `Approved property URL for '${hotel.id}' must match`);
     assert.equal(monetizeAffiliateUrl(hotel.bookingUrl, "subid_ignored"), hotel.bookingUrl);
     const clientResolved = resolveDirectAffiliateUrl(hotel.bookingUrl, hotel.placementTag);

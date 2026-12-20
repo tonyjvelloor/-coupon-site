@@ -4,7 +4,7 @@ import { EXPERIMENTS } from './lib/ab-testing';
 import { v4 as uuidv4 } from 'uuid';
 
 const BOT_USER_AGENT_RE =
-    /(googlebot|bingbot|mediapartners-google|adsbot-google|duckduckbot|slurp|applebot|yandexbot|baiduspider|facebookexternalhit|twitterbot|linkedinbot|gptbot|oai-searchbot|perplexitybot|claudebot|anthropic-ai)/i;
+    /(googlebot|bingbot|mediapartners-google|adsbot-google|duckduckbot|slurp|applebot|yandexbot|baiduspider|facebookexternalhit|twitterbot|linkedinbot|gptbot|oai-searchbot|perplexitybot|claudebot|anthropic-ai|ahrefsbot|semrushbot|mj12bot|petalbot|bytespider|uptimerobot|vercel-|curl\/|wget\/|python-requests)/i;
 
 export function middleware(request: NextRequest) {
     // Skip A/B cookie injection for search, ads, and AI crawlers so edge caching stays clean

@@ -208,3 +208,93 @@ export const DUBAI_FOLLOW_ONS = [
         placementTag: "dubai-followup-attraction-tickets",
     },
 ];
+
+export const SINGAPORE_MRT_HOTELS: ShortlistHotel[] = [
+    {
+        id: "hotel-g-singapore-bugis",
+        name: "Village Hotel Bugis by Far East Hospitality",
+        btsStation: "Bugis MRT Interchange (3-min walk / EW & DT Lines)",
+        area: "Bugis / Arab Street",
+        bestFor: "Indian families needing larger rooms near halal & Indian vegetarian spots",
+        whyPick:
+            "Larger 32+ sqm family-friendly rooms right beside Bugis MRT interchange, walkable to Kampong Glam and a quick 2-stop ride to Little India.",
+        tradeOff:
+            "Slightly older classic tower interiors compared with newer compact boutique properties along Bugis Street.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "singapore-shortlist-village-bugis",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "parkroyal-clarke-quay-robertson",
+        name: "Paradox Singapore Merchant Court at Clarke Quay",
+        btsStation: "Clarke Quay MRT (2-min walk / Purple Line)",
+        area: "Clarke Quay / Singapore River",
+        bestFor: "Central river walks & effortless Sentosa / Chinatown transfers",
+        whyPick:
+            "Two-minute walk from Clarke Quay MRT (one direct Purple Line hop down to HarbourFront for Sentosa) plus a large resort pool overlooking the river.",
+        tradeOff:
+            "Resort-style rates price above compact downtown business hotels during school holidays.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "singapore-shortlist-paradox-clarkequay",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "peninsula-excelsior-cityhall",
+        name: "Peninsula Excelsior Singapore, A Wyndham Hotel",
+        btsStation: "City Hall MRT Interchange (4-min walk / NS & EW Lines)",
+        area: "City Hall / Civic District",
+        bestFor: "Walking to Merlion Park, Marina Bay Sands waterfront & Fort Canning",
+        whyPick:
+            "Prime dual-line City Hall MRT hub with direct walks to Funan Mall, Marina Bay boardwalk, and quick rail access straight from Changi Airport.",
+        tradeOff:
+            "Rooms facing the street side sit close to urban traffic; ask for higher Marina-facing floors when available.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "singapore-shortlist-peninsula-cityhall",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "holiday-inn-little-india-farrer",
+        name: "Park Hotel Farrer Park",
+        btsStation: "Farrer Park MRT Exit (Steps outside / NE Line)",
+        area: "Farrer Park / Little India",
+        bestFor: "Zero-effort Indian vegetarian dining & Mustafa Centre access",
+        whyPick:
+            "Built directly over Farrer Park MRT exit next to City Square Mall and minutes from Little India's pure-veg and South/North Indian restaurants.",
+        tradeOff:
+            "Compact loft-style rooms prioritize transit convenience over sprawling floor space.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "singapore-shortlist-park-farrer",
+        ctaLabel: "Check prices for your dates",
+    },
+    {
+        id: "jen-orchardgateway-somerset",
+        name: "JEN Singapore Orchardgateway by Shangri-La",
+        btsStation: "Somerset MRT (Indoor elevator access / NS Line)",
+        area: "Orchard Road",
+        bestFor: "Shoppers wanting indoor MRT access & rooftop infinity pool",
+        whyPick:
+            "Direct indoor link into Somerset MRT and Orchardgateway mall—stay completely dry during sudden tropical afternoon rainstorms.",
+        tradeOff:
+            "Premium Orchard pricing means fewer budget dining stalls right downstairs compared with Bugis or Little India.",
+        bookingUrl: TRIPCOM_DIRECT_LINKS.hotels,
+        placementTag: "singapore-shortlist-jen-orchard",
+        ctaLabel: "Check prices for your dates",
+    },
+];
+
+export const SINGAPORE_FOLLOW_ONS = [
+    {
+        title: "Landing at Changi Airport (SIN Terminals 1–4) after midnight?",
+        summary: "Changi MRT pauses late overnight—pre-book a fixed-rate private transfer directly to Bugis, Orchard, or Clarke Quay without midnight surge fees.",
+        ctaLabel: "Book an airport transfer",
+        url: TRIPCOM_DIRECT_LINKS.airport_transfers,
+        placementTag: "singapore-followup-airport-transfer",
+    },
+    {
+        title: "Booking Universal Studios Singapore, Night Safari & Gardens by the Bay?",
+        summary: "Compare timed-entry theme park tickets and bundle passes once your MRT hotel dates are confirmed.",
+        ctaLabel: "Compare attraction tickets",
+        url: TRIPCOM_DIRECT_LINKS.attractions_and_tours,
+        placementTag: "singapore-followup-attraction-tickets",
+    },
+];
