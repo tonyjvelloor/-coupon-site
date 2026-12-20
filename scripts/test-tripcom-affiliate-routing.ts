@@ -12,6 +12,7 @@ import {
 } from "../src/lib/coupon-ranking";
 import { resolveDirectAffiliateUrl } from "../src/lib/outbound";
 import { BANGKOK_BTS_HOTELS, DUBAI_METRO_HOTELS } from "../src/lib/travel-shortlists";
+import { getFallbackCouponsByStoreSlug, getFallbackMerchantBySlug } from "../src/lib/fallback-catalog";
 import { GET as outRedirectHandler } from "../src/app/out/route";
 
 async function runTests() {
@@ -112,6 +113,16 @@ async function runTests() {
     const redirectRes = await outRedirectHandler(redirectReq);
     assert.equal(redirectRes.status, 302);
     assert.equal(redirectRes.headers.get("location"), hotel.bookingUrl);
+  }
+
+  // 2c. Resilient fallback catalog must always resolve Trip.com store & verified direct offers (prevents 404 on DB quota/timeout)
+  const fallbackTripStore = getFallbackMerchantBySlug("tripcom");
+  assert.ok(fallbackTripStore, "Fallback catalog must include tripcom so /stores/tripcom never returns 404");
+  assert.equal(fallbackTripStore.cashbackRate, null, "Fallback tripcom must not fabricate a cashback claim");
+  const fallbackTripCoupons = getFallbackCouponsByStoreSlug("tripcom");
+  assert.ok(fallbackTripCoupons.length >= 9, "Fallback tripcom must preserve all 9 direct Trip.com offers");
+  for (const fc of fallbackTripCoupons) {
+    assert.equal(isApprovedDirectTripUrl(fc.affiliateUrl), true, `Fallback coupon '${fc.id}' must use verified direct Trip.com URL`);
   }
 
   const directOut = monetizeAffiliateUrl(verifiedUrl, "subid_should_not_appear");

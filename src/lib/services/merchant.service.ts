@@ -1,6 +1,7 @@
 import { merchantRepository } from "../repositories/merchant.repository";
 import { PublicMerchant } from "../repositories/dtos";
 import { prisma } from "@/lib/db";
+import { FALLBACK_STORES } from "@/lib/fallback-catalog";
 
 export class MerchantService {
   /**
@@ -37,13 +38,25 @@ export class MerchantService {
    * Directly limits query in SQL to prevent transferring 1,500+ records during build.
    */
   async getAllStoreSlugs(limit: number = 50): Promise<{ slug: string }[]> {
-    const stores = await prisma.store.findMany({
-      where: { isActive: true },
-      select: { slug: true },
-      take: limit,
-      orderBy: { activeOfferCount: 'desc' }
-    });
-    return stores;
+    try {
+      const stores = await prisma.store.findMany({
+        where: { isActive: true },
+        select: { slug: true },
+        take: limit,
+        orderBy: { activeOfferCount: 'desc' }
+      });
+      if (!stores.some((s) => s.slug === "tripcom")) {
+        stores.push({ slug: "tripcom" });
+      }
+      return stores;
+    } catch (err) {
+      console.warn("[MerchantService] getAllStoreSlugs failed, using fallback catalog:", err);
+      const fallback = FALLBACK_STORES.slice(0, limit).map((s) => ({ slug: s.slug }));
+      if (!fallback.some((s) => s.slug === "tripcom")) {
+        fallback.push({ slug: "tripcom" });
+      }
+      return fallback;
+    }
   }
 }
 
