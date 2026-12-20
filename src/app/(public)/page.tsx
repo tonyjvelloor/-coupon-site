@@ -13,6 +13,10 @@ const BestOffersModule = dynamic(
     () => import("@/components/modules/homepage/BestOffersModule").then((mod) => mod.BestOffersModule),
     { ssr: true }
 );
+const BrandBannersModule = dynamic(
+    () => import("@/components/modules/homepage/BrandBannersModule").then((mod) => mod.BrandBannersModule),
+    { ssr: true }
+);
 const UpcomingSalesModule = dynamic(
     () => import("@/components/modules/homepage/UpcomingSalesModule").then((mod) => mod.UpcomingSalesModule),
     { ssr: true }
@@ -26,7 +30,7 @@ const NewsletterModule = dynamic(
     { ssr: true }
 );
 
-export const revalidate = 21600; // 6h edge cache to keep Neon Free compute usage low
+export const revalidate = 43200; // 12h edge cache to keep Neon Free compute usage low
 
 export async function generateMetadata(): Promise<Metadata> {
     const siteUrl = getSiteUrl();
@@ -84,6 +88,9 @@ export default async function Home() {
             <div className="space-y-8 py-6">
                 {/* 4. Top Verified Coupons & Promo Codes (High-intent conversion above the fold) */}
                 <BestOffersModule />
+
+                {/* 4b. Multi-Brand Partner Campaigns Banner Grid (CMS /admin/banners + Curated Partner Fallback) */}
+                <BrandBannersModule />
 
                 {/* 5. Start Shopping (Top Stores Grid) */}
                 <PopularStoresModule />
