@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, ExternalLink, MapPin, ShieldAlert, TrainFront } from "lucide-react";
+import { ArrowRight, Bell, Check, CheckCircle2, Copy, ExternalLink, MapPin, Share2, ShieldAlert, TrainFront } from "lucide-react";
 import {
     BANGKOK_BTS_HOTELS,
     BANGKOK_FOLLOW_ONS,
@@ -65,6 +65,57 @@ const SINGAPORE_CONFIG: TravelShortlistConfig = {
 };
 
 export function TravelHotelShortlist({ config }: { config: TravelShortlistConfig }) {
+    const [copied, setCopied] = useState(false);
+    const [email, setEmail] = useState("");
+    const [subStatus, setSubStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
+    const [subMessage, setSubMessage] = useState("");
+
+    const whatsappChannelUrl = process.env.NEXT_PUBLIC_WHATSAPP_CHANNEL_URL;
+    const telegramChannelUrl = process.env.NEXT_PUBLIC_TELEGRAM_CHANNEL_URL;
+
+    const handleShareWhatsApp = () => {
+        const shareUrl = typeof window !== "undefined" ? window.location.href : "https://www.couponhub.store/stores/tripcom";
+        const text = `Check out this ${config.cityLabel} hotel shortlist near transit (with trade-offs & live Trip.com links): ${shareUrl}`;
+        window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+    };
+
+    const handleCopyShortlistLink = async () => {
+        if (typeof window === "undefined") return;
+        try {
+            await navigator.clipboard.writeText(window.location.href);
+            setCopied(true);
+            setTimeout(() => setCopied(false), 2000);
+        } catch {
+            // ignore clipboard permission errors
+        }
+    };
+
+    const handleSubscribe = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!email.trim()) return;
+        setSubStatus("loading");
+        setSubMessage("");
+        try {
+            const res = await fetch("/api/subscribe", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ email: email.trim() }),
+            });
+            const data = await res.json();
+            if (res.ok) {
+                setSubStatus("success");
+                setSubMessage(data.message || "You're on the Friday Travel Deal Drop!");
+                setEmail("");
+            } else {
+                setSubStatus("error");
+                setSubMessage(data.error || "Could not subscribe right now. Please try again.");
+            }
+        } catch {
+            setSubStatus("error");
+            setSubMessage("Network error. Please try again.");
+        }
+    };
+
     return (
         <section aria-labelledby={config.headingId} className="my-8 space-y-6 not-prose">
             <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-gradient-to-br from-slate-50 to-indigo-50/40 dark:from-slate-900 dark:to-indigo-950/20 p-5 sm:p-6">
@@ -72,9 +123,24 @@ export function TravelHotelShortlist({ config }: { config: TravelShortlistConfig
                     <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-indigo dark:text-indigo-300">
                         <TrainFront className="w-4 h-4" /> {config.badge}
                     </span>
-                    <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
-                        1 pick reason · 1 trade-off · Direct date check
-                    </span>
+                    <div className="flex flex-wrap items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={handleShareWhatsApp}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition-colors"
+                        >
+                            <Share2 className="w-3 h-3" />
+                            <span>Share on WhatsApp</span>
+                        </button>
+                        <button
+                            type="button"
+                            onClick={handleCopyShortlistLink}
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-300 text-[11px] font-bold transition-colors"
+                        >
+                            {copied ? <Check className="w-3 h-3 text-emerald-600" /> : <Copy className="w-3 h-3" />}
+                            <span>{copied ? "Copied!" : "Copy Link"}</span>
+                        </button>
+                    </div>
                 </div>
                 <h2 id={config.headingId} className="text-xl sm:text-2xl font-extrabold text-slate-950 dark:text-white tracking-tight">
                     {config.heading}
@@ -190,6 +256,71 @@ export function TravelHotelShortlist({ config }: { config: TravelShortlistConfig
                             </a>
                         </div>
                     ))}
+                </div>
+            </div>
+
+            {/* Weekly Travel Deal Drop Capture */}
+            <div className="rounded-2xl border border-indigo-200/80 dark:border-indigo-900/60 bg-indigo-50/60 dark:bg-indigo-950/25 p-5 sm:p-6">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="space-y-1 max-w-xl">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand-indigo dark:text-indigo-300">
+                            <Bell className="w-3.5 h-3.5" /> Weekly Travel &amp; Zero-FX Deal Drop
+                        </div>
+                        <h3 className="text-base sm:text-lg font-extrabold text-slate-950 dark:text-white">
+                            Get 3 verified Trip.com &amp; flight drops every Friday — zero spam
+                        </h3>
+                        <p className="text-xs text-slate-600 dark:text-slate-300">
+                            Only current offers with real eligibility and expiry dates for {config.cityLabel} &amp; international trips.
+                        </p>
+                    </div>
+                    <div className="w-full md:w-auto flex flex-col gap-2 min-w-[260px]">
+                        <form onSubmit={handleSubscribe} className="flex gap-2">
+                            <input
+                                type="email"
+                                required
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                placeholder="you@email.com"
+                                className="flex-1 min-w-0 px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs sm:text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-brand-indigo"
+                            />
+                            <button
+                                type="submit"
+                                disabled={subStatus === "loading"}
+                                className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm transition-colors disabled:opacity-60 shrink-0"
+                            >
+                                {subStatus === "loading" ? "Joining..." : "Join Free"}
+                            </button>
+                        </form>
+                        {subMessage && (
+                            <p className={`text-xs font-medium ${subStatus === "success" ? "text-emerald-700 dark:text-emerald-400" : "text-amber-700 dark:text-amber-300"}`}>
+                                {subMessage}
+                            </p>
+                        )}
+                        {(whatsappChannelUrl || telegramChannelUrl) && (
+                            <div className="flex flex-wrap gap-2 pt-1">
+                                {whatsappChannelUrl && (
+                                    <a
+                                        href={whatsappChannelUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold"
+                                    >
+                                        Join WhatsApp Channel <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                )}
+                                {telegramChannelUrl && (
+                                    <a
+                                        href={telegramChannelUrl}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold"
+                                    >
+                                        Join Telegram Alerts <ExternalLink className="w-3 h-3" />
+                                    </a>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
         </section>
