@@ -175,6 +175,29 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         .slice(0, 3);
 
     const globalPost = isGlobalBlogSlug(post.slug);
+    const haystack = `${post.slug} ${post.title}`.toLowerCase();
+    const entityMentions: Array<{ "@type": string; name: string; sameAs?: string; url?: string }> = [];
+    if (haystack.includes("trip-com") || haystack.includes("trip.com") || haystack.includes("bangkok") || haystack.includes("dubai") || haystack.includes("singapore")) {
+        entityMentions.push({ "@type": "Organization", name: "Trip.com", url: `${siteUrl}/stores/tripcom`, sameAs: "https://en.wikipedia.org/wiki/Trip.com" });
+    }
+    if (haystack.includes("bangkok")) {
+        entityMentions.push({ "@type": "Place", name: "Bangkok", sameAs: "https://en.wikipedia.org/wiki/Bangkok" });
+    }
+    if (haystack.includes("dubai")) {
+        entityMentions.push({ "@type": "Place", name: "Dubai", sameAs: "https://en.wikipedia.org/wiki/Dubai" });
+    }
+    if (haystack.includes("singapore")) {
+        entityMentions.push({ "@type": "Place", name: "Singapore", sameAs: "https://en.wikipedia.org/wiki/Singapore" });
+    }
+    if (haystack.includes("klook")) {
+        entityMentions.push({ "@type": "Organization", name: "Klook", url: `${siteUrl}/stores/klook`, sameAs: "https://en.wikipedia.org/wiki/Klook" });
+    }
+    if (haystack.includes("myntra")) {
+        entityMentions.push({ "@type": "Organization", name: "Myntra", url: `${siteUrl}/stores/myntra`, sameAs: "https://en.wikipedia.org/wiki/Myntra" });
+    }
+    if (haystack.includes("hostinger")) {
+        entityMentions.push({ "@type": "Organization", name: "Hostinger", url: `${siteUrl}/stores/hostinger`, sameAs: "https://en.wikipedia.org/wiki/Hostinger" });
+    }
 
     const graphEntities: any[] = [
         {
@@ -189,6 +212,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             description: post.seoDescription || post.excerpt,
             articleSection: category,
             wordCount,
+            ...(entityMentions.length > 0 ? { about: entityMentions.slice(0, 3), mentions: entityMentions } : {}),
             image: post.coverImage
                 ? [post.coverImage]
                 : [

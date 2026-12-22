@@ -207,6 +207,26 @@ export default function RootLayout({
                   name: "CouponHub",
                   alternateName: "CouponHub Global & India",
                   url: siteUrl,
+                  parentOrganization: {
+                    "@type": "Organization",
+                    name: "The Brand Maniacs",
+                  },
+                  ...(() => {
+                    const sameAsList = [
+                      ...(process.env.NEXT_PUBLIC_SOCIAL_SAME_AS || "").split(","),
+                      process.env.NEXT_PUBLIC_LINKEDIN_URL || "",
+                      process.env.NEXT_PUBLIC_YOUTUBE_URL || "",
+                      process.env.NEXT_PUBLIC_INSTAGRAM_URL || "",
+                      process.env.NEXT_PUBLIC_X_URL || "",
+                      process.env.NEXT_PUBLIC_MEDIUM_URL || "",
+                      process.env.NEXT_PUBLIC_CRUNCHBASE_URL || "",
+                      process.env.NEXT_PUBLIC_TRUSTPILOT_URL || "",
+                    ]
+                      .map((u) => u.trim())
+                      .filter((u) => u.startsWith("https://"));
+                    const unique = Array.from(new Set(sameAsList));
+                    return unique.length > 0 ? { sameAs: unique } : {};
+                  })(),
                   logo: {
                     "@type": "ImageObject",
                     url: `${siteUrl}/brand-logo.png`,

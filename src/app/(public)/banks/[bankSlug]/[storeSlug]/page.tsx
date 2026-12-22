@@ -352,7 +352,7 @@ export default async function BankStoreOfferPage({ params }: PageProps) {
                                 url: `${siteUrl}/banks/${bank.slug}/${store.slug}`,
                                 inLanguage: "en-IN",
                                 dateModified: new Date().toISOString(),
-                                isPartOf: { "@type": "WebSite", name: "CouponHub India", url: siteUrl },
+                                isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, name: "CouponHub", url: siteUrl },
                                 speakable: {
                                     "@type": "SpeakableSpecification",
                                     cssSelector: ["h1", "p"],

@@ -400,6 +400,23 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
           </Link>
         </div>
         {(slug1 === "tripcom" || slug2 === "tripcom") && (
+          <div className="mt-5 pt-4 border-t border-border flex flex-wrap items-center gap-2 text-xs">
+            <span className="font-semibold text-foreground mr-1">Transit Hotel Shortlists:</span>
+            <Link href="/blog/5-bangkok-hotels-near-bts-first-trip-from-india" className="px-2.5 py-1 rounded-md border bg-muted/40 hover:bg-muted font-medium">
+              Bangkok BTS Hotels
+            </Link>
+            <Link href="/blog/5-dubai-hotels-near-metro-for-indian-travellers" className="px-2.5 py-1 rounded-md border bg-muted/40 hover:bg-muted font-medium">
+              Dubai Metro Hotels
+            </Link>
+            <Link href="/blog/5-singapore-hotels-near-mrt-for-indian-travellers" className="px-2.5 py-1 rounded-md border bg-muted/40 hover:bg-muted font-medium">
+              Singapore MRT Hotels
+            </Link>
+            <Link href="/tools/card-vs-cashback-calculator" className="px-2.5 py-1 rounded-md border bg-muted/40 hover:bg-muted font-medium">
+              4.13% Forex Calculator
+            </Link>
+          </div>
+        )}
+        {(slug1 === "tripcom" || slug2 === "tripcom") && (
           <p className="text-xs text-muted-foreground mt-4">
             Affiliate Disclosure: CouponHub may earn a commission from qualifying bookings via partner links at no extra cost to you.{" "}
             <Link href="/disclosure" className="underline">Disclosure</Link>
@@ -455,7 +472,9 @@ export default async function ComparePage({ params }: { params: Promise<{ slug: 
                 name: `Which is better, ${store1.name} or ${store2.name}?`,
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: `${store1.name} has ${store1.activeOfferCount || 0} active offers and verified deals, while ${store2.name} has ${store2.activeOfferCount || 0} active offers. Both platforms have verified shipping, return policies, and promo codes tracked on CouponHub.`,
+                  text: (store1.isEditorialBenchmark || store2.isEditorialBenchmark)
+                    ? `CouponHub tracks ${store1.isEditorialBenchmark ? store2.activeOfferCount || store2.offerCount : store1.activeOfferCount || store1.offerCount} verified direct offers for ${store1.isEditorialBenchmark ? store2.name : store1.name}. ${store1.isEditorialBenchmark ? store1.name : store2.name} is included as an editorial comparison benchmark covering cancellation terms, loyalty rewards, and multi-currency checkout fees.`
+                    : `${store1.name} tracks ${store1.activeOfferCount || 0} active offers on CouponHub, while ${store2.name} tracks ${store2.activeOfferCount || 0} active offers. Both platforms are compared on cancellation/return policies, loyalty programs, and verified checkout savings.`,
                 },
               },
               {

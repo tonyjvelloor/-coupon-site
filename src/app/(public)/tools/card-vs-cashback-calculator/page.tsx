@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description:
       "Find out whether an instant bank card offer or a flat 5% cashback card saves you more — including hidden No-Cost EMI 18% GST fees.",
     url: `${siteUrl}/tools/card-vs-cashback-calculator`,
-    siteName: "CouponHub India",
+    siteName: "CouponHub",
     locale: "en_IN",
     type: "website",
     images: [{ url: calcOgImage, width: 1200, height: 630, alt: "CouponHub Card Discount vs Cashback Calculator" }],

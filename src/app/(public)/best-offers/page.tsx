@@ -87,7 +87,7 @@ export default async function BestOffersPage() {
                 url: pageUrl,
                 inLanguage: "en-IN",
                 dateModified: new Date().toISOString(),
-                isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, name: "CouponHub India", url: siteUrl },
+                isPartOf: { "@type": "WebSite", "@id": `${siteUrl}#website`, name: "CouponHub", url: siteUrl },
                 breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
                 speakable: {
                     "@type": "SpeakableSpecification",
