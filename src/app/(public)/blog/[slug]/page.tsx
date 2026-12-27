@@ -198,6 +198,15 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     if (haystack.includes("hostinger")) {
         entityMentions.push({ "@type": "Organization", name: "Hostinger", url: `${siteUrl}/stores/hostinger`, sameAs: "https://en.wikipedia.org/wiki/Hostinger" });
     }
+    if (haystack.includes("new-year-2027") || haystack.includes("new year 2027")) {
+        entityMentions.push(
+            { "@type": "Organization", name: "Trip.com", url: `${siteUrl}/stores/tripcom`, sameAs: "https://en.wikipedia.org/wiki/Trip.com" },
+            { "@type": "Organization", name: "Klook", url: `${siteUrl}/stores/klook`, sameAs: "https://en.wikipedia.org/wiki/Klook" },
+            { "@type": "Organization", name: "MakeMyTrip", url: `${siteUrl}/stores/makemytrip-hotels`, sameAs: "https://en.wikipedia.org/wiki/MakeMyTrip" },
+            { "@type": "Organization", name: "Coursera", url: `${siteUrl}/stores/coursera`, sameAs: "https://en.wikipedia.org/wiki/Coursera" },
+            { "@type": "Organization", name: "Nykaa", url: `${siteUrl}/stores/nykaa-beauty`, sameAs: "https://en.wikipedia.org/wiki/Nykaa" }
+        );
+    }
 
     const graphEntities: any[] = [
         {

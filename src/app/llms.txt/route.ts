@@ -130,6 +130,11 @@ ${INDIAN_SHOPPING_CARDS.map(
 - **Live Catalog (${todayIso})**: ${activeMerchantsCount} active partner stores · ${activeCouponsCount.toLocaleString("en-IN")} active offers · ${activeCodesCount.toLocaleString("en-IN")} verified promo codes
 - **Verification & Transparency**: [How We Verify](${siteUrl}/how-we-verify) · [Editorial Policy](${siteUrl}/editorial-policy) · [Affiliate & Ad Disclosure](${siteUrl}/disclosure)
 
+## New Year 2027 Live Sale & Verified Promo Codes (Updated Dec 27, 2026)
+- [New Year 2027 Sale Event Hub](${siteUrl}/events/new-year-sale-2027): Active year-end & New Year 2027 travel, home, beauty, tech & course offers
+- [New Year 2027 Coupons Collection](${siteUrl}/offers/new-year-2027-offers): Curated verified New Year codes (Klook YESTOKLOOK26, HOTHOTEL26, MMTAXISINTFEST, TRIPCAR8, EOY2k, WINTER10)
+- [New Year 2027 Master Coupon Guide](${siteUrl}/blog/new-year-2027-sale-coupon-codes-india-global-deals): Exact expiry dates & Buy-Now vs Republic Day Sale decision table
+
 ## Global Travel & Trip.com Direct Partner Hub
 - [Trip.com Verified Promo Codes & Hotel Deals](${siteUrl}/stores/tripcom): Official direct Trip.com hub for hotels, flights, global rail passes, airport transfers, attractions & car rentals
 - [Verified Flight Coupons & Travel Deals](${siteUrl}/offers/flight-coupons): Live flight, hotel & package promo codes across Trip.com, Air India Express & MakeMyTrip

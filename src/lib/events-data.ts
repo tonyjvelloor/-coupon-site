@@ -133,6 +133,18 @@ export const FALLBACK_SALE_EVENTS: SaleEventData[] = [
             slug: "tripcom",
             logo: "/images/stores/tripcom.png"
         }
+    },
+    {
+        id: "event-new-year-sale-2027",
+        slug: "new-year-sale-2027",
+        title: "New Year 2027 Sale & Promo Codes",
+        subtitle: "Global Travel, Hotels, Courses, Tech & Winter Clearance",
+        description: "Shop verified New Year 2027 & Year-End coupon codes across Trip.com, Klook (YESTOKLOOK26, HOTHOTEL26, KLOOKVN10), MakeMyTrip (MMTAXISINTFEST), Air India, Coursera, Pepperfry (EOY2k), Pepe Jeans (WINTER10), Nykaa & Acer.",
+        seoTitle: "New Year 2027 Sale: Verified Coupons & Travel Deals",
+        date: new Date("2027-01-01T00:00:00.000Z"),
+        icon: "celebration",
+        isActive: true,
+        store: null
     }
 ];
 

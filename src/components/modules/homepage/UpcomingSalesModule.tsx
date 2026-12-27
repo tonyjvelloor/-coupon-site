@@ -43,19 +43,19 @@ export async function UpcomingSalesModule() {
                   })
             : [
                   {
-                      id: "e-eors",
-                      title: "Myntra End of Reason Sale (Dec 2026)",
-                      subtitle: "Dec 5–12 • Up to 80% Off + Bank Stacking",
-                      icon: "style",
-                      href: "/events/end-of-reason-sale-2026",
+                      id: "e-ny2027",
+                      title: "New Year 2027 Sale & Promo Codes",
+                      subtitle: "Dec 27 – Jan 4 • Travel, Tech, Home & Fashion",
+                      icon: "celebration",
+                      href: "/events/new-year-sale-2027",
                       isActive: true,
                   },
                   {
                       id: "e-travel",
-                      title: "Year-End Flight & Hotel Deals",
-                      subtitle: "Live throughout December 2026",
+                      title: "New Year Flight & Hotel Deals",
+                      subtitle: "Trip.com, Klook YESTOKLOOK26 & MMT Axis",
                       icon: "flight",
-                      href: "/blog/december-new-year-flight-hotel-coupons-india-2026-2027",
+                      href: "/blog/new-year-2027-sale-coupon-codes-india-global-deals",
                       isActive: true,
                   },
                   {

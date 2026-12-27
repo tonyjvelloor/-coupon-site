@@ -93,7 +93,7 @@ export default async function EventPage({ params }: PageProps) {
         console.warn("[events/[slug]] Database deals lookup failed, using fallback deals");
         const fallbackList = event.store?.slug
             ? getFallbackCouponsByStoreSlug(event.store.slug)
-            : FALLBACK_COUPONS.slice(0, 8);
+            : FALLBACK_COUPONS.slice(0, 12);
         deals = fallbackList.map((c) => ({
             ...c,
             merchantIdentity: {

@@ -9,7 +9,7 @@ import { AdBannerSidebar } from "@/components/ui/AdBanner";
 import SEOTextAndFAQ from "@/components/ui/SEOTextAndFAQ";
 import InternalLinks from "@/components/ui/InternalLinks";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
-import { getFallbackCollectionBySlug } from "@/lib/fallback-catalog";
+import { FALLBACK_COLLECTIONS, getFallbackCollectionBySlug } from "@/lib/fallback-catalog";
 
 export const revalidate = 43200; // 12h ISR to minimize Neon Free compute wakeups
 
@@ -28,7 +28,7 @@ export async function generateStaticParams() {
         }));
     } catch (error) {
         console.warn("Failed to generate static params for collections:", error);
-        return [];
+        return FALLBACK_COLLECTIONS.map((c) => ({ slug: c.slug }));
     }
 }
 
@@ -49,7 +49,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     if (!collection) return { title: "Featured Deals & Offers" };
 
     const siteUrl = getSiteUrl();
-    const isGlobalCollection = slug === "flight-coupons";
+    const isGlobalCollection = slug === "flight-coupons" || slug === "new-year-2027-offers";
     const ogTitle = cleanSeoTitle(collection.seoTitle || `${collection.name} Coupons & Offers`);
     const ogDescription = refreshSeoDate(collection.seoDescription || `Discover the best ${collection.name} coupons and deals today.`);
     const canonicalUrl = `${siteUrl}/offers/${collection.slug}`;

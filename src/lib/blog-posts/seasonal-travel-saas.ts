@@ -86,57 +86,69 @@ export const SEASONAL_TRAVEL_SAAS_POSTS: BlogPostData[] = [
         seoDescription: "Save ₹600–₹4,000+ on December 2026 & New Year 2027 flights, hotels, and international tours with verified Klook, MakeMyTrip & Air India Express coupon codes.",
         keywords: "december flight coupon codes india 2026,new year hotel booking offers india,makemytrip hdfc promo code,klook india promo code unpackindia,air india express mastercard offer",
         isPublished: true,
-        publishedAt: new Date("2026-11-28T10:00:00.000Z"),
+        publishedAt: new Date("2026-12-27T07:00:00.000Z"),
         author: AUTHOR_COUPONHUB,
         content: `<h2>Quick Answer: How to Cut Peak December &amp; New Year Travel Costs in India</h2>
-<p>Between <strong>December 18, 2026 and January 4, 2027</strong>, popular routes like Delhi–Goa, Mumbai–Bengaluru, and international trips to Vietnam, Singapore, Thailand, and Dubai climb 40%–70% above shoulder-season fares. Combining <strong>bank-specific weekday codes</strong> (up to ₹1,500 off flights / ₹3,500 off hotels) with direct experience vouchers on <a href="/stores/klook">Klook</a> and airline partner cards on <a href="/stores/air-india-express">Air India Express</a> reliably cuts ₹1,200 to ₹4,000+ from peak holiday itineraries.</p>
+<p>Between <strong>December 27, 2026 and January 4, 2027</strong>, popular routes like Delhi–Goa, Mumbai–Bengaluru, and international trips to Vietnam, Singapore, Thailand, and Dubai stay elevated. Combining <strong>verified live New Year promo codes</strong> (<a href="/stores/klook">Klook</a> <code>YESTOKLOOK26</code>, <code>HOTHOTEL26</code>, <code>KLOOKVN10</code>, <a href="/stores/makemytrip-hotels">MakeMyTrip</a> <code>MMTAXISINTFEST</code>) with direct partner links on <a href="/stores/tripcom">Trip.com</a> cuts ₹600 to ₹4,000+ from peak holiday itineraries.</p>
 
-<h2>Active Travel, Hotel &amp; Experience Coupons Right Now</h2>
+<h2>Active Travel, Hotel &amp; Experience Coupons (Verified Dec 27, 2026)</h2>
 <table>
     <thead>
         <tr>
             <th>Platform &amp; Partner</th>
-            <th>Verified Discount &amp; Terms</th>
+            <th>Verified Discount &amp; Expiry</th>
             <th>Promo Code</th>
             <th>Where to Claim</th>
         </tr>
     </thead>
     <tbody>
         <tr>
-            <td><strong>Klook India (Domestic Hotels &amp; Experiences)</strong></td>
-            <td>Extra ₹2,000 OFF select Indian hotels &amp; curated experiences</td>
-            <td><code>UNPACKINDIA</code></td>
+            <td><strong>Klook New Year Experiences</strong></td>
+            <td>Flat ₹500 OFF all eligible experiences (ends Dec 31, 2026)</td>
+            <td><code>YESTOKLOOK26</code></td>
             <td><a href="/stores/klook">Klook Coupons Page</a></td>
         </tr>
         <tr>
-            <td><strong>Klook × SBI Credit Cards</strong></td>
-            <td>20% OFF International Tours, Rail Passes &amp; Attraction Tickets (SG, JP, EU, VN)</td>
-            <td><code>SBICKLOOK20</code></td>
-            <td><a href="/banks/sbi/klook">SBI × Klook Offer</a></td>
+            <td><strong>Klook Hotels Sale</strong></td>
+            <td>20% OFF up to ₹2,000 on hotels (ends Jan 1, 2027)</td>
+            <td><code>HOTHOTEL26</code></td>
+            <td><a href="/stores/klook">Klook Hotels Deal</a></td>
         </tr>
         <tr>
-            <td><strong>MakeMyTrip × HDFC Bank</strong></td>
-            <td>Flat 12% OFF Domestic Flights &amp; Hotels (min booking ₹4,000)</td>
-            <td><code>HDFCDOM</code></td>
-            <td><a href="/banks/hdfc/makemytrip-hotels">HDFC × MakeMyTrip</a></td>
+            <td><strong>Klook Vietnam Promo</strong></td>
+            <td>Up to 50% OFF + extra ₹800 OFF Vietnam bookings (ends Dec 31, 2026)</td>
+            <td><code>KLOOKVN10</code></td>
+            <td><a href="/stores/klook">Klook Vietnam Deal</a></td>
+        </tr>
+        <tr>
+            <td><strong>Klook Rail &amp; Transfers</strong></td>
+            <td>Up to ₹2,000 OFF transportation bookings (ends Dec 31, 2026)</td>
+            <td><code>YESRAIL26</code></td>
+            <td><a href="/stores/klook">Klook Rail Deal</a></td>
+        </tr>
+        <tr>
+            <td><strong>MakeMyTrip × Axis Credit Cards</strong></td>
+            <td>15% OFF international hotels above ₹10,000 (ends Dec 31, 2026)</td>
+            <td><code>MMTAXISINTFEST</code></td>
+            <td><a href="/stores/makemytrip-hotels">MakeMyTrip Hotels</a></td>
+        </tr>
+        <tr>
+            <td><strong>Air India International</strong></td>
+            <td>Hong Kong seasonal fares starting ₹12,953 (ends Feb 28, 2027)</td>
+            <td>Direct Fare</td>
+            <td><a href="/stores/air-india">Air India Offers</a></td>
+        </tr>
+        <tr>
+            <td><strong>Trip.com Global (Hotels, Car Rentals &amp; Tours)</strong></td>
+            <td>10% off tours (<code>WEEPDHSHUF</code>) &amp; 8% off car rentals (<code>TRIPCAR8</code>)</td>
+            <td><code>WEEPDHSHUF</code> / <code>TRIPCAR8</code></td>
+            <td><a href="/stores/tripcom">Trip.com Promo Codes</a> · <a href="/blog/5-bangkok-hotels-near-bts-first-trip-from-india">Bangkok Shortlist</a></td>
         </tr>
         <tr>
             <td><strong>Air India Express × Mastercard</strong></td>
             <td>Up to ₹600 Instant Off direct flight bookings with low convenience fees</td>
             <td><code>FLYMASTER</code></td>
             <td><a href="/stores/air-india-express">Air India Express Codes</a></td>
-        </tr>
-        <tr>
-            <td><strong>Trip.com Global (Hotels, Car Rentals &amp; Tours)</strong></td>
-            <td>Up to 50% OFF flash hotel drops, 10% off tours, 8% off global car hire &amp; multi-currency deals</td>
-            <td><code>WEEPDHSHUF</code> / <code>TRIPCAR8</code></td>
-            <td><a href="/stores/tripcom">Trip.com Promo Codes</a> · <a href="/blog/trip-com-promo-codes-global-hotel-flight-discount-guide">Full Guide</a></td>
-        </tr>
-        <tr>
-            <td><strong>KKday Global Activities</strong></td>
-            <td>Instant activity, eSIM, and theme-park bundle savings across Asia</td>
-            <td>Direct Link</td>
-            <td><a href="/stores/kkday">KKday Verified Deals</a></td>
         </tr>
     </tbody>
 </table>
@@ -805,5 +817,144 @@ export const SEASONAL_TRAVEL_SAAS_POSTS: BlogPostData[] = [
 <p>Pick <strong>Bugis MRT</strong> if you want quieter central streets and quick two-line MRT access while staying two stops from Little India; pick <strong>Farrer Park (Little India)</strong> if walking straight downstairs for pure-vegetarian Indian meals matters most.</p>
 <h3>Which Singapore MRT line connects directly to Sentosa?</h3>
 <p>Ride the <strong>North-East (Purple) Line</strong> directly to <strong>HarbourFront MRT</strong> (VivoCity), then take the Sentosa Express monorail or boardwalk across.</p>`,
+    },
+    {
+        id: "post-new-year-2027-sale-coupons-guide",
+        slug: "new-year-2027-sale-coupon-codes-india-global-deals",
+        category: "Sale Playbooks",
+        title: "New Year 2027 Sale Coupon Codes: Verified Travel, Tech, Home & Fashion Deals (Updated Dec 27)",
+        excerpt: "Live New Year 2027 promo codes checked Dec 27, 2026: Klook YESTOKLOOK26 & HOTHOTEL26, Trip.com TRIPCAR8, MakeMyTrip MMTAXISINTFEST, Coursera ₹6,999, Pepperfry EOY2k & Pepe Jeans WINTER10.",
+        seoTitle: "New Year 2027 Sale Coupon Codes & Verified Deals",
+        seoDescription: "Verified New Year 2027 coupon codes updated Dec 27, 2026: Trip.com, Klook (YESTOKLOOK26, HOTHOTEL26), MakeMyTrip, Coursera, Pepperfry, Nykaa & Acer.",
+        keywords: "new year 2027 sale india,new year coupon codes 2027,klook new year promo code yestoklook26,trip.com new year promo code,pepperfry year end code eoy2k,coursera new year offer 2027",
+        isPublished: true,
+        publishedAt: new Date("2026-12-27T07:30:00.000Z"),
+        author: AUTHOR_COUPONHUB,
+        content: `<p class="text-xs text-slate-600"><em>Affiliate Disclosure: CouponHub (operated by The Brand Maniacs) may earn a commission when you purchase through partner links on this page at no extra cost to you.</em></p>
+
+<h2>Quick Answer: Best Live New Year 2027 Coupon Codes Right Now</h2>
+<p>As of <strong>December 27, 2026</strong>, the highest-value verified New Year 2027 offers live on CouponHub include <strong>Klook <code>YESTOKLOOK26</code></strong> (₹500 off all experiences) and <strong><code>HOTHOTEL26</code></strong> (20% off hotels up to ₹2,000), <strong>MakeMyTrip <code>MMTAXISINTFEST</code></strong> (15% off international hotels over ₹10,000 with Axis CC), <strong>Trip.com <code>TRIPCAR8</code></strong> (8% off car rentals), <strong>Pepperfry <code>EOY2k</code></strong> (up to 70% off + extra ₹2,000), <strong>Pepe Jeans <code>WINTER10</code></strong> (extra 10% off winterwear), and <strong>Coursera Plus</strong> (10,000+ courses at ₹6,999).</p>
+
+<h2>Verified New Year 2027 Coupons Master Table (With Exact Expiry Dates)</h2>
+<table>
+    <thead>
+        <tr>
+            <th>Store</th>
+            <th>Verified Offer</th>
+            <th>Code</th>
+            <th>Expires</th>
+            <th>Claim Link</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Klook</strong></td>
+            <td>Flat ₹500 Off All New Year Experiences</td>
+            <td><code>YESTOKLOOK26</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/out?url=https%3A%2F%2Flinksredirect.com%2F%3Fcid%3D302299%26source%3Dapi%26url%3Dhttps%253A%252F%252Fwww.klook.com%252Fen-IN%252F&storeId=fb-klook&source=ny2027-guide-klook" target="_blank" rel="noopener noreferrer sponsored">Claim on Klook</a></td>
+        </tr>
+        <tr>
+            <td><strong>Klook Hotels</strong></td>
+            <td>20% Off Hotels up to ₹2,000</td>
+            <td><code>HOTHOTEL26</code></td>
+            <td>Jan 1, 2027</td>
+            <td><a href="/out?url=https%3A%2F%2Flinksredirect.com%2F%3Fcid%3D302299%26source%3Dapi%26url%3Dhttps%253A%252F%252Fwww.klook.com%252Fen-IN%252Fhotels%252F&storeId=fb-klook&source=ny2027-guide-klook-hotels" target="_blank" rel="noopener noreferrer sponsored">Claim Hotel Code</a></td>
+        </tr>
+        <tr>
+            <td><strong>Klook Vietnam</strong></td>
+            <td>Up to 50% Off + Extra ₹800 Off</td>
+            <td><code>KLOOKVN10</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/klook">See Klook Offers</a></td>
+        </tr>
+        <tr>
+            <td><strong>MakeMyTrip Hotels</strong></td>
+            <td>15% Off International Hotels Over ₹10,000 (Axis CC)</td>
+            <td><code>MMTAXISINTFEST</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/out?url=https%3A%2F%2Flinksredirect.com%2F%3Fcid%3D302299%26source%3Dapi%26url%3Dhttps%253A%252F%252Fwww.makemytrip.com%252Fhotels%252F&storeId=fb-makemytrip-hotels&source=ny2027-guide-mmt" target="_blank" rel="noopener noreferrer sponsored">Check MMT Hotels</a></td>
+        </tr>
+        <tr>
+            <td><strong>Trip.com Direct</strong></td>
+            <td>8% Off Car Rentals &amp; 10% Off Tours (Global)</td>
+            <td><code>TRIPCAR8</code> / <code>WEEPDHSHUF</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/tripcom">Trip.com Direct Hub</a></td>
+        </tr>
+        <tr>
+            <td><strong>Air India</strong></td>
+            <td>Hong Kong Seasonal Fares From ₹12,953</td>
+            <td>Direct Fare</td>
+            <td>Feb 28, 2027</td>
+            <td><a href="/stores/air-india">Check Air India</a></td>
+        </tr>
+        <tr>
+            <td><strong>Coursera</strong></td>
+            <td>10,000+ Course Annual Access for ₹6,999</td>
+            <td>Deal Activated</td>
+            <td>Feb 2, 2027</td>
+            <td><a href="/out?url=https%3A%2F%2Flinksredirect.com%2F%3Fcid%3D302299%26source%3Dapi%26url%3Dhttps%253A%252F%252Fwww.coursera.org%252Fcourseraplus&storeId=fb-coursera&source=ny2027-guide-coursera" target="_blank" rel="noopener noreferrer sponsored">Unlock Coursera</a></td>
+        </tr>
+        <tr>
+            <td><strong>Pepperfry</strong></td>
+            <td>Up to 70% Off + Extra ₹2,000 Off Furniture</td>
+            <td><code>EOY2k</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/pepperfry">Pepperfry Codes</a></td>
+        </tr>
+        <tr>
+            <td><strong>Pepe Jeans</strong></td>
+            <td>Up to 70% Off + Extra 10% Winterwear Over ₹2,999</td>
+            <td><code>WINTER10</code></td>
+            <td>Jan 31, 2027</td>
+            <td><a href="/stores/pepe-jeans">Pepe Jeans Codes</a></td>
+        </tr>
+        <tr>
+            <td><strong>Nykaa Beauty</strong></td>
+            <td>Extra 10% Off Makeup Orders (2+ Items)</td>
+            <td><code>XMASDEAL</code></td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/nykaa-beauty">Nykaa Codes</a></td>
+        </tr>
+        <tr>
+            <td><strong>Plum Goodness</strong></td>
+            <td>Flat 40% Off Big Finale + Free Tote Bags</td>
+            <td>Deal Activated</td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/plum-goodness">Plum Deals</a></td>
+        </tr>
+        <tr>
+            <td><strong>Acer India</strong></td>
+            <td>Up to ₹10,000 Cashback &amp; Easy EMI on Laptops</td>
+            <td>Deal Activated</td>
+            <td>Dec 31, 2026</td>
+            <td><a href="/stores/acer">Acer Deals</a></td>
+        </tr>
+        <tr>
+            <td><strong>GharSoaps</strong></td>
+            <td>Up to 70% Off + Extra 10% Skincare Bundles</td>
+            <td><code>SAVE10</code></td>
+            <td>Jan 10, 2027</td>
+            <td><a href="/stores/gharsoaps">GharSoaps Codes</a></td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>Where Should You Buy Now vs. Wait for Republic Day Sale (Mid-January 2027)?</h2>
+<ul>
+    <li><strong>Buy Before Dec 31, 2026:</strong> International hotel &amp; tour codes (<code>YESTOKLOOK26</code>, <code>HOTHOTEL26</code>, <code>MMTAXISINTFEST</code>, <code>TRIPCAR8</code>), furniture clearance (<code>EOY2k</code>), and beauty finales (<code>XMASDEAL</code>, Plum Flat 40%) expire right at year-end.</li>
+    <li><strong>Wait for Mid-January 2027 (if non-urgent):</strong> Mainstream smartphones, large home appliances, and TVs typically see deeper bank-card instant discounts during Amazon Great Republic Day Sale and Flipkart Republic Day sales.</li>
+    <li><strong>Check Hidden Fees First:</strong> Run any foreign-currency hotel/flight invoice or No-Cost EMI purchase through our <a href="/tools/card-vs-cashback-calculator">Card Discount vs. Zero-FX &amp; EMI GST Calculator</a> before paying.</li>
+</ul>
+
+<h2>Plan Your Early 2027 International Trip</h2>
+<p>Locking New Year or Q1 2027 holidays? Compare transit-connected stays with honest trade-offs in our <a href="/blog/5-bangkok-hotels-near-bts-first-trip-from-india">Bangkok BTS Hotels Shortlist</a>, <a href="/blog/5-dubai-hotels-near-metro-for-indian-travellers">Dubai Metro Hotels Shortlist</a>, and <a href="/blog/5-singapore-hotels-near-mrt-for-indian-travellers">Singapore MRT Hotels Shortlist</a>—or browse our <a href="/offers/new-year-2027-offers">New Year 2027 Coupons Hub</a> and <a href="/events/new-year-sale-2027">New Year 2027 Sale Event Page</a>.</p>
+
+<h2>Frequently Asked Questions</h2>
+<h3>Which New Year 2027 travel coupon codes are verified right now?</h3>
+<p>As of December 27, 2026, active codes include Klook <code>YESTOKLOOK26</code> (₹500 off experiences), <code>HOTHOTEL26</code> (20% off hotels up to ₹2,000), <code>KLOOKVN10</code> (extra ₹800 off Vietnam bookings), MakeMyTrip <code>MMTAXISINTFEST</code> (15% off international hotels with Axis CC), and Trip.com <code>TRIPCAR8</code> (8% off car rentals).</p>
+<h3>Do New Year 2027 coupon codes work in January 2027?</h3>
+<p>Several offers extend into January and February 2027, including Pepe Jeans <code>WINTER10</code> (Jan 31, 2027), GharSoaps <code>SAVE10</code> (Jan 10, 2027), Coursera Plus ₹6,999 pass (Feb 2, 2027), and Air India seasonal Hong Kong fares (Feb 28, 2027).</p>`,
     },
 ];
